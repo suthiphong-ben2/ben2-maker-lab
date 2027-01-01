@@ -35,15 +35,15 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:min(calc(var(--lw,55
 @media(min-width:901px){main[data-w=c]{grid-template-columns:1fr}main[data-w=c] :is(#right,#sp1),main[data-w=k] :is(#left,#sp1){display:none}main[data-w=k]{grid-template-columns:1fr}}@media(max-width:900px){#vw,#mxc,#mxk,.spl{display:none!important}}
 #ck{position:absolute;left:12px;bottom:10px;max-width:min(420px,calc(100% - 24px));background:var(--bg);border:1px solid var(--line);border-radius:6px;font-size:14px}#ck summary{cursor:pointer;padding:6px 12px;font-weight:700;list-style:none}#ck.bad summary{background:var(--warn);border-radius:6px}#ck ul{margin:0;padding:4px 12px 8px 28px;max-height:160px;overflow:auto}#cat button{min-height:34px;padding:0 12px;font-size:14px;flex:none;border-color:transparent;background:transparent}#cat [aria-pressed=true]{background:var(--link);color:var(--bg)}
 #pal{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--soft);border-bottom:1px solid var(--line);flex:none}
-#pal button{flex:none;width:92px;height:84px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13px;line-height:1.15;white-space:normal}#pal svg{height:42px;width:80px}
+#pal button{flex:none;width:92px;height:84px;padding:4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:13px;line-height:1.15;white-space:normal}#pal svg{height:42px;width:80px}#pal .xp{width:124px;justify-content:flex-start;gap:3px}#pal .xp b{color:var(--link);font-size:16px}
 #cw{position:relative;flex:1;min-height:0}#cv{width:100%;height:100%;display:block;touch-action:none;background:radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/20px 20px var(--bg)}
 #c3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}#cw.d3 #cv{visibility:hidden}#cw.d3 #hint{color:#dfe7ff}#cw.d3 #zm button{background:#0b1a4acc;color:#fff;border-color:#ffffff44}#cw.d3 #zm [aria-pressed=true],#zm #b3{background:var(--y);color:#111a33;border-color:var(--y);font-weight:700}#zm{z-index:1;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 20px);position:absolute;right:10px;top:10px;display:flex;gap:6px}#zm button{padding:0 12px}#hint{position:absolute;left:12px;top:12px;font-size:14px;color:var(--mute);pointer-events:none;max-width:52%}
-#dock{border-top:1px solid var(--line);padding:8px 14px;max-height:34%;overflow:auto;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;flex:none;background:var(--bg)}#dock:empty{display:none}.sws{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.sws [aria-pressed=true]{outline:3px solid var(--link);outline-offset:2px}.sc{width:30px;min-height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--line)}@media(pointer:coarse){.sc{width:40px;min-height:40px}}.bh{fill:#ffcb05;stroke:#111a33;stroke-width:1.6}.mh{fill:var(--bg);stroke:var(--link);stroke-width:2}.hh{fill:transparent;cursor:move}
+#dock{border-top:1px solid var(--line);padding:8px 14px;max-height:34%;overflow:auto;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;flex:none;background:var(--bg)}#dock:empty{display:none}@media(max-width:900px){#dock{max-height:132px}#hint{max-width:calc(100% - 24px)}#cw.stb #hint{display:none}}.sws{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.sws [aria-pressed=true]{outline:3px solid var(--link);outline-offset:2px}.sc{width:30px;min-height:30px;padding:0;border-radius:50%;background:var(--c);border:2px solid var(--line)}@media(pointer:coarse){.sc{width:40px;min-height:40px}}.bh{fill:#ffcb05;stroke:#111a33;stroke-width:1.6}.mh{fill:var(--bg);stroke:var(--link);stroke-width:2}.hh{fill:transparent;cursor:move}
 #dock label{display:flex;align-items:center;gap:8px;font-size:14px;flex:1 1 230px}#dock label span{flex:none}#dock input[type=range]{flex:1;accent-color:var(--link);height:32px;min-width:80px}#dock output{font:600 14px "IBM Plex Mono",monospace;min-width:62px;text-align:right}
 #dock .sel{flex:1 1 100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap}#dock .sel label{flex:none}select{min-height:40px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font-size:16px}
 .cmp{cursor:grab}.cmp text,.pl{font:600 9px "IBM Plex Sans Thai",sans-serif;user-select:none}.wire{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.wh{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}.wire.on{stroke-width:4}.pin{fill:#e2b84a;stroke:#6d5414;stroke-width:.8}.ph{fill:transparent;cursor:crosshair}.ph:hover,.ph.hot{fill:#ffcb05aa;stroke:var(--ink)}
 </style>
-<div id="cbar"><div id="cat" role="group" aria-label="หมวดอุปกรณ์"></div><input id="q" type="search" placeholder="ค้นหาอุปกรณ์" aria-label="ค้นหาอุปกรณ์"><button id="palb" class="ib" aria-controls="pal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button></div><div id="pal" aria-label="เพิ่มอุปกรณ์"></div><div id="cw"><svg id="cv" role="application" aria-label="พื้นที่ต่อวงจร"><g id="vp"><g id="gc"></g><g id="gw"></g><g id="gp"></g><g id="gh"></g><path id="tmp" class="wire" stroke="#ffcb05"/></g></svg><div id="hint"></div><div id="emp" hidden><b>เริ่มจากตรงไหนดี</b><p>เลือกอุปกรณ์จากแถบด้านบนได้เลย หรือเริ่มจากปุ่มนี้</p><div class="row"><button class="pri" data-e="l">เลือกบทเรียน</button><button data-e="b">วางบอร์ด ESP32</button><button data-e="o">เปิดงานที่มี</button></div></div><details id="ck"><summary></summary><ul></ul></details>
+<div id="cbar"><div id="cat" role="group" aria-label="หมวดอุปกรณ์"></div><input id="q" type="search" placeholder="ค้นหาอุปกรณ์" aria-label="ค้นหาอุปกรณ์"><button id="palb" class="ib" aria-controls="pal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button></div><div id="pal" aria-label="เพิ่มอุปกรณ์"></div><div id="cw"><svg id="cv" role="application" aria-label="พื้นที่ต่อวงจร"><g id="vp"><g id="gc"></g><g id="gw"></g><g id="gp"></g><g id="gh"></g><path id="tmp" class="wire" stroke="#ffcb05"/></g></svg><div id="hint"></div><div id="emp" hidden><b>เริ่มจากตรงไหนดี</b><p>เลือกอุปกรณ์จากแถบด้านบนได้เลย หรือเริ่มจากปุ่มนี้</p><div class="row"><button class="pri" data-e="l">เลือกบทเรียน</button><button data-e="t">บอร์ดทดลอง IoT</button><button data-e="b">วางบอร์ด ESP32</button><button data-e="o">เปิดงานที่มี</button></div></div><details id="ck"><summary></summary><ul></ul></details>
 <div id="zm"><button id="wx" hidden>ยกเลิกสาย</button><button id="b3" aria-pressed="false" title="ดูวงจรแบบสามมิติ">3D</button><button id="b3s" hidden aria-pressed="false">หมุนโชว์</button><button id="b3t" hidden>มุมบน</button><button id="und" title="Ctrl+Z">เลิกทำ</button><button id="zo" aria-label="ย่อ">−</button><button id="zi" aria-label="ขยาย">+</button><button id="zf">พอดีจอ</button><button id="mxc" class="ib" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div></div><div id="dock"></div></section><div id="sp1" class="spl" role="separator" aria-orientation="vertical" tabindex="0" aria-label="ปรับความกว้างหน้าวงจรกับหน้าโค้ด" title="ลากเพื่อปรับขนาด ดับเบิลคลิกเพื่อคืนค่าเดิม"></div>
 <section id="right" aria-label="โค้ดและผลลัพธ์">
 <style>
@@ -182,9 +182,9 @@ function lex(src){
   const R=expand(T,0,new Set());R.push({k:'eof',v:'จบไฟล์',line});return{toks:R,incs}
 }
 /* ---------- แยกโครงสร้าง ---------- */
-const HEADERS={'Wire.h':1,'Arduino.h':1,'DHT.h':1,'ESP32Servo.h':1,'Adafruit_GFX.h':1,'Adafruit_SSD1306.h':1,'LiquidCrystal_I2C.h':1,'Adafruit_MPU6050.h':1,'Adafruit_Sensor.h':1,'SPI.h':1,'math.h':1,'string.h':1,'stdio.h':1,'stdint.h':1,'stdlib.h':1,'WiFi.h':1,'PubSubClient.h':1,'Servo.h':1,'Keypad.h':1,'Adafruit_NeoPixel.h':1,'TM1637Display.h':1,'OneWire.h':1,'DallasTemperature.h':1,'WebServer.h':1,'ESP8266WiFi.h':1,'ESP8266WebServer.h':1,'BluetoothSerial.h':1,'Preferences.h':1,'EEPROM.h':1,'IRremote.h':1,'IRremote.hpp':1,'RTClib.h':1,'Stepper.h':1,'Adafruit_BMP280.h':1,'HX711.h':1,'WiFiS3.h':1,'Arduino_LED_Matrix.h':1,'Keyboard.h':1,'Mouse.h':1,'SD.h':1,'FS.h':1,'virtuabotixRTC.h':1,'BH1750.h':1};
+const HEADERS={'Wire.h':1,'Arduino.h':1,'DHT.h':1,'ESP32Servo.h':1,'Adafruit_GFX.h':1,'Adafruit_SSD1306.h':1,'LiquidCrystal_I2C.h':1,'Adafruit_MPU6050.h':1,'Adafruit_Sensor.h':1,'SPI.h':1,'math.h':1,'string.h':1,'stdio.h':1,'stdint.h':1,'stdlib.h':1,'WiFi.h':1,'PubSubClient.h':1,'Servo.h':1,'Keypad.h':1,'Adafruit_NeoPixel.h':1,'TM1637Display.h':1,'OneWire.h':1,'DallasTemperature.h':1,'WebServer.h':1,'ESP8266WiFi.h':1,'ESP8266WebServer.h':1,'BluetoothSerial.h':1,'Preferences.h':1,'EEPROM.h':1,'IRremote.h':1,'IRremote.hpp':1,'RTClib.h':1,'Stepper.h':1,'Adafruit_BMP280.h':1,'HX711.h':1,'WiFiS3.h':1,'Arduino_LED_Matrix.h':1,'Keyboard.h':1,'Mouse.h':1,'SD.h':1,'FS.h':1,'virtuabotixRTC.h':1,'BH1750.h':1,'LedControl.h':1,'ModbusMaster.h':1,'HardwareSerial.h':1};
 const ESPH={'WiFi.h':'esp32','WebServer.h':'esp32','BluetoothSerial.h':'esp32','Preferences.h':'esp32','ESP32Servo.h':'esp32','ESP8266WiFi.h':'e8','ESP8266WebServer.h':'e8'};
-const NEEDS={BH1750:['BH1750.h'],SDClass:['SD.h'],File:['SD.h'],SPIClass:['SPI.h'],IRsendClass:['IRremote.h','IRremote.hpp'],virtuabotixRTC:['virtuabotixRTC.h'],TwoWire:['Wire.h','Adafruit_SSD1306.h','LiquidCrystal_I2C.h','Adafruit_MPU6050.h','RTClib.h','Adafruit_BMP280.h'],WebServer:['WebServer.h'],ESP8266WebServer:['ESP8266WebServer.h'],BluetoothSerial:['BluetoothSerial.h'],Preferences:['Preferences.h'],EEPROMClass:['EEPROM.h'],IRrecvClass:['IRremote.h','IRremote.hpp'],RTC_DS3231:['RTClib.h'],DateTime:['RTClib.h'],Stepper:['Stepper.h'],Adafruit_BMP280:['Adafruit_BMP280.h'],HX711:['HX711.h'],DHT:['DHT.h'],Servo:['ESP32Servo.h','Servo.h'],Keypad:['Keypad.h'],Adafruit_NeoPixel:['Adafruit_NeoPixel.h'],TM1637Display:['TM1637Display.h'],OneWire:['OneWire.h'],DallasTemperature:['DallasTemperature.h'],LiquidCrystal_I2C:['LiquidCrystal_I2C.h'],Adafruit_SSD1306:['Adafruit_SSD1306.h'],Adafruit_MPU6050:['Adafruit_MPU6050.h'],KeyboardClass:['Keyboard.h'],MouseClass:['Mouse.h'],ArduinoLEDMatrix:['Arduino_LED_Matrix.h'],WiFiClass:['WiFiS3.h','WiFi.h','ESP8266WiFi.h'],WiFiClient:['WiFiS3.h','WiFi.h','ESP8266WiFi.h'],PubSubClient:['PubSubClient.h']};
+const NEEDS={LedControl:['LedControl.h'],ModbusMaster:['ModbusMaster.h'],BH1750:['BH1750.h'],SDClass:['SD.h'],File:['SD.h'],SPIClass:['SPI.h'],IRsendClass:['IRremote.h','IRremote.hpp'],virtuabotixRTC:['virtuabotixRTC.h'],TwoWire:['Wire.h','Adafruit_SSD1306.h','LiquidCrystal_I2C.h','Adafruit_MPU6050.h','RTClib.h','Adafruit_BMP280.h'],WebServer:['WebServer.h'],ESP8266WebServer:['ESP8266WebServer.h'],BluetoothSerial:['BluetoothSerial.h'],Preferences:['Preferences.h'],EEPROMClass:['EEPROM.h'],IRrecvClass:['IRremote.h','IRremote.hpp'],RTC_DS3231:['RTClib.h'],DateTime:['RTClib.h'],Stepper:['Stepper.h'],Adafruit_BMP280:['Adafruit_BMP280.h'],HX711:['HX711.h'],DHT:['DHT.h'],Servo:['ESP32Servo.h','Servo.h'],Keypad:['Keypad.h'],Adafruit_NeoPixel:['Adafruit_NeoPixel.h'],TM1637Display:['TM1637Display.h'],OneWire:['OneWire.h'],DallasTemperature:['DallasTemperature.h'],LiquidCrystal_I2C:['LiquidCrystal_I2C.h'],Adafruit_SSD1306:['Adafruit_SSD1306.h'],Adafruit_MPU6050:['Adafruit_MPU6050.h'],KeyboardClass:['Keyboard.h'],MouseClass:['Mouse.h'],ArduinoLEDMatrix:['Arduino_LED_Matrix.h'],WiFiClass:['WiFiS3.h','WiFi.h','ESP8266WiFi.h'],WiFiClient:['WiFiS3.h','WiFi.h','ESP8266WiFi.h'],PubSubClient:['PubSubClient.h']};
 const KW=new Set(['if','else','for','while','do','switch','case','default','break','continue','return','struct','enum','const','static','class','template','typedef','namespace','goto','try','catch','new','delete','sizeof','volatile','unsigned','signed','using']);
 function parse(src){
   const {toks,incs}=lex(src);let p=0;const structs={},enums={},enumT=new Set();
@@ -369,10 +369,10 @@ function compile(src,board){TB=board||BOARDS.esp32;
     case'id':{const v=find(e.v);if(v){const s=v.s;if(v.rf)emit(m=>{const r=m.L[s];m.S.push(r.c[r.k])});else if(v.g)emit(m=>{m.S.push(m.G[s])});else emit(m=>{m.S.push(m.L[s])});return v.t}
       if(e.v==='__DATE__'||e.v==='__TIME__'){push(e.v);return'cstr'}
       if(ast.enums.hasOwnProperty(e.v)){push(cval(ast.enums[e.v]));return'i32'}
-      if(F[e.v]){push(F[e.v]);return'fn'}if(OBJS[e.v]){const o=e.v;need(OBJS[o],l);emit(m=>{m.S.push(m.hw.objs[o])});return OBJS[e.v]}
+      if(F[e.v]){push(F[e.v]);return'fn'}if(OBJS[e.v]){const o=e.v;if(o==='Serial2'&&(TB.avr||TB.e8||TB.r4||TB.pico))err(`Serial2 ในตัวจำลองใช้ได้บนบอร์ด ESP32`,l);need(OBJS[o],l);emit(m=>{m.S.push(m.hw.objs[o])});return OBJS[e.v]}
       if(CONSTS.hasOwnProperty(e.v)){const v=TB.consts?.[e.v]??CONSTS[e.v];push(v);return Number.isInteger(v)?(TB.avr&&v<32768?'i16':'i32'):'f'}
       if(BUILTIN[e.v])err(`${e.v} เป็นฟังก์ชัน ต้องมีวงเล็บ เช่น ${e.v}()`,l);
-      if(/^(Blynk|SPI|Serial1|Serial2)$/.test(e.v))err(`ตัวจำลองรุ่นนี้ยังไม่รองรับ ${e.v}`,l);
+      if(/^(Blynk|SPI|Serial1)$/.test(e.v))err(`ตัวจำลองรุ่นนี้ยังไม่รองรับ ${e.v}`,l);
       err(`ยังไม่ได้ประกาศ “${e.v}”`+near(e.v),l)}
     case'idx':{const sv=code.length;if(e.a.k==='id'||e.a.k==='mem'||e.a.k==='idx'||e.a.k==='call'){const t0=typeOf(e.a);if(t0==='str'||t0==='cstr'){ex(e.a);conv(ex(e.i),'i32',l);emit(m=>{const i=m.S.pop(),s=m.S.pop();m.S.push(s.charCodeAt(i)||0)});return'char'}}
       const t=lval(e);emit(m=>{const k=m.S.pop(),c=m.S.pop();m.S.push(c[k])});return t}
@@ -485,8 +485,8 @@ const CONSTS={LSBFIRST:0,MSBFIRST:1,NEO_GRB:82,NEO_RGB:6,NEO_GRBW:210,NEO_KHZ800
  MPU6050_RANGE_2_G:0,MPU6050_RANGE_4_G:1,MPU6050_RANGE_8_G:2,MPU6050_RANGE_16_G:3,MPU6050_RANGE_250_DEG:0,MPU6050_RANGE_500_DEG:1,MPU6050_RANGE_1000_DEG:2,MPU6050_RANGE_2000_DEG:3,MPU6050_BAND_260_HZ:0,MPU6050_BAND_184_HZ:1,MPU6050_BAND_94_HZ:2,MPU6050_BAND_44_HZ:3,MPU6050_BAND_21_HZ:4,MPU6050_BAND_10_HZ:5,MPU6050_BAND_5_HZ:6};
 const v3={fields:['x','y','z'].map(n=>({n,t:'f'}))};
 const BSTRUCT={sensors_vec_t:v3,sensors_event_t:{fields:[{n:'acceleration',t:'sensors_vec_t'},{n:'gyro',t:'sensors_vec_t'},{n:'temperature',t:'f'}]}};
-const OBJS={Keyboard:'KeyboardClass',Mouse:'MouseClass',Serial:'HardwareSerial',SPI:'SPIClass',SD:'SDClass',IrSender:'IRsendClass',Wire:'TwoWire',WiFi:'WiFiClass',EEPROM:'EEPROMClass',IrReceiver:'IRrecvClass'};
-BSTRUCT.virtuabotixRTC={fields:['seconds','minutes','hours','dayofweek','dayofmonth','month','year'].map(n=>({n,t:'i32'}))};Object.assign(CONSTS,{FILE_READ:1,FILE_WRITE:2,FILE_APPEND:3});BSTRUCT.IRData={fields:[{n:'command',t:'u16'},{n:'address',t:'u16'},{n:'decodedRawData',t:'u32'},{n:'protocol',t:'i32'},{n:'flags',t:'u8'}]};BSTRUCT.IRrecvClass={fields:[{n:'decodedIRData',t:'IRData'}]};
+const OBJS={Keyboard:'KeyboardClass',Mouse:'MouseClass',Serial:'HardwareSerial',Serial2:'HardwareSerial',SPI:'SPIClass',SD:'SDClass',IrSender:'IRsendClass',Wire:'TwoWire',WiFi:'WiFiClass',EEPROM:'EEPROMClass',IrReceiver:'IRrecvClass'};
+BSTRUCT.ModbusMaster={fields:[{n:'ku8MBSuccess',t:'u8'},{n:'ku8MBResponseTimedOut',t:'u8'}]};Object.assign(CONSTS,{SERIAL_8N1:0x800001c});BSTRUCT.virtuabotixRTC={fields:['seconds','minutes','hours','dayofweek','dayofmonth','month','year'].map(n=>({n,t:'i32'}))};Object.assign(CONSTS,{FILE_READ:1,FILE_WRITE:2,FILE_APPEND:3});BSTRUCT.IRData={fields:[{n:'command',t:'u16'},{n:'address',t:'u16'},{n:'decodedRawData',t:'u32'},{n:'protocol',t:'i32'},{n:'flags',t:'u8'}]};BSTRUCT.IRrecvClass={fields:[{n:'decodedIRData',t:'IRData'}]};
 Object.assign(CONSTS,{WL_IDLE_STATUS:0,WL_NO_SSID_AVAIL:1,WL_CONNECTED:3,WL_CONNECT_FAILED:4,WL_DISCONNECTED:6,WIFI_STA:1,WIFI_AP:2,WIFI_OFF:0});
 const SIMWIFI={ssid:'BEN2-Lab',pass:'ben2iot2'};
 const tmatch=(f,t)=>{const a=f.split('/'),b=t.split('/');for(let i=0;i<a.length;i++){if(a[i]==='#')return true;if(b[i]===undefined||(a[i]!=='+'&&a[i]!==b[i]))return false}return a.length===b.length};
@@ -545,11 +545,11 @@ class Oled{constructor(w,h){this.w=w;this.h=h;this.b=new Uint8Array(w*h);this.x=
    const g=ch.charCodeAt(0)===247||ch.charCodeAt(0)===176?[0,6,9,9,6]:FONT[ch.charCodeAt(0)-32]||[127,65,65,65,127];for(let i=0;i<6;i++)for(let j=0;j<8;j++){const on=i<5&&g[i]>>j&1;if(on)this.rect(this.x+i*this.s,this.y+j*this.s,this.s,this.s,this.c);else if(this.bg!==null)this.rect(this.x+i*this.s,this.y+j*this.s,this.s,this.s,this.bg)}this.x+=6*this.s}}}
 const G_=(min,max,f,ret='void')=>({min,max,ret,fn:(m,o,a,t)=>f(o,a,m,t)});
 const cs=(...ix)=>ts=>{for(const i of ix)if(ts[i]==='str')throw new CErr(`ค่าตัวที่ ${i+1} ต้องเป็นข้อความแบบ char* ให้เติม .c_str() ต่อท้าย String`);return'bool'};
-const rxo=(m,o)=>o.bt?m.hw.brx:m.hw.rx,sero=(m,o)=>x=>{if(!o.bt)return m.hw.ser(x);if(!m.hw.btName)m.hw.warn('btb','ต้องเรียก SerialBT.begin("ชื่อ") ก่อน');else m.hw.cb.bt?.(x)};
-const SERM={begin:G_(1,4,(o,a,m)=>{m.hw.serOn=true;m.hw.baud=a[0]}),end:G_(0,0,()=>0),flush:G_(0,0,()=>0),setTimeout:G_(1,1,()=>0),available:G_(0,0,(o,a,m)=>rxo(m,o).length,'i32'),peek:G_(0,0,(o,a,m)=>rxo(m,o)[0]??-1,'i32'),read:G_(0,0,(o,a,m)=>rxo(m,o).length?rxo(m,o).shift():-1,'i32'),
+const rxo=(m,o)=>o.u?m.hw.uRx(o):o.bt?m.hw.brx:m.hw.rx,sero=(m,o)=>x=>{if(o.u)return m.hw.uTx(o,bytes(x));if(!o.bt)return m.hw.ser(x);if(!m.hw.btName)m.hw.warn('btb','ต้องเรียก SerialBT.begin("ชื่อ") ก่อน');else m.hw.cb.bt?.(x)};
+const SERM={begin:G_(1,6,(o,a,m)=>{if(o.u){o.baud=a[0];o.rp=a[2]>0?a[2]:16;o.tp=a[3]>0?a[3]:17;o.rx=[];o.rq=[];o.tb=[];return}m.hw.serOn=true;m.hw.baud=a[0]}),end:G_(0,0,()=>0),flush:G_(0,0,()=>0),setTimeout:G_(1,1,()=>0),available:G_(0,0,(o,a,m)=>rxo(m,o).length,'i32'),peek:G_(0,0,(o,a,m)=>rxo(m,o)[0]??-1,'i32'),read:G_(0,0,(o,a,m)=>rxo(m,o).length?rxo(m,o).shift():-1,'i32'),
    readString:G_(0,0,(o,a,m)=>deco(rxo(m,o).splice(0)),'str'),readStringUntil:G_(1,1,(o,a,m)=>{const r=rxo(m,o),i=r.indexOf(a[0]&255);const s=deco(r.splice(0,i<0?r.length:i));if(i>=0)r.shift();return s},'str'),
    parseInt:G_(0,0,(o,a,m)=>{const r=rxo(m,o),x=/^[^\d-]*(-?\d+)/.exec(deco(r));if(!x){r.length=0;return 0}r.splice(0,x[0].length);return parseInt(x[1])|0},'i32'),parseFloat:G_(0,0,(o,a,m)=>{const r=rxo(m,o),x=/^[^\d-]*(-?\d+\.?\d*)/.exec(deco(r));if(!x){r.length=0;return 0}r.splice(0,x[0].length);return parseFloat(x[1])},'f'),
-   write:G_(1,2,(o,a,m,t)=>{sero(m,o)(typeof a[0]==='number'?String.fromCharCode(a[0]&255):toStr(a[0],t[0]));return 1},'i32'),...PRINT((m,o,s)=>{m.t+=2;sero(m,o)(s)})};
+   write:G_(1,2,(o,a,m,t)=>{if(o.u){const b=typeof a[0]==='number'?[a[0]&255]:Array.isArray(a[0])?a[0].slice(0,a[1]??a[0].length).map(x=>x&255):bytes(toStr(a[0],t[0])).slice(0,a[1]);m.hw.uTx(o,b);return b.length}sero(m,o)(typeof a[0]==='number'?String.fromCharCode(a[0]&255):toStr(a[0],t[0]));return 1},'i32'),...PRINT((m,o,s)=>{m.t+=2;sero(m,o)(s)})};
 const CLASSES={hw_timer_t:{m:{}},
  WiFiClient:{min:0,make:()=>({}),m:{}},
  WiFiClass:{m:{begin:G_(1,2,(o,a,m,t)=>{const s=toStr(a[0],t[0]),p=a.length>1?toStr(a[1],t[1]):'';o.ssid=s;if(s===SIMWIFI.ssid&&p===SIMWIFI.pass)o.at=m.t+1.4e6;else{o.at=Infinity;m.hw.warn('wf',`ในตัวจำลองมี WiFi เดียว ชื่อ ${SIMWIFI.ssid} รหัส ${SIMWIFI.pass} (ไม่ควรใส่รหัส WiFi จริงในงานที่ส่ง)`)}return 6},'u8'),status:G_(0,0,(o,a,m)=>m.hw.online()?3:6,'u8'),isConnected:G_(0,0,(o,a,m)=>+m.hw.online(),'bool'),mode:G_(1,1,()=>1,'bool'),disconnect:G_(0,2,o=>{o.at=undefined;return 1},'bool'),reconnect:G_(0,0,(o,a,m)=>{if(o.ssid===SIMWIFI.ssid)o.at=m.t+1.4e6;return 1},'bool'),setSleep:G_(1,1,()=>1,'bool'),localIP:G_(0,0,(o,a,m)=>m.hw.online()?'192.168.1.50':'0.0.0.0','str'),SSID:G_(0,0,(o,a,m)=>m.hw.online()?o.ssid:'','str'),RSSI:G_(0,0,(o,a,m)=>m.hw.online()?-55-Math.floor(Math.random()*6):0,'i32'),macAddress:G_(0,0,()=>'24:6F:28:BE:20:02','str')}},
@@ -610,6 +610,10 @@ Object.assign(CLASSES,{WebServer:WEB,ESP8266WebServer:WEB,Preferences:{min:0,mak
  Adafruit_NeoPixel:{min:2,max:3,make:a=>({n:a[0],pin:a[1],px:new Array(Math.min(a[0],256)).fill(0),br:255}),m:(()=>{const col=(r,g,b)=>((r&255)<<16|(g&255)<<8|b&255)>>>0;return{begin:G_(0,0,()=>0),show:G_(0,0,(o,a,m)=>{const h=m.hw,c=h.comps.find(c=>c.type==='neopixel'&&h.linked(o.pin,c,'DIN'));m.t+=30*o.n+50;if(!c){h.warn('np',`ไม่พบ NeoPixel ที่ขา ${o.pin} ตรวจสาย DIN`);return}if(h.powered(c))c.px=o.px.map(v=>[v>>16&255,v>>8&255,v&255].map(x=>x*o.br/255))}),
    setPixelColor:G_(2,4,(o,a)=>{const i=a[0];if(i>=0&&i<o.px.length)o.px[i]=a.length>=4?col(a[1],a[2],a[3]):a[1]>>>0}),getPixelColor:G_(1,1,(o,a)=>o.px[a[0]]||0,'u32'),Color:G_(3,4,(o,a)=>col(a[0],a[1],a[2]),'u32'),clear:G_(0,0,o=>{o.px.fill(0)}),fill:G_(0,3,(o,a)=>{const s=a[1]||0;o.px.fill((a[0]||0)>>>0,s,a[2]?s+a[2]:undefined)}),setBrightness:G_(1,1,(o,a)=>{o.br=a[0]&255}),numPixels:G_(0,0,o=>o.n,'u16'),gamma32:G_(1,1,(o,a)=>a[0],'u32'),
    ColorHSV:G_(1,3,(o,a)=>{const H=(a[0]&65535)/65536*6,s=(a[1]??255)/255,v=a[2]??255,f=k=>{const x=(k+H)%6;return v*(1-s*Math.max(0,Math.min(1,x,4-x)))};return col(f(5),f(3),f(1))},'u32')}})()},
+ LedControl:{min:3,max:4,make:a=>({din:a[0],clk:a[1],cs:a[2]}),m:(()=>{const w=(o,m,r,v)=>{m.t+=40;const c=m.hw.mxOf(o);if(c)mxSet(c,r,v)},S={' ':0,'-':1,_:8,'.':128,H:0x37,L:14,P:0x67,A:0x77,B:31,C:13,D:61,E:0x4F,F:0x47};return{
+  shutdown:G_(2,2,(o,a,m)=>w(o,m,12,a[1]?0:1)),setIntensity:G_(2,2,(o,a,m)=>w(o,m,10,a[1]&15)),setScanLimit:G_(2,2,(o,a,m)=>w(o,m,11,a[1]&7)),clearDisplay:G_(1,1,(o,a,m)=>{for(let i=0;i<8;i++)w(o,m,i+1,0)}),getDeviceCount:G_(0,0,()=>1,'i32'),setDigit:G_(4,4,(o,a,m)=>{if(a[1]>=0&&a[1]<8&&a[2]<16)w(o,m,a[1]+1,MXF[a[2]]|(a[3]?128:0))}),setRow:G_(3,3,(o,a,m)=>{if(a[1]>=0&&a[1]<8)w(o,m,a[1]+1,a[2]&255)}),
+  setChar:G_(4,4,(o,a,m)=>{const k=String.fromCharCode(a[2]&127).toUpperCase();if(a[1]>=0&&a[1]<8)w(o,m,a[1]+1,(k>='0'&&k<='9'?MXF[+k]:S[k]||0)|(a[3]?128:0))})}})()},
+ ModbusMaster:{min:0,make:()=>({ku8MBSuccess:0,ku8MBResponseTimedOut:226,buf:[]}),m:(()=>{const rq=fn=>G_(2,2,(o,a,m)=>{const h=m.hw,u=o.s;if(!u){h.warn('mbb','ต้องเรียก node.begin(หมายเลขเซนเซอร์, Serial2) ก่อน');return 226}h.uRx(u);u.rx=[];u.rq=[];const q=[o.id&255,fn,a[0]>>8&255,a[0]&255,a[1]>>8&255,a[1]&255],k=crc16(q);h.uTx(u,[...q,k&255,k>>8]);const r=u.rq.map(x=>x.b),end=u.rq.at(-1)?.at;u.rq=[];if(!r.length){if(!m.inISR)m.wait=m.t+2e6;return 226}if(!m.inISR)m.wait=end;if(r[1]&128)return r[2];o.buf=[];for(let i=0;i<r[2];i+=2)o.buf.push(r[3+i]<<8|r[4+i]);return 0},'u8');return{begin:G_(2,2,(o,a)=>{o.id=a[0];o.s=a[1]}),preTransmission:G_(1,1,()=>0),postTransmission:G_(1,1,()=>0),readInputRegisters:rq(4),readHoldingRegisters:rq(3),getResponseBuffer:G_(1,1,(o,a)=>o.buf[a[0]]??65535,'u16'),clearResponseBuffer:G_(0,0,o=>{o.buf=[]})}})()},
  TM1637Display:{min:2,max:3,make:a=>({clk:a[0],dio:a[1],br:0}),m:(()=>{const put=(o,m,d,colon)=>{const h=m.hw,c=h.comps.find(c=>c.type==='tm1637'&&h.linked(o.clk,c,'CLK')&&h.linked(o.dio,c,'DIO'));m.t+=900;if(!c||!h.powered(c)){h.warn('tm','ไม่พบจอ TM1637 ตรวจสาย CLK, DIO และไฟเลี้ยง');return}if(!o.br){h.warn('tb','จอ TM1637 จะไม่ติดจนกว่าจะเรียก setBrightness(1 ถึง 7)')}c.dig=o.br?d:'    ';c.colon=!!colon};
    const num=(o,m,n,lz,len=4,pos=0,dots=0)=>{let s=String(Math.trunc(n));s=lz?s.padStart(len,'0'):s.padStart(len);s=s.slice(-len);const b=(o.buf||'    ').split('');for(let i=0;i<len;i++)b[pos+i]=s[i];o.buf=b.join('').slice(0,4);put(o,m,o.buf,dots&64)};
    return{setBrightness:G_(1,2,(o,a)=>{o.br=a[1]===0?0:Math.max(1,a[0]&7)}),clear:G_(0,0,(o,a,m)=>{o.buf='    ';put(o,m,o.buf,0)}),showNumberDec:G_(1,4,(o,a,m)=>num(o,m,a[0],a[1],a[2],a[3])),showNumberDecEx:G_(1,5,(o,a,m)=>num(o,m,a[0],a[2],a[3],a[4],a[1]))}})()},
@@ -738,7 +742,7 @@ const BOARDS={esp32:{name:'ESP32',v:3.3,bits:12,v5:'VIN',adc:NS(36,39,34,35,32,3
 for(const k in BOARDS)BOARDS[k].spi=SPIP[k];for(const k in BOARDS)BOARDS[k].set=new Set(DEFS[k].pins.map(p=>BOARDS[k].num(p.n)).filter(x=>x>=0));
 BOARDS.pico.set.add(64); // ไฟบน Pico W ต่อผ่านชิป WiFi ไม่ได้ออกที่ขา
 class Sim{
- constructor(comps,wires,cb={}){this.cb=cb;this.mot={};this.B=BOARDS[comps.find(c=>BOARDS[c.type])?.type]||BOARDS.esp32;this.comps=comps.map(c=>({id:c.id,type:c.type,p:c.p,x:c.x,y:c.y}));this.wires=wires;this.P={};this.ints={};this.rx=[];this.objs={Serial:{},SPI:{},SD:{},IrSender:{},Wire:{on:false,sda:this.B.sda,scl:this.B.scl},WiFi:{},Keyboard:{on:0},Mouse:{on:0},EEPROM:{},IrReceiver:{decodedIRData:{command:0,address:0,decodedRawData:0,protocol:0,flags:0}}};this.kept={};this.nv=cb.nv||{};this.brx=[];this.irq=[];this.epoch=cb.epoch??(()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds())})();this.stT=0;this.adcBits=this.B.bits;this.warned=new Set();this.vm=null;this.dirty=true;this.lastT=0;this.led={};this.on={};this.pow={};this.build()}
+ constructor(comps,wires,cb={}){this.cb=cb;comps=expand(comps,wires);this.mot={};this.B=BOARDS[comps.find(c=>BOARDS[c.type])?.type]||BOARDS.esp32;this.comps=comps.map(c=>({id:c.id,type:c.type,p:c.p,x:c.x,y:c.y,...(c.host?{host:c.host,lo:c.lo,nm:c.nm,un:c.un,k:c.k}:{})}));this.wires=wires;this.P={};this.ints={};this.rx=[];this.objs={Serial:{},Serial2:{u:2,rx:[],rq:[],tb:[]},SPI:{},SD:{},IrSender:{},Wire:{on:false,sda:this.B.sda,scl:this.B.scl},WiFi:{},Keyboard:{on:0},Mouse:{on:0},EEPROM:{},IrReceiver:{decodedIRData:{command:0,address:0,decodedRawData:0,protocol:0,flags:0}}};this.kept={};this.nv=cb.nv||{};this.brx=[];this.irq=[];this.epoch=cb.epoch??(()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes(),d.getSeconds())})();this.stT=0;this.adcBits=this.B.bits;this.warned=new Set();this.vm=null;this.dirty=true;this.lastT=0;this.led={};this.on={};this.pow={};this.build()}
  load(src){this.vm=!this.esp&&noBoard(this.comps)?NullVM():this.B.py?new PyVM(compilePy(src,this.B),this):new VM(compile(src,this.B),this)}
  get t(){return this.at??(this.vm?this.vm.t:0)}
  warn(k,s){if(!this.warned.has(k)){this.warned.add(k);this.cb.warn?.(s)}}
@@ -752,9 +756,9 @@ class Sim{
  broker(t,s,keep,dir){if(this.cb.net){if(this.cb.net.pub(t,s,keep))this.cb.mqtt?.(t,s,dir);return}if(keep){if(s==='')delete this.kept[t];else this.kept[t]=s}const o=this.mq;if(o&&this.mqOn(o)&&o.subs.some(f=>tmatch(f,t))&&o.q.length<50)o.q.push([t,s]);this.cb.mqtt?.(t,s,dir)}
  /* โครงข่ายสาย */
  build(){const up=new Map(),find=k=>{while(up.get(k)!==k){up.set(k,up.get(up.get(k)));k=up.get(k)}return k};for(const c of this.comps)for(const p of DEFS[c.type].pins)up.set(c.id+'.'+p.n,c.id+'.'+p.n);
-  const un=(a,b)=>{if(up.has(a)&&up.has(b))up.set(find(a),find(b))};const esp=this.comps.find(c=>BOARDS[c.type]);this.esp=esp;const E=esp?esp.id+'.':'?';un(E+'GND2',E+'GND');un(E+'GND3',E+'GND');for(let i=4;i<9;i++)un(E+'GND'+i,E+'GND');un(E+'5V2',E+'5V');un(E+'3V3b',E+'3V3');un(E+'3V3c',E+'3V3');if(esp?.type==='leonardo'){un(E+'SDA',E+'D2');un(E+'SCL',E+'D3')}else if(this.B.uf){un(E+'SDA',E+'A4');un(E+'SCL',E+'A5')}for(const c of this.comps)if(c.type==='seg7')un(c.id+'.K',c.id+'.K2');for(const w of this.wires)un(w.a,w.b);
-  const holes=new Set();for(const b of this.comps)if(b.type==='breadboard'){const at=new Map();for(const p of DEFS.breadboard.pins){const k=b.id+'.'+p.n;holes.add(k);at.set((b.x+p.x)+','+(b.y+p.y),k);un(k,b.id+'.'+(p.n[0]<'f'?'a':'f')+p.n.slice(1))}for(const c of this.comps)if(c!==b&&c.type!=='breadboard')for(const p of DEFS[c.type].pins){const h=at.get((c.x+p.x)+','+(c.y+p.y));if(h)un(h,c.id+'.'+p.n)}}
-  this.net={};const gs=this.comps.filter(c=>c.type==='gnd').map(c=>c.id+'.GND');gs.forEach((g,i)=>un(gs[0],g));if(esp&&gs[0])un(gs[0],E+'GND');const rf=this.comps.find(c=>c.type==='psu')||this.comps.find(c=>c.type==='battery')||this.comps.find(c=>c.type==='lipo')||this.comps.find(c=>PNEG[c.type])||this.comps.find(c=>c.type==='fgen');const sy=this.comps.some(c=>DIG[c.type]?.sym||['vcc','lsw','lclk','lprobe','hexd'].includes(c.type));const idx=new Map([[find(E+'GND')||(gs[0]?find(gs[0]):rf&&!sy?find(rf.id+(rf.type==='battery'||PNEG[rf.type]?'.−':'.GND')):'g'),0]]);for(const k of [...up.keys()].sort((a,b)=>holes.has(a)-holes.has(b))){const r=find(k);if(!idx.has(r)){if(holes.has(k))continue;idx.set(r,idx.size)}this.net[k]=idx.get(r)}this.N=idx.size;this.cnt=new Array(this.N).fill(0);for(const k in this.net)this.cnt[this.net[k]]++;this.digs=this.comps.filter(c=>DIG[c.type]||c.type==='ne555');this.outN=new Set(this.comps.flatMap(c=>(DIG[c.type]?.out||[]).map(o=>this.nt(c,o))));this.dyn=this.comps.filter(c=>DYN.has(c.type));this.bz=this.comps.filter(c=>c.type==='buzzer');this.taps=this.comps.filter(c=>c.type==='meter'||c.type==='scope');
+  const un=(a,b)=>{if(up.has(a)&&up.has(b))up.set(find(a),find(b))};const esp=this.comps.find(c=>BOARDS[c.type]);this.esp=esp;const E=esp?esp.id+'.':'?';un(E+'GND2',E+'GND');un(E+'GND3',E+'GND');for(let i=4;i<9;i++)un(E+'GND'+i,E+'GND');un(E+'5V2',E+'5V');un(E+'3V3b',E+'3V3');un(E+'3V3c',E+'3V3');if(esp?.type==='leonardo'){un(E+'SDA',E+'D2');un(E+'SCL',E+'D3')}else if(this.B.uf){un(E+'SDA',E+'A4');un(E+'SCL',E+'A5')}for(const c of this.comps)if(c.type==='seg7')un(c.id+'.K',c.id+'.K2');for(const c of this.comps){if(DEFS[c.type].jn)for(const p of DEFS[c.type].pins)if(p.j)un(c.id+'.'+p.n,c.id+'.'+p.j);if(c.un)for(const[a,b]of c.un)un(c.id+'.'+a,c.host+'.'+b)}for(const w of this.wires)un(w.a,w.b);
+  const holes=new Set();for(const b of this.comps)if(isBB(b)){const at=new Map(),bd=BOARDS[b.type];for(const p of DEFS[b.type].pins){const k=b.id+'.'+p.n;if(b.type!=='breadboard'&&!p.h){if(!bd||bd.num(p.n)<0&&!bd.rails[p.n]&&p.n!=='GND')holes.add(k);continue}holes.add(k);at.set((b.x+p.x)+','+(b.y+p.y),k);if(b.type==='breadboard')un(k,b.id+'.'+(p.n[0]<'f'?'a':'f')+p.n.slice(1))}for(const c of this.comps)if(c!==b&&!isBB(c)&&!c.host)for(const p of DEFS[c.type].pins){const h=at.get((c.x+p.x)+','+(c.y+p.y));if(h)un(h,c.id+'.'+p.n)}}
+  this.net={};const gs=this.comps.filter(c=>c.type==='gnd').map(c=>c.id+'.GND');gs.forEach((g,i)=>un(gs[0],g));if(esp&&gs[0])un(gs[0],E+'GND');const rf=this.comps.find(c=>c.type==='psu')||this.comps.find(c=>c.type==='battery')||this.comps.find(c=>c.type==='lipo')||this.comps.find(c=>PNEG[c.type])||this.comps.find(c=>c.type==='fgen');const sy=this.comps.some(c=>DIG[c.type]?.sym||['vcc','lsw','lclk','lprobe','hexd'].includes(c.type));const idx=new Map([[find(E+'GND')||(gs[0]?find(gs[0]):rf&&!sy?find(rf.id+(rf.type==='battery'||PNEG[rf.type]?'.−':'.GND')):'g'),0]]);for(const k of [...up.keys()].sort((a,b)=>holes.has(a)-holes.has(b))){const r=find(k);if(!idx.has(r)){if(holes.has(k))continue;idx.set(r,idx.size)}this.net[k]=idx.get(r)}this.N=idx.size;this.cnt=new Array(this.N).fill(0);for(const k in this.net)this.cnt[this.net[k]]++;this.digs=this.comps.filter(c=>DIG[c.type]||c.type==='ne555');this.outN=new Set(this.comps.flatMap(c=>(DIG[c.type]?.out||[]).map(o=>this.nt(c,o))));this.dyn=this.comps.filter(c=>DYN.has(c.type));this.mx=this.comps.filter(c=>c.type==='max7219');this.bz=this.comps.filter(c=>c.type==='buzzer');this.taps=this.comps.filter(c=>c.type==='meter'||c.type==='scope');
   this.pinNet={};if(esp)for(const p of DEFS[esp.type].pins){const g=this.B.num(p.n);if(g>=0)this.pinNet[g]=this.net[E+p.n]}const bat=this.comps.filter(c=>['battery','psu','buck'].includes(c.type)||POUT[c.type]).map(c=>this.net[c.id+'.'+({psu:'5V',buck:'OUT+'}[c.type]||POUT[c.type]||'+')]);this.src=esp?Object.entries(this.B.rails).map(([k,v])=>[this.net[E+k],v,k]).filter(x=>!(x[2]==='VIN'&&bat.includes(x[0]))):[];this.vin=esp&&bat.includes(this.net[E+'VIN'])?this.net[E+'VIN']:undefined;this.pwInit();this.railS=new Set([0,...this.src.map(x=>x[0]),...bat,...this.comps.filter(c=>c.type==='psu').map(c=>this.net[c.id+'.3V3'])]);
   this.adj=Array.from({length:this.N},()=>[]);for(const c of this.comps)if(c.type==='resistor'){const a=this.nt(c,'1'),b=this.nt(c,'2');this.adj[a].push(b);this.adj[b].push(a)}
   this.acInit();this.V=new Array(this.N).fill(0);this.uf=this.V.map((_,i)=>i);this.fx={0:1};this.dirty=true}
@@ -771,7 +775,7 @@ class Sim{
  touch(){if(this.dyn.length&&!this.inAdv&&this.vm)this.adv(this.vm.t);if(this.t-this.stT>500&&this.has2('stepper'))this.coils();this.stT=this.t;if(this.dirty&&this.t-this.lastT>2)this.solve();this.accum();this.dirty=true}
  accum(){const dt=this.t-this.lastT;if(dt>0){if(this.taps.length)this.tap(dt);for(const k in this.led)this.led[k].q+=this.led[k].i*dt;this.accT=(this.accT||0)+dt;this.lastT=this.t}}
  pinMode(g,m){const p=this.pin(g);if(!p)return;if(m===3&&this.B.inonly.has(g)){this.warn('io'+g,`GPIO ${g} เป็นขาอินพุตอย่างเดียว ใช้เป็น OUTPUT ไม่ได้`);return}if((m===5||m===9)&&this.B.inonly.has(g))this.warn('pu'+g,`GPIO ${g} ไม่มีตัวต้านทาน pull-up/pull-down ภายใน ต้องต่อภายนอกเอง`);this.touch();p.set=true;p.mode=m===3?'out':m===5&&!this.B.inonly.has(g)?'up':m===9&&!this.B.inonly.has(g)?'down':'in';this.edges()}
- dWrite(g,v){const p=this.pin(g);if(!p)return;if(p.mode==='pwm')return;if(p.mode!=='out'){this.warn('pm'+g,`สั่ง digitalWrite(${g}) แต่ยังไม่ได้ตั้ง pinMode(${g}, OUTPUT)`);p.val=v;return}if(p.val===v)return;this.touch();p.val=v;if(v)p.rise=this.t;else p.pulse={t:this.t,w:this.t-(p.rise||0)};if(this.digs.length)this.solve();this.edges()}
+ dWrite(g,v){const p=this.pin(g);if(!p)return;if(p.mode==='pwm')return;if(p.mode!=='out'){this.warn('pm'+g,`สั่ง digitalWrite(${g}) แต่ยังไม่ได้ตั้ง pinMode(${g}, OUTPUT)`);p.val=v;return}if(p.val===v)return;this.touch();p.val=v;if(v&&this.mx.length)this.mxClk(g);if(v)p.rise=this.t;else p.pulse={t:this.t,w:this.t-(p.rise||0)};if(this.digs.length)this.solve();this.edges()}
  attach(g,f,r){const p=this.pin(g);if(!p)return 0;if(this.B.inonly.has(g)){this.warn('io'+g,`GPIO ${g} เป็นขาอินพุตอย่างเดียว ใช้ PWM ไม่ได้`);return 0}if(!(this.B.avr||this.B.r4)&&(f*2**r>80e6||r<1||r>16)){this.warn('lr'+g,`ความถี่ ${f} Hz กับความละเอียด ${r} บิต ใช้ร่วมกันไม่ได้ (ลดความถี่หรือจำนวนบิต)`);return 0}this.touch();p.mode='pwm';p.freq=f;p.res=r;p.duty=0;p.set=true;return 1}
  duty(g,d){const p=this.pin(g);if(!p)return 0;if(p.mode!=='pwm'){this.warn('ld'+g,`ต้องเรียก ledcAttach(${g}, ความถี่, บิต) ก่อน ledcWrite()`);return 0}const mx=2**p.res;if(d>mx||d<0)this.warn('dm'+g,`ค่า ${d} เกินช่วง PWM ${p.res} บิต (0 ถึง ${mx-1})`);this.pwm(g,p.freq,d>=mx-1?1:Math.max(0,d)/mx);return 1}
  pwm(g,f,d){const p=this.pin(g);if(!p||(p.freq===f&&p.duty===d))return;this.touch();p.freq=f;p.duty=d;p.end=0}
@@ -795,13 +799,13 @@ class Sim{
  solve(){this.solve1();if(!this.inAdv)this.settle();else if(this.digs.length)this.settle()}
  solve1(){this.dirty=false;const pw=Object.values(this.P).filter(p=>p.mode==='pwm'&&p.duty>0&&p.duty<1);let D=[...new Set(pw.map(p=>p.duty))].sort((a,b)=>a-b);if(D.length>6)D=D.filter((_,i)=>i%Math.ceil(D.length/6)===0);const ph=[];let a=0;for(const d of[...D,1]){ph.push([a,d-a]);a=d}
   for(let it=0;it<4;it++){const V=new Array(this.N).fill(0),I={};this.phV=[];for(const[t,w]of ph){if(w<=0)continue;const r=this.dc(t);this.phV.push([t,w,r.V]);for(let i=0;i<this.N;i++)V[i]+=r.V[i]*w;for(const k in r.I)I[k]=(I[k]||0)+r.I[k]*w;for(const k in r.I)this.pk[k]=Math.max(this.pk[k]||0,r.I[k])}
-   this.V=V;for(const k in I)(this.led[k]=this.led[k]||{q:0,i:0}).i=I[k];let ch=false;for(const c of this.comps){const d=DEFS[c.type];const pn=c.type==='l298n'?'12V':'VCC';if(BOARDS[c.type]||!d.pins.some(p=>p.n===pn))continue;const v=V[this.nt(c,pn)]-V[this.nt(c,'GND')];const ok=v>(d.v5||c.type==='l298n'||c.type==='lcd'||c.type==='hcsr04'||c.type==='servo'?4:2.8);if(v>1&&!ok)this.warn('lv'+c.id,c.type==='l298n'?'L298N ต้องต่อแบตเตอรี่อย่างน้อย 6V ที่ขา 12V':`${d.name} ต้องใช้ไฟ 5V ให้ต่อ VCC กับขา ${this.B.v5}`);if(v<-1)this.warn('rv'+c.id,`${d.name} ต่อขั้วไฟกลับด้าน!`);if(ok!==!!this.pow[c.id]){this.pow[c.id]=ok;ch=true}}if(!ch&&(it>1||!this.comps.some(c=>['acs712','laser','buck'].includes(c.type)||(c.type==='relay'&&!this.drive(c,'IN')))))break}
+   this.V=V;for(const k in I)(this.led[k]=this.led[k]||{q:0,i:0}).i=I[k];let ch=false;for(const c of this.comps){const d=DEFS[c.type];const pn=c.type==='l298n'?'12V':'VCC';if(BOARDS[c.type]||!d.pins.some(p=>p.n===pn))continue;const v=V[this.nt(c,pn)]-V[this.nt(c,'GND')];const ok=v>(d.v5&&!c.lo||c.type==='l298n'||c.type==='lcd'||c.type==='hcsr04'||c.type==='servo'?c.lo||4:2.8);if(v>1&&!ok)this.warn('lv'+c.id,c.type==='l298n'?'L298N ต้องต่อแบตเตอรี่อย่างน้อย 6V ที่ขา 12V':`${d.name} ต้องใช้ไฟ 5V ให้ต่อ VCC กับขา ${this.B.v5}`);if(v<-1)this.warn('rv'+c.id,`${d.name} ต่อขั้วไฟกลับด้าน!`);if(ok!==!!this.pow[c.id]){this.pow[c.id]=ok;ch=true}}if(!ch&&(it>1||!this.comps.some(c=>['acs712','laser','buck'].includes(c.type)||(c.type==='relay'&&!this.drive(c,'IN')))))break}
   for(const c of this.comps)if(c.type==='track'){this.mot[c.id+'L']=this.V[this.nt(c,'ML+')]-this.V[this.nt(c,'ML−')];this.mot[c.id+'R']=this.V[this.nt(c,'MR+')]-this.V[this.nt(c,'MR−')]}else if(c.type==='motor'||c.type==='lamp'||DEFS[c.type].load)this.mot[c.id]=this.V[this.nt(c,'+')]-this.V[this.nt(c,'−')];
   if(this.esp)for(const c of this.comps)if(c.type==='buck'){const E=this.esp.id+'.',o=this.nt(c,'OUT+'),v=c.vo||0;if(v>5.6&&[this.net[E+'5V'],this.net[E+'3V3'],this.B.rails.VIN===5?this.net[E+'VIN']:-1].includes(o))this.warn('bk'+c.id,`MP1584EN จ่าย ${v.toFixed(1)}V เข้าขาไฟของบอร์ด บอร์ดจริงจะเสีย ให้ปรับเป็น 5.0V ก่อนต่อ`)}
   for(const c of this.comps)if(c.type==='battery'&&(c.p.v-this.V[this.nt(c,'+')]+this.V[this.nt(c,'−')])*2>3)this.warn('bs'+c.id,'แบตเตอรี่ลัดวงจร! ขั้วบวกต่อถึงขั้วลบโดยแทบไม่มีความต้านทาน ให้หยุดและแก้สายทันที');for(const k in this.pk)if(k[1]!==':'&&this.pk[k]>.03)this.warn('oc'+k.split('~')[0],`กระแสผ่าน LED สูงเกินไป (${(this.pk[k]*1000).toFixed(0)} mA) ต้องต่อตัวต้านทาน เช่น 220 Ω อนุกรม`);
   for(const g in this.P)if(['in','up','down'].includes(this.P[g].mode)&&this.V[this.pinNet[g]]>this.B.v+.4)this.warn('ov'+g,`แรงดันเข้าขา ${g} สูง ${this.V[this.pinNet[g]].toFixed(1)}V เกิน ${this.B.v}V ที่ ${this.B.name} รับได้`)}
  pk={};sat={};
- dc(t){const n=this.N,A=Array.from({length:n},()=>new Float64Array(n+1)),uf=Array.from({length:n},(_,i)=>i),rt=x=>{while(uf[x]!==x)x=uf[x]=uf[uf[x]];return x},fx=[0],g=(a,b,G)=>{if(a===b)return;uf[rt(a)]=rt(b);A[a][a]+=G;A[b][b]+=G;A[a][b]-=G;A[b][a]-=G},s=(a,v,G)=>{if(a===undefined)return;fx.push(a);A[a][a]+=G;A[a][n]+=G*v};const leds=[],src=[];
+ dc(t){this.ph=t;const n=this.N,A=Array.from({length:n},()=>new Float64Array(n+1)),uf=Array.from({length:n},(_,i)=>i),rt=x=>{while(uf[x]!==x)x=uf[x]=uf[uf[x]];return x},fx=[0],g=(a,b,G)=>{if(a===b)return;uf[rt(a)]=rt(b);A[a][a]+=G;A[b][b]+=G;A[a][b]-=G;A[b][a]-=G},s=(a,v,G)=>{if(a===undefined)return;fx.push(a);A[a][a]+=G;A[a][n]+=G*v};const leds=[],src=[];
   for(let i=1;i<n;i++)A[i][i]+=1e-10;for(const[N,v,k]of this.src){s(N,v,5);src.push([N,v,5,k,1])}if(this.vin)g(this.vin,0,(this.B.ma||80)/1000/Math.max(4,this.V[this.vin]||5));
   for(const k in this.P){const p=this.P[k],N=this.pinNet[k];if(N===undefined)continue;let v=null;if(p.mode==='out')v=p.val*this.B.v;else if(p.mode==='pwm')v=t<p.duty?this.B.v:0;else if(p.mode==='dac')v=p.val*(this.B.avr||this.B.r4?this.B.v:3.3);else if(p.mode==='up')s(N,this.B.v,1/45e3);else if(p.mode==='down')s(N,0,1/45e3);if(v!==null){s(N,v,1/25);src.push([N,v,1/25,k])}}
   for(const c of this.comps){const N=x=>this.nt(c,x),P=c.p,on=this.pow[c.id],out=(o,h,R=100)=>{if(on)g(N(o),N(h?'VCC':'GND'),1/R)},ao=(o,r)=>{if(on){r=Math.min(.999,Math.max(.001,r));g(N(o),N('VCC'),r/5000);g(N(o),N('GND'),(1-r)/5000)}};
@@ -860,6 +864,19 @@ class Sim{
   if(miss.length)this.warn('dg1',miss.join(' และ ')+` แต่โค้ดไม่ได้สั่งขานี้`+(lone.length?` โค้ดสั่งขา ${lone.join(', ')} ซึ่งไม่ได้ต่อกับอะไร`:'')+' ให้แก้เลขขาในโค้ดหรือย้ายสายให้ตรงกัน');else if(lone.length)this.warn('dg2',`โค้ดสั่งงานขา ${lone.join(', ')} แต่ขานี้ยังไม่ได้ต่อกับอุปกรณ์`)}
  /* ระดับลอจิกที่ขาควบคุมของโมดูล (null = ไม่ได้ต่อ) */
  logic(c,n,t){const N=this.nt(c,n);if(N===0)return 0;if(this.src.some(x=>x[0]===N))return 1;for(const g in this.P){const p=this.P[g];if(!this.linked(+g,c,n))continue;if(p.mode==='out')return p.val;if(p.mode==='pwm')return+(t<p.duty);if(p.mode==='up')return 1}if(this.rail(N))return 1;const dv=this.B===BOARDS.esp32&&!this.esp?5:this.B.v;return this.fx[this.root(N)]&&this.cnt[N]>1?+(this.V[N]>dv*.45):null}
+ /* MAX7219: ขยับบิตที่ขอบขึ้นของ CLK และรับคำสั่งที่ขอบขึ้นของ LOAD */
+ mxClk(g){for(const c of this.mx){const d=c.gp??=Object.fromEntries(['CLK','DIN','LOAD'].map(n=>[n,Object.keys(this.pinNet).map(Number).find(x=>this.pinNet[x]===this.nt(c,n))]));if(g===d.CLK)c.sh=((c.sh||0)<<1|(this.P[d.DIN]?.val?1:0))&65535;else if(g===d.LOAD&&this.powered(c))mxSet(c,c.sh>>8&15,c.sh&255)}}
+ mxOf(o){const c=this.mx.find(c=>this.linked(o.clk,c,'CLK')&&this.linked(o.din,c,'DIN')&&this.linked(o.cs,c,'LOAD'));if(!c||!this.powered(c)){this.warn('mx7','ไม่พบจอ MAX7219 ตรวจสาย DIN, CLK, LOAD และไฟเลี้ยง');return null}return c}
+ /* พอร์ตอนุกรมที่สองของ ESP32 กับบัส RS485 */
+ uRx(o){while(o.rq?.length&&o.rq[0].at<=this.t)o.rx.push(o.rq.shift().b);return o.rx}
+ uTx(o,b){if(!o.baud){this.warn('u2b','ยังไม่ได้เรียก Serial2.begin(9600, SERIAL_8N1, ขา RX, ขา TX)');return}const us=1e7/o.baud;if(this.t-(o.tt||0)>6000)o.tb=[];o.tt=this.t;o.tb.push(...b);if(o.tb.length>64)o.tb=o.tb.slice(-64);this.vm.t+=us*b.length*.1;
+  if(this.pinNet[o.tp]!==undefined&&this.pinNet[o.tp]===this.pinNet[o.rp]){let t=this.t;for(const x of b)o.rq.push({at:t+=us,b:x});return}
+  if(o.tb.length<8)return;const q=o.tb.slice(-8);if(crc16(q.slice(0,6))!==(q[6]|q[7]<<8))return;o.tb=[];const c=this.comps.find(c=>c.type==='rs485'&&this.linked(o.tp,c,'TXD'));
+  if(!c||!this.powered(c)){this.warn('u2c',`ไม่พบโมดูล RS485 ตรวจไฟเลี้ยง และสาย TXD ที่ขา ${o.tp}, RXD ที่ขา ${o.rp}`);return}if(!this.linked(o.rp,c,'RXD')){this.warn('u2d',`ส่งคำสั่งออกได้ แต่รับคำตอบไม่ได้ ตรวจสาย RXD ที่ขา ${o.rp}`);return}
+  const A=this.nt(c,'A+'),B=this.nt(c,'B−'),L=this.comps.filter(x=>x.type==='mbth'),d=L.find(x=>this.nt(x,'A+')===A&&this.nt(x,'B−')===B&&this.powered(x)&&x.p.id===q[0]);
+  if(!d){if(L.some(x=>this.nt(x,'A+')===B&&this.nt(x,'B−')===A))this.warn('u2e','สาย A+ กับ B− สลับกัน เซนเซอร์จึงไม่ตอบ');else if(L.some(x=>x.p.id!==q[0]&&this.nt(x,'A+')===A))this.warn('u2f',`เซนเซอร์บนบัสใช้หมายเลข ${L.map(x=>x.p.id).join(', ')} แต่โปรแกรมเรียกหมายเลข ${q[0]}`);else this.warn('u2g','ไม่มีอุปกรณ์ตอบบนบัส RS485 ตรวจสาย A+, B− และไฟเลี้ยงของเซนเซอร์');return}
+  if(o.baud!==9600){this.warn('u2h',`เซนเซอร์สื่อสารที่ 9600 แต่ Serial2 ตั้งไว้ ${o.baud}`);return}
+  const fn=q[1],ad=q[2]<<8|q[3],n=q[4]<<8|q[5],R=[0,Math.round(d.p.t*10)&65535,Math.round(d.p.h*10)];let r;if(fn!==4&&fn!==3)r=[q[0],fn|128,1];else if(!n||ad+n>R.length)r=[q[0],fn|128,2];else{r=[q[0],fn,n*2];for(let i=0;i<n;i++)r.push(R[ad+i]>>8,R[ad+i]&255)}const k=crc16(r);r.push(k&255,k>>8);let t=this.t+us*8+4000;for(const x of r)o.rq.push({at:t+=us,b:x})}
  /* เดินเวลา */
  step(us,ms=12){us=Math.max(0,us)||0;if(us>20500&&this.pwr?.length){const e=performance.now()+ms;let ok=true;while(us>1&&ok&&performance.now()<e){const d=Math.min(20000,us);ok=this.step(d,Math.max(1,e-performance.now()));us-=d}return ok&&us<=1}const t0=this.vm.t,end=performance.now()+ms;let ok=true;if(this.dyn.length){if(this.esp)for(let t=t0;t<t0+us&&ok;){t=Math.min(t0+us,t+1000);ok=this.vm.run(t,ms);this.adv(this.vm.t,end+40)}else{this.vm.run(t0+us,ms);ok=this.adv(this.vm.t,end);this.vm.t=this.advT||0}}else ok=this.vm.run(t0+us,ms);this.phys((this.vm.t-t0)/1e6);this.acStep((this.vm.t-t0)/1e6);this.farmStep((this.vm.t-t0)/1e6);this.pwStep((this.vm.t-t0)/1e6);for(const g in this.P){const p=this.P[g];if(p.end&&this.t>=p.end)this.pwm(+g,p.freq,0)}if(this.dirty)this.solve();this.accum();if(!this.dyn.length)this.hz();for(const c of this.taps)if(c.type==='meter'){this.readM(c);if(this.acOn&&this.acE.includes(c)){if(c.p.m==='w')c.rd=this.acV(this.nt(c,'+'),this.nt(c,'−'));if(c.p.m==='b')c.rd=this.bi(c,'m')}}const T=this.accT||1;for(const k in this.led){const l=this.led[k];l.avg=l.q/T;l.q=0}this.accT=0;return ok}
  phys(dt){let ch=false;for(const c of this.comps){
@@ -956,6 +973,9 @@ const MD={
    case'wpump':case'wvalve':case'vfan':case'mist':case'grow':case'fheat':case'shade':g(N('+'),N('−'),1/60);break;
    case'phs':g(N('VCC'),N('GND'),1/1000);ao('AO',(3.5-(P.ph-7)*.18)/5);break;case'tds':g(N('VCC'),N('GND'),1/1000);ao('AO',P.ppm/2000*.46);break;case'bh1750':g(N('VCC'),N('GND'),1/5000);break;case'float':if(P.m)g(N('1'),N('2'),10);break;case'ssr':leds.push(['d:'+c.id,N('+'),N('−'),1.5,1/300]);break;
    case'cap':src(N('+'),N('−'),c.v||0,h?P.c/h:10);break;
+   case'max7219':case'rs485':case'mbth':g(N('VCC'),N('GND'),1/1000);if(c.type==='rs485')out('RXD',1,1000);break;
+   case'bcd2':g(N('VCC'),N('GND'),1/2000);for(const k of BCDP)s(N(k),0,1e-4);break;
+   case'l293':{if(!on)break;const G=N('GND'),hv=(k,d)=>{const v=this.logic(c,k,this.ph);return v===null?d:v};if(!hv('ENA',0))break;for(const[i,o]of[['IN1','O1'],['IN2','O2']])if(hv(i,0)){g(N(o),N('VCC'),.5);A[N(o)][n]-=.6;A[N('VCC')][n]+=.6}else{g(N(o),G,.5);if(G!==N(o)){A[N(o)][n]+=.5;A[G][n]-=.5}}break}
    case'led8':for(let i=1;i<9;i++)leds.push([c.id+'~'+i,N(i),N('GND'),1.9,1/330]);break;
    case'diode':leds.push(['d:'+c.id,N('A'),N('K'),.7,1]);if(P.k===5)leds.push(['z:'+c.id,N('K'),N('A'),5.1,1]);break;
    case'npn':leds.push(['b:'+c.id,N('B'),N('E'),.65,.02,{c:N('C'),s:1}]);break;case'pnp':leds.push(['b:'+c.id,N('E'),N('B'),.65,.02,{c:N('C'),s:-1}]);break;
@@ -1007,6 +1027,56 @@ const MD={
   return{b,t0,W,div,vd,neg,st}}
 };
 for(const k in MD)if(k!=='dc')Sim.prototype[k]=MD[k];
+/* ===== บอร์ดทดลอง IoT ของโรงเรียน: ตำแหน่งโมดูลและชื่อขาตรงกับชุด ST-LAB V2.0 วาดและเขียนขึ้นเอง =====
+   ผู้ใช้เห็นเป็นบอร์ดเดียว ตอนรันจะแตกเป็นอุปกรณ์ย่อยตาม SUBS เฉพาะโมดูลที่มีสายต่ออยู่ */
+const MXF=[0x7E,0x30,0x6D,0x79,0x33,0x5B,0x5F,0x70,0x7F,0x7B,0x77,31,13,61,0x4F,0x47],BCDP=['D2','C2','B2','A2','D1','C1','B1','A1'];
+const crc16=b=>{let c=65535;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c&1?c>>1^0xA001:c>>1}return c};
+/* r = รีจิสเตอร์ 1-8 คือหลัก, 9 ถอดรหัส, 10 ความสว่าง, 11 จำนวนหลัก, 12 เปิด, 15 ทดสอบ */
+function mxSet(c,r,v){const d=c.dg??=new Array(8).fill(0);if(r>0&&r<9)d[r-1]=v;else if(r===9)c.dec=v;else if(r===10)c.lum=v&15;else if(r===11)c.lim=v&7;else if(r===12)c.run=v&1;else if(r===15)c.tst=v&1}
+const mxDig=(c,i)=>{if(c.tst)return 255;if(!c.run||i>(c.lim??7))return 0;const v=c.dg?.[i]||0;return c.dec>>i&1?([...MXF.slice(0,10),1,0x4F,0x37,14,0x67,0][v&15]|v&128):v};
+const bbPins=(x,y,o='')=>{const P=[],K=(n,i,Y,d,j)=>P.push({...Pn(n,x+i*20,Y,d),h:1,j});for(const[a,b,Y]of[['tn','−',y],['tp','+',y+20],['bn','−',y+320],['bp','+',y+340]])for(let g=0;g<10;g++)for(let k=0;k<5;k++){const n=g*5+k+1;P.push({...Pn(a+n,x+(g*6+k+2)*20,Y,Y<y+100?'u':'d',b),h:1,j:n>1?a+'1':undefined})}for(let i=0;i<63;i++){'jihgf'.split('').forEach((r,k)=>K(r+(i+1),i,y+60+k*20,'u',r==='j'?undefined:'j'+(i+1)));'edcba'.split('').forEach((r,k)=>K(r+(i+1),i,y+200+k*20,'d',r==='e'?undefined:'e'+(i+1)))}return P};
+Object.assign(DEFS,{
+ bb830:{name:'เบรดบอร์ด 830 จุด',cat:'พื้นฐาน',w:1300,h:400,jn:1,pins:bbPins(30,30)},
+ max7219:{name:'จอเลข 4 หลัก MAX7219',cat:'แสดงผล',w:180,h:120,pins:row(['VCC','DIN','LOAD','CLK','GND'],50,120,20,0,'d')},
+ bcd2:{name:'จอเลข 2 หลัก BCD (CD4543)',cat:'แสดงผล',cat2:'ดิจิทัล',w:220,h:150,pins:row(['VCC','D2|D','C2|C','B2|B','A2|A','D1|D','C1|C','B1|B','A1|A','GND'],20,150,20,0,'d')},
+ l293:{name:'ชุดขับมอเตอร์ L293D 1 ช่อง',cat:'ขับเคลื่อน',v5:1,w:120,h:120,pins:[...row(['O1|+','O2|−'],40,0,40,0,'u'),...row(['VCC','ENA','IN1','IN2','GND'],20,120,20,0,'d')]},
+ rs485:{name:'โมดูล RS485',cat:'เครื่องมือวัด',w:100,h:150,pins:[...row(['A+','B−'],30,0,40,0,'u'),...row(['VCC','RXD','TXD','GND'],20,150,20,0,'d')]},
+ mbth:{name:'วัดอุณหภูมิ/ความชื้น RS485 Modbus',cat:'เซนเซอร์',v5:1,w:110,h:110,pins:row(['VCC','A+','B−','GND'],25,110,20,0,'d'),p:{id:1},opt:{id:['หมายเลข',[[1,'1'],[2,'2'],[3,'3']]]},ctl:[['t','อุณหภูมิ (RS485)',-10,60,.1,'°C',27.5],['h','ความชื้น (RS485)',0,100,.5,'%',65]]}
+});
+const SL=['3V3','EN','VP','VN','34','35','32','33','25','26','27','14','12','GND','13','SD2','SD3','CMD','VIN|5V'],SR=['GND2|GND','23','22','TX0|TXD0','RX0|RXD0','21','GND3|GND','19','18','5','17','16','4','0','2','15','SD1','SD0','CLK'];
+DEFS.stlab={name:'บอร์ดทดลอง IoT (ESP32)',cat:'ชุดทดลอง',fix:1,jn:1,w:2460,h:1320,
+ pins:(()=>{const io=p=>/^\d+$/.test(p.l)?{...p,l:'IO'+p.l}:p,R_=(L,x,y,dx,dy,d,J)=>row(L,x,y,dx,dy,d).map((p,i)=>J?.[i]?{...p,j:J[i]}:p),rail=(k,l,j,n,x,y)=>Array.from({length:n},(_,i)=>({...Pn(k+(i+1),x+i*20,y,'u',l),j}));
+ return[...row(SL,600,900,0,20,'l').map(io),...row(SR,880,900,0,20,'r').map(io),
+ ...R_(['D1','D0','NRST|RST','NGND|GND','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11','D12'],1020,980,0,20,'l',{3:'GND'}),...R_(['NVIN|VIN','NGND2|GND','NRST2|RST','N5V|5V','A7','A6','A5','A4','A3','A2','A1','A0','NREF|REF','N3V3|3V3','D13'],1180,980,0,20,'r',{1:'GND',3:'VIN'}),
+ ...row(['LCD_GND|GND','LCD_VCC|VCC','LCD_SDA|SDA','LCD_SCL|SCL'],30,150,0,20,'l'),...row(['POT_GND|GND','POT_OUT|OUT','POT_VCC|VCC'],720,240,20,0,'d'),...row(['LDR_VCC|VCC','LDR_OUT|OUT','LDR_GND|GND'],720,380,20,0,'d'),
+ ...row(['OLED_VCC|VCC','OLED_GND|GND','OLED_SCL|SCL','OLED_SDA|SDA'],950,380,20,0,'d'),...row(['BCD_D2|D','BCD_C2|C','BCD_B2|B','BCD_A2|A','BCD_D1|D','BCD_C1|C','BCD_B1|B','BCD_A1|A'],1240,380,20,0,'d'),
+ ...row(['MAX_VCC|VCC','MAX_DIN|DIN','MAX_LOAD|LOAD','MAX_CLK|CLK','MAX_GND|GND'],1680,320,20,0,'d'),...row(['STEP_VCC|VCC','STEP_IN1|IN1','STEP_IN2|IN2','STEP_IN3|IN3','STEP_IN4|IN4','STEP_GND|GND'],1990,320,20,0,'d'),
+ ...row(['DC_VCC|VCC','DC_ENA|ENA','DC_IN1|IN1','DC_IN2|IN2','DC_GND|GND'],2260,320,20,0,'d'),...row(['MOT_+|+','MOT_−|−'],2280,60,40,0,'u'),
+ ...row(['SERVO_SIG|SIG','SERVO_VCC|VCC','SERVO_GND|GND'],350,620,0,20,'r'),...row(['RGB_R|R','RGB_G|G','RGB_B|B'],1860,510,20,0,'d'),...row(['BUZ_VCC|VCC','BUZ_IN|IN','BUZ_GND|GND'],1860,730,20,0,'d'),...row(['DHT_VCC|VCC','DHT_DATA|DATA','DHT_GND|GND'],2070,710,20,0,'d'),
+ ...row(['LED_1|LED_R','LED_2|LED_R','LED_3|LED_Y','LED_4|LED_Y','LED_5|LED_Y','LED_6|LED_G','LED_7|LED_G','LED_8|LED_G'],2290,500,0,20,'l'),
+ ...rail('R3V3_','3V3','3V3',17,2080,820),...rail('RGND_','GND','GND',17,2080,850),...rail('R5V_','5V','VIN',17,2080,880),...rail('L3V3_','3V3','3V3',8,90,930),...rail('LGND_','GND','GND',8,90,970),...rail('L5V_','5V','VIN',8,90,1010),
+ ...R_(['CI_SDA|SDA','CI_SCL|SCL','CI_3V3|3V3','CI_GND|GND'],350,1090,20,0,'u',['21','22','3V3','GND']),...R_(['CS_3V3|3V3','CS_CLK|CLK','CS_MISO|MISO','CS_MOSI|MOSI','CS_CS|CS','CS_GND|GND'],330,1210,20,0,'u',['3V3','18','19','23','5','GND']),
+ ...row(['SW_1|SW1','SW_2|SW2','SW_3|SW3','SW_4|SW4'],1340,1040,20,0,'u'),...row(['IR_VCC|VCC','IR_OUT|OUT','IR_GND|GND'],1610,1010,20,0,'u'),...row(['RS_RXD|RXD','RS_TXD|TXD'],1860,810,20,0,'u'),
+ ...R_(['RS_GND|GND','RS_B−|B−','RS_A+|A+'],1800,1280,40,0,'d',{0:'GND'}),...R_(['V12_OUT|12V','V5_OUT|5V'],1920,1280,40,0,'d',{1:'VIN'}),...row(['RL_2|RELAY2','RL_1|RELAY1'],2200,1020,40,0,'u'),
+ ...row(['RL2_NO|NO','RL2_COM|COM','RL2_NC|NC'],2070,1280,40,0,'d'),...row(['RL1_NO|NO','RL1_COM|COM','RL1_NC|NC'],2280,1280,40,0,'d'),...bbPins(490,460)]})(),
+ p:{trig:'H',psw:0},opt:{trig:['รีเลย์ทำงานเมื่อ',[['H','HIGH'],['L','LOW']]],psw:['ไฟเข้าบอร์ด',[[0,'USB'],[1,'USB และอะแดปเตอร์ 12V']]]},
+ ctl:[['v','หมุน Potentiometer',0,100,1,'%',50],['lux','แสงที่ LDR',0,100,1,'%',70],['t','อุณหภูมิ DHT11',0,50,.5,'°C',28],['h','ความชื้น DHT11',20,90,1,'%',60],['m','สิ่งบังเซนเซอร์อินฟราเรด',0,1,1,'',0]]};
+DEFS.stlabn={...DEFS.stlab,name:'บอร์ดทดลอง IoT (Arduino Nano)',hid:1};
+const isBB=c=>c.type==='breadboard'||c.type==='bb830'||c.type==='stlab'||c.type==='stlabn';
+BOARDS.stlab={...BOARDS.esp32,st:1};BOARDS.stlabn={...BOARDS.nano,st:1,v5:'VIN',rails:{'3V3':3.3,VIN:5},num:n=>/^[DA]\d+$/.test(n)?agp(n):-1};
+for(const k of['stlab','stlabn'])BOARDS[k].set=new Set(DEFS[k].pins.filter(p=>!p.h).map(p=>BOARDS[k].num(p.n)).filter(x=>x>=0));
+/* อุปกรณ์ย่อย: n = ขาของอุปกรณ์ย่อย : ขาบนบอร์ด, c = แถบปรับของบอร์ดที่ใช้ร่วม, lo = ใช้ไฟ 3.3V ได้ */
+const VG={VCC:'VIN',GND:'GND'},SUBS=[
+ {k:'lcd',t:'lcd',nm:'จอ LCD',lo:2.8,p:{ad:0x27},n:{GND:'LCD_GND',VCC:'LCD_VCC',SDA:'LCD_SDA',SCL:'LCD_SCL'}},{k:'pot',t:'pot',nm:'Potentiometer',c:['v'],n:{GND:'POT_GND',OUT:'POT_OUT',VCC:'POT_VCC'}},{k:'ldr',t:'ldr',nm:'LDR',c:['lux'],n:{VCC:'LDR_VCC',AO:'LDR_OUT',GND:'LDR_GND'}},
+ {k:'oled',t:'oled',nm:'จอ OLED',p:{ad:0x3C},n:{VCC:'OLED_VCC',GND:'OLED_GND',SCL:'OLED_SCL',SDA:'OLED_SDA'}},{k:'bcd',t:'bcd2',nm:'จอเลข 2 หลัก',n:{...VG,...Object.fromEntries(BCDP.map(k=>[k,'BCD_'+k]))}},
+ {k:'max',t:'max7219',nm:'จอเลข 4 หลัก',n:Object.fromEntries(['VCC','DIN','LOAD','CLK','GND'].map(k=>[k,'MAX_'+k]))},{k:'step',t:'stepper',nm:'สเต็ปเปอร์',n:Object.fromEntries(['VCC','IN1','IN2','IN3','IN4','GND'].map(k=>[k,'STEP_'+k]))},
+ {k:'dc',t:'l293',nm:'ชุดขับมอเตอร์ DC',n:{VCC:'DC_VCC',ENA:'DC_ENA',IN1:'DC_IN1',IN2:'DC_IN2',GND:'DC_GND',O1:'MOT_+',O2:'MOT_−'}},{k:'servo',t:'servo',nm:'เซอร์โว',n:{SIG:'SERVO_SIG',VCC:'SERVO_VCC',GND:'SERVO_GND'}},
+ {k:'rgb',t:'rgbm',nm:'LED RGB',n:{R:'RGB_R',G:'RGB_G',B:'RGB_B',GND:'GND'}},{k:'buz',t:'buzzer',nm:'บัซเซอร์',vc:'BUZ_VCC',n:{'+':'BUZ_IN','−':'BUZ_GND'}},{k:'dht',t:'dht',nm:'DHT11',c:['t','h'],p:{model:11},n:{VCC:'DHT_VCC',DATA:'DHT_DATA',GND:'DHT_GND'}},
+ {k:'led',t:'led8',nm:'LED 8 ดวง',n:{...Object.fromEntries([1,2,3,4,5,6,7,8].map(i=>[i,'LED_'+i])),GND:'GND'}},...[1,2,3,4].flatMap(i=>[{k:'sw'+i,t:'button',nm:'SW'+i,n:{1:'SW_'+i,2:'GND'}},{k:'rp'+i,t:'resistor',p:{r:10000},n:{1:'SW_'+i,2:'3V3'}}]),
+ {k:'ir',t:'photoint',nm:'เซนเซอร์อินฟราเรด',c:['m'],n:{S:'IR_OUT',VCC:'IR_VCC',GND:'IR_GND'}},{k:'rs',t:'rs485',nm:'RS485',n:{...VG,RXD:'RS_RXD',TXD:'RS_TXD','A+':'RS_A+','B−':'RS_B−'}},{k:'v12',t:'battery',nm:'ไฟ 12V',p:{v:12},on:p=>p.psw,n:{'+':'V12_OUT','−':'GND'}},
+ ...[1,2].map(i=>({k:'rl'+i,t:'relay',nm:'รีเลย์ '+i,c:['trig'],n:{...VG,IN:'RL_'+i,COM:`RL${i}_COM`,NO:`RL${i}_NO`,NC:`RL${i}_NC`}}))];
+function subs(h){return SUBS.map(s=>{const p={...s.p};for(const k of s.c||[])Object.defineProperty(p,k,{enumerable:true,get:()=>h.p[k],set:v=>{h.p[k]=v}});return{id:h.id+'_'+s.k,type:s.t,p,x:h.x,y:h.y,host:h.id,lo:s.lo,nm:s.nm,k:s.k,vc:s.vc,un:Object.entries(s.n),on:s.on}})}
+function expand(C,W){if(!C.some(c=>BOARDS[c.type]?.st))return C;const u=new Set(W.flatMap(w=>[w.a,w.b]));return C.flatMap(c=>BOARDS[c.type]?.st?[c,...subs(c).filter(s=>s.un.some(([,p])=>/_/.test(p)&&u.has(c.id+'.'+p))&&(!s.on||s.on(c.p)))]:[c])}
 
 /* ===== ส่วนที่ 2ค: ไฟฟ้ากระแสสลับ 220/380V และฟาร์มจำลอง ===== */
 /* คำนวณแบบเฟสเซอร์: แยกส่วนจริงกับส่วนจินตภาพ แล้วแก้สมการโครงข่ายเดียวกันสองครั้ง */
@@ -1062,7 +1132,7 @@ Object.assign(MD,{
   /* ปล่อยเฉพาะวงจรที่มีไฟ AC ถึง */
   for(const c of this.acc)for(const p of DEFS[c.type].pins)if(!/[+−]/.test(p.n))ids.add(this.nt(c,p.n));let g=true;while(g){g=false;for(const c of this.comps){const S=c.type==='relay'?['COM','NO','NC']:c.type==='meter'?['+','−']:c.type==='slide'?['C','1','2']:null;if(!S||c.type==='meter'&&!'bw'.includes(c.p.m)&&!S.every(k=>ids.has(this.nt(c,k))))continue;if(S.some(k=>ids.has(this.nt(c,k))))for(const k of S)if(!ids.has(this.nt(c,k))){ids.add(this.nt(c,k));g=true}}}
   this.acE=this.acE.filter(c=>ACT.has(c.type)||DEFS[c.type].pins.some(p=>ids.has(this.nt(c,p.n))));this.acN=new Map([...ids].map((n,i)=>[n,i+1]));
-  for(const c of this.comps){if(ACT.has(c.type)||['relay','meter','slide','breadboard'].includes(c.type))continue;const p=DEFS[c.type].pins.find(p=>ids.has(this.nt(c,p.n))&&this.nt(c,p.n)!==0);if(p)this.acBad=this.acBad||[DEFS[c.type].name,p.l,this.nt(c,p.n)]}},
+  for(const c of this.comps){if(ACT.has(c.type)||['relay','meter','slide','breadboard','bb830','stlab','stlabn'].includes(c.type))continue;const p=DEFS[c.type].pins.find(p=>ids.has(this.nt(c,p.n))&&this.nt(c,p.n)!==0);if(p)this.acBad=this.acBad||[DEFS[c.type].name,p.l,this.nt(c,p.n)]}},
  acSolve(){const E=[];let n=this.acN.size+1;for(const c of this.acE){if(c.type==='relay')c.rq=this.relOn(c);const star=c.type==='m3'?n++:0;for(const[a,b,G,k]of AX.el(c)){const x=this.acN.get(this.nt(c,a)),y=b==='*'?star:this.acN.get(this.nt(c,b));if(x===undefined||y===undefined)continue;E.push([x,y,G,c,k])}}
   const key=E.map(e=>e[0]+','+e[1]+','+e[2].toFixed(5)).join()+this.acc.map(c=>c.type==='inv'?+!!c.on:'').join('');if(key===this.acKey)return;this.acKey=key;for(const c of this.acE)c.br={};
   const A=Array.from({length:n},()=>new Float64Array(n+1)),im=new Float64Array(n);for(let i=1;i<n;i++)A[i][i]=1e-9;const g=(a,b,G)=>{A[a][a]+=G;A[b][b]+=G;A[a][b]-=G;A[b][a]-=G};const src=[],iv=[];for(const c of this.acc)if(c.type==='inv'){const L=this.acN.get(this.nt(c,'L')),N=this.acN.get(this.nt(c,'N'));if(L===N)continue;g(N,0,20);if(c.on){const G=1;g(L,N,G);A[L][n]+=220*G;A[N][n]-=220*G;iv.push([c,L,N,G])}}
@@ -1453,6 +1523,521 @@ function pyEnd(m){m.over=true;m.hw.ser('[โปรแกรมจบการท
 class PyVM extends VM{constructor(p,hw){super(p,hw);this.L=this.GV=Object.create(null);this.TRY=[];this.cost=1.5;hw.serOn=true}
  enter(f){if(this.over)return;const fn=f.fn;this.inISR=true;const w=this.wait;this.wait=0;const ok=invoke(this,fn,f.args||[],null,true);if(ok)this.FR.at(-1).w=w;else{this.inISR=false;this.wait=w}}
  run(target,ms){const t0=performance.now();for(;;){try{return super.run(target,ms-(performance.now()-t0))}catch(e){if(!(e instanceof PyErr))throw e;if(e.et==='SystemExit'){this.FR=[];this.TRY=[];this.S=[];this.L=this.GV;this.inISR=false;this.wait=0;pyEnd(this);this.pc=this.prog.end;continue}const h=this.TRY.at(-1);if(!h||(this.inISR&&h.fr<=this.FR.findLastIndex(f=>f.isr)))throw e;this.TRY.pop();this.FR.length=h.fr;this.S.length=h.s;this.L=h.L;this.pc=h.pc;this.wait=0;this.exc=e}}}}
+
+/* ===== การทดลองบนบอร์ดทดลอง IoT: ใช้เลขขาเดียวกับใบงานของชุดจริง โค้ดเขียนขึ้นเองทั้งหมด ===== */
+const STLABS=(()=>{const B='esp',D=DEFS.stlab.pins,pin=n=>D.find(p=>p.n===n),COL=['grn','yel','blu','org','pur','sky','pnk','brn'];
+ /* เดินสายเป็นแนวฉาก: ออกจากแถวขาบอร์ด วิ่งตามช่องกลาง แล้วเข้าหาโมดูล */
+ const wire=L=>{const S=L.split(/\s+/).filter(Boolean).map(x=>x.split('>')),q=S.map(([a,b],i)=>({a,b,i,A:pin(a),Z:pin(b)})),sig=q.filter(w=>w.A&&w.Z&&(w.A.x===600||w.A.x===880||w.A.x===1020||w.A.x===1180)&&w.A.y>=900),lf=w=>w.A.x===600||w.A.x===1020;
+  const rk=f=>{const l=sig.filter(f).sort((m,n)=>m.A.y-n.A.y);l.forEach((w,i)=>{w.r=i;w.n=l.length})};rk(w=>w.A.x===600);rk(w=>w.A.x===880);rk(w=>w.A.x===1020);rk(w=>w.A.x===1180);let pi=0,si=0;
+  return q.map(w=>{const o={a:w.a.includes('.')?w.a:B+'.'+w.a,b:w.b.includes('.')?w.b:B+'.'+w.b},{A,Z}=w;if(!A||!Z){if(!/GND|3V3|5V|V12|−|\+/.test(w.a))o.c=COL[si++%8];return o}const end=(x0,y)=>Z.d==='l'?[[Z.x-22-9*x0,y],[Z.x-22-9*x0,Z.y]]:Z.d==='r'?[[Z.x+22+9*x0,y],[Z.x+22+9*x0,Z.y]]:[[Z.x,y]];
+   if(sig.includes(w)){o.c=COL[si++%8];const xl=lf(w)?A.x-62-9*w.r:A.x+62+9*w.r,yl=lf(w)?846-9*w.r:858+9*w.r;o.m=[[xl,A.y],[xl,yl],...end(w.r,yl)]}
+   else if(/^C[IS]_/.test(w.a)){if(/SDA|SCL|CLK|MISO|MOSI|CS_CS/.test(w.a))o.c=COL[si++%8];const y=(Z.x<100?1060:882)-9*pi;o.m=Z.x<100?[[A.x,y],[-14-9*pi,y],[-14-9*pi,Z.y]]:[[A.x,y],[Z.x,y]];pi++}
+   else{const y=(A.x>2000?796:900)-9*pi;o.m=[[A.x,y],...end(pi,y)];pi++}return o})};
+ const L=(t,g,w,s,x={})=>({t,g,w:wire(w),s:s.replace(/^\n/,''),...x}),X=(id,type,x,y,p)=>({id,type,x,y,p});
+ return[
+L('ไฟบนบอร์ดกะพริบ','ไม่ต้องต่อสาย ใช้ LED บนบอร์ด ESP32 ที่ขา IO2','',`
+const int LED = 2;   // LED บนบอร์ด ESP32
+
+void setup() {
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);
+  delay(500);
+  digitalWrite(LED, LOW);
+  delay(500);
+}
+`),
+L('ไฟวิ่ง LED 8 ดวง','LED แดง 2 เหลือง 3 เขียว 3 มีตัวต้านทานบนบอร์ดแล้ว ต่อแค่สายสัญญาณ','25>LED_1 27>LED_2 32>LED_3 12>LED_4 19>LED_5 18>LED_6 17>LED_7 16>LED_8',`
+// เรียงจากดวงบนลงล่าง: แดง แดง เหลือง เหลือง เหลือง เขียว เขียว เขียว
+const int LEDS[8] = {25, 27, 32, 12, 19, 18, 17, 16};
+
+void setup() {
+  for (int i = 0; i < 8; i++) pinMode(LEDS[i], OUTPUT);
+}
+
+void loop() {
+  for (int i = 0; i < 8; i++) {
+    digitalWrite(LEDS[i], HIGH);
+    delay(120);
+    digitalWrite(LEDS[i], LOW);
+  }
+}
+`),
+L('สวิตช์ 4 ตัวคุมไฟ 4 ดวง','สวิตช์บนบอร์ดกดแล้วได้ LOW แตะปุ่ม SW1 ถึง SW4 ขณะรัน','16>SW_1 17>SW_2 18>SW_3 19>SW_4 25>LED_1 32>LED_3 12>LED_4 27>LED_6',`
+const int SW[4]  = {16, 17, 18, 19};
+const int LED[4] = {25, 32, 12, 27};
+
+void setup() {
+  Serial.begin(115200);
+  for (int i = 0; i < 4; i++) {
+    pinMode(SW[i], INPUT_PULLUP);
+    pinMode(LED[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int i = 0; i < 4; i++) {
+    bool pressed = (digitalRead(SW[i]) == LOW);   // กด = LOW
+    digitalWrite(LED[i], pressed);
+    Serial.print(pressed ? "1 " : "0 ");
+  }
+  Serial.println();
+  delay(100);
+}
+`),
+L('ทำนองเพลงจากบัซเซอร์','บัซเซอร์แบบ Passive ต้องส่งความถี่จึงจะมีเสียง','R3V3_1>BUZ_VCC RGND_1>BUZ_GND 5>BUZ_IN',`
+const int BUZZER = 5;
+int notes[8] = {262, 294, 330, 349, 392, 440, 494, 523};   // โด ถึง โดสูง
+
+void setup() {
+  pinMode(BUZZER, OUTPUT);
+}
+
+void loop() {
+  for (int i = 0; i < 8; i++) {
+    tone(BUZZER, notes[i]);
+    delay(250);
+    noTone(BUZZER);
+    delay(50);
+  }
+  delay(800);
+}
+`),
+L('หมุน Potentiometer ปรับไฟ','อ่านแรงดัน 0 ถึง 3.3V เป็นตัวเลข 0 ถึง 4095','L3V3_1>POT_VCC LGND_1>POT_GND 35>POT_OUT 18>LED_6',`
+const int POT = 35;
+const int LED = 18;
+
+void setup() {
+  Serial.begin(115200);
+  ledcAttach(LED, 5000, 8);        // PWM 5 kHz ละเอียด 8 บิต
+}
+
+void loop() {
+  int raw = analogRead(POT);       // 0-4095
+  int duty = map(raw, 0, 4095, 0, 255);
+  ledcWrite(LED, duty);
+  Serial.printf("POT=%d  %.2f V\\n", raw, raw * 3.3 / 4095);
+  delay(100);
+}
+`),
+L('ไฟอัตโนมัติด้วย LDR','มืดแล้วไฟติด เลื่อนแถบ “แสงที่ LDR” เพื่อทดลอง','L3V3_1>LDR_VCC LGND_1>LDR_GND 34>LDR_OUT 19>LED_5',`
+const int LDR = 34;
+const int LED = 19;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  int light = analogRead(LDR);     // บนตัวจำลอง สว่างมากค่ามาก
+  digitalWrite(LED, light < 1500);
+  Serial.printf("LDR=%d\\n", light);
+  delay(200);
+}
+`),
+L('อุณหภูมิและความชื้น DHT11','อ่าน DHT11 ทุก 2 วินาที ร้อนเกิน 30 องศาไฟแดงติด','R3V3_1>DHT_VCC RGND_1>DHT_GND 32>DHT_DATA 25>LED_1',`
+#include <DHT.h>
+
+const int LED_HOT = 25;
+DHT dht(32, DHT11);
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED_HOT, OUTPUT);
+  dht.begin();
+}
+
+void loop() {
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+  if (isnan(t) || isnan(h)) {
+    Serial.println("อ่าน DHT11 ไม่ได้ ตรวจสาย");
+  } else {
+    Serial.printf("T=%.1f C  H=%.0f %%\\n", t, h);
+    digitalWrite(LED_HOT, t > 30);
+  }
+  delay(2000);
+}
+`),
+L('จอ LCD 16×2','ต่อขั้วต่อ I2C ในช่อง COMMUNICATION เข้ากับจอ LCD','CI_GND>LCD_GND CI_3V3>LCD_VCC CI_SCL>LCD_SCL CI_SDA>LCD_SDA',`
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+int n = 0;
+
+void setup() {
+  Wire.begin(21, 22);          // SDA, SCL
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("BEN2 Maker Lab");
+}
+
+void loop() {
+  lcd.setCursor(0, 1);
+  lcd.print("Count: ");
+  lcd.print(n++);
+  delay(500);
+}
+`),
+L('จอ OLED แสดงอุณหภูมิ','จอ OLED 128×64 ใช้ I2C แอดเดรส 0x3C คู่กับ DHT11','CI_3V3>OLED_VCC CI_GND>OLED_GND CI_SCL>OLED_SCL CI_SDA>OLED_SDA R3V3_1>DHT_VCC RGND_1>DHT_GND 32>DHT_DATA',`
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <DHT.h>
+
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+DHT dht(32, DHT11);
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(21, 22);
+  dht.begin();
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    Serial.println("ไม่พบจอ OLED");
+    while (true) delay(100);
+  }
+  display.setTextColor(SSD1306_WHITE);
+}
+
+void loop() {
+  display.clearDisplay();
+  display.setTextSize(2);
+  display.setCursor(0, 0);
+  display.print("Temp:");
+  display.setCursor(0, 16);
+  display.print(dht.readTemperature(), 1);
+  display.print(" C");
+  display.setCursor(0, 32);
+  display.print("Humi:");
+  display.setCursor(0, 48);
+  display.print(dht.readHumidity(), 0);
+  display.print(" %RH");
+  display.display();
+  delay(1000);
+}
+`),
+L('นับเลข 00 ถึง 99 ด้วยรหัส BCD','CD4543 แปลงเลขฐานสอง 4 บิตเป็นตัวเลข หลักสิบใช้ IO16-19 หลักหน่วยใช้ IO12, 32, 25, 27','16>BCD_A2 17>BCD_B2 18>BCD_C2 19>BCD_D2 12>BCD_A1 32>BCD_B1 25>BCD_C1 27>BCD_D1',`
+// ลำดับขา A B C D มีน้ำหนัก 1 2 4 8
+const int TENS[4]  = {16, 17, 18, 19};
+const int UNITS[4] = {12, 32, 25, 27};
+
+void showDigit(const int pins[4], int value) {
+  for (int i = 0; i < 4; i++) digitalWrite(pins[i], bitRead(value, i));
+}
+
+void setup() {
+  for (int i = 0; i < 4; i++) {
+    pinMode(TENS[i], OUTPUT);
+    pinMode(UNITS[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int n = 0; n < 100; n++) {
+    showDigit(TENS, n / 10);
+    showDigit(UNITS, n % 10);
+    delay(200);
+  }
+}
+`),
+L('นาฬิกาบนจอเลข 4 หลัก','MAX7219 คุมตัวเลข 4 หลักด้วยสาย 3 เส้น หลักที่ 4 ในโค้ดคือจุดคู่ตรงกลาง','R3V3_1>MAX_VCC RGND_1>MAX_GND 23>MAX_DIN 5>MAX_LOAD 18>MAX_CLK',`
+#include <LedControl.h>
+
+LedControl lc = LedControl(23, 18, 5, 1);   // DIN, CLK, LOAD, จำนวนชิป
+int hh = 8, mm = 30;
+unsigned long last = 0;
+
+void showTime() {
+  lc.setDigit(0, 0, hh / 10, false);
+  lc.setDigit(0, 1, hh % 10, false);
+  lc.setDigit(0, 2, mm / 10, false);
+  lc.setDigit(0, 3, mm % 10, false);
+}
+
+void setup() {
+  lc.shutdown(0, false);       // เปิดจอ
+  lc.setIntensity(0, 8);       // ความสว่าง 0-15
+  lc.clearDisplay(0);
+  showTime();
+}
+
+void loop() {
+  bool colon = (millis() / 500) % 2;
+  lc.setRow(0, 4, colon ? 0x03 : 0x00);      // จุดคู่
+  if (millis() - last >= 1000) {             // เร่งเวลา: 1 วินาที = 1 นาที
+    last += 1000;
+    mm++;
+    if (mm == 60) {
+      mm = 0;
+      hh = (hh + 1) % 24;
+    }
+    showTime();
+  }
+  delay(20);
+}
+`),
+L('สเต็ปเปอร์มอเตอร์','ULN2003 ขับขดลวดทีละจังหวะ ไฟเขียว 4 ดวงแสดงขดลวดที่ทำงาน','R5V_1>STEP_VCC RGND_1>STEP_GND 16>STEP_IN1 17>STEP_IN2 18>STEP_IN3 19>STEP_IN4',`
+const int COIL[4] = {16, 17, 18, 19};
+// ครึ่งสเต็ป 8 จังหวะ หมุนครบรอบใช้ 4096 จังหวะ
+const int SEQ[8][4] = {
+  {1, 0, 0, 0}, {1, 1, 0, 0}, {0, 1, 0, 0}, {0, 1, 1, 0},
+  {0, 0, 1, 0}, {0, 0, 1, 1}, {0, 0, 0, 1}, {1, 0, 0, 1}
+};
+int phase = 0;
+
+void turn(int steps, int dir) {
+  for (int k = 0; k < steps; k++) {
+    phase = (phase + dir + 8) % 8;
+    for (int i = 0; i < 4; i++) digitalWrite(COIL[i], SEQ[phase][i]);
+    delay(2);
+  }
+}
+
+void setup() {
+  for (int i = 0; i < 4; i++) pinMode(COIL[i], OUTPUT);
+}
+
+void loop() {
+  turn(1024, 1);     // 90 องศา
+  delay(500);
+  turn(1024, -1);    // หมุนกลับ
+  delay(500);
+}
+`),
+L('มอเตอร์ DC เดินหน้า ถอยหลัง ปรับความเร็ว','L293D กลับทิศด้วย IN1 IN2 และปรับความเร็วด้วย PWM ที่ ENA มอเตอร์ต่อที่ขั้วเขียวด้านบน','R5V_1>DC_VCC RGND_1>DC_GND 13>DC_ENA 12>DC_IN1 14>DC_IN2 MOT_+>mo.+ MOT_−>mo.−',`
+const int ENA = 13;
+const int IN1 = 12;
+const int IN2 = 14;
+
+void drive(int speed) {              // -255 ถึง 255
+  digitalWrite(IN1, speed > 0);
+  digitalWrite(IN2, speed < 0);
+  analogWrite(ENA, abs(speed));
+}
+
+void setup() {
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+}
+
+void loop() {
+  drive(255);                        // เดินหน้าเต็มที่
+  delay(2000);
+  drive(0);
+  delay(500);
+  drive(-180);                       // ถอยหลังช้าลง
+  delay(2000);
+  drive(0);
+  delay(500);
+}
+`,{c:[X('mo','motor',2260,-170)]}),
+L('เซอร์โวหมุนตาม Potentiometer','หมุนปุ่มแล้วแขนเซอร์โวขยับตาม 0 ถึง 180 องศา','L5V_1>SERVO_VCC LGND_1>SERVO_GND L3V3_2>POT_VCC LGND_2>POT_GND 35>POT_OUT 23>SERVO_SIG',`
+#include <ESP32Servo.h>
+
+const int POT = 35;
+Servo arm;
+
+void setup() {
+  Serial.begin(115200);
+  arm.attach(23, 500, 2400);
+}
+
+void loop() {
+  int angle = map(analogRead(POT), 0, 4095, 0, 180);
+  arm.write(angle);
+  Serial.println(angle);
+  delay(30);
+}
+`),
+L('ผสมสีด้วย LED RGB','ปรับความสว่างแดง เขียว น้ำเงิน แยกกันด้วย PWM','32>RGB_R 12>RGB_G 27>RGB_B',`
+const int R = 32, G = 12, B = 27;
+
+void color(int r, int g, int b) {
+  analogWrite(R, r);
+  analogWrite(G, g);
+  analogWrite(B, b);
+}
+
+void setup() {
+  color(0, 0, 0);
+}
+
+void loop() {
+  color(255, 0, 0);     delay(600);   // แดง
+  color(0, 255, 0);     delay(600);   // เขียว
+  color(0, 0, 255);     delay(600);   // น้ำเงิน
+  color(255, 120, 0);   delay(600);   // ส้ม
+  color(160, 0, 255);   delay(600);   // ม่วง
+}
+`),
+L('นับชิ้นงานด้วยอินฟราเรด','เลื่อนแถบ “สิ่งบังเซนเซอร์อินฟราเรด” ไปที่บังแล้วกลับมาโล่ง นับเป็น 1 ชิ้น','R3V3_1>IR_VCC RGND_1>IR_GND 33>IR_OUT',`
+const int IR = 33;
+int count = 0;
+int last = LOW;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(IR, INPUT);
+  Serial.println("พร้อมนับ");
+}
+
+void loop() {
+  int now = digitalRead(IR);           // มีของบัง = HIGH
+  if (now == HIGH && last == LOW) {
+    count++;
+    Serial.printf("ชิ้นที่ %d\\n", count);
+    delay(30);                         // กันสัญญาณสั่น
+  }
+  last = now;
+}
+`),
+L('รีเลย์ 2 ช่องเปิดปิดหลอดไฟ','สวิตช์ SW1 และ SW2 สลับรีเลย์ หลอดไฟใช้ไฟ 5V ผ่านหน้าสัมผัส NO','25>RL_1 26>RL_2 16>SW_1 17>SW_2 R5V_16>RL1_COM R5V_15>RL2_COM RL1_NO>la1.+ RL2_NO>la2.+ RGND_16>la1.− RGND_15>la2.−',`
+const int RELAY[2] = {25, 26};
+const int SW[2]    = {16, 17};
+bool on[2] = {false, false};
+int last[2] = {HIGH, HIGH};
+
+void setup() {
+  for (int i = 0; i < 2; i++) {
+    pinMode(RELAY[i], OUTPUT);
+    pinMode(SW[i], INPUT_PULLUP);
+  }
+}
+
+void loop() {
+  for (int i = 0; i < 2; i++) {
+    int now = digitalRead(SW[i]);
+    if (last[i] == HIGH && now == LOW) {
+      on[i] = !on[i];
+      digitalWrite(RELAY[i], on[i]);     // HIGH = รีเลย์ทำงาน
+      delay(30);
+    }
+    last[i] = now;
+  }
+}
+`,{c:[X('la1','lamp',2380,1380),X('la2','lamp',2120,1380)]}),
+L('อ่านเซนเซอร์อุตสาหกรรมผ่าน RS485','เซนเซอร์อุณหภูมิ/ความชื้นส่งข้อมูลแบบ Modbus RTU ความเร็ว 9600 หมายเลข 1','17>RS_TXD 16>RS_RXD RS_A+>th.A+ RS_B−>th.B− V5_OUT>th.VCC RS_GND>th.GND',`
+#include <ModbusMaster.h>
+
+ModbusMaster node;
+
+void setup() {
+  Serial.begin(115200);
+  Serial2.begin(9600, SERIAL_8N1, 16, 17);    // RX=16, TX=17
+  node.begin(1, Serial2);                     // เซนเซอร์หมายเลข 1
+}
+
+void loop() {
+  uint8_t result = node.readInputRegisters(1, 2);
+  if (result == node.ku8MBSuccess) {
+    float t = node.getResponseBuffer(0) / 10.0;
+    float h = node.getResponseBuffer(1) / 10.0;
+    Serial.printf("T=%.1f C  H=%.1f %%\\n", t, h);
+  } else {
+    Serial.printf("เซนเซอร์ไม่ตอบ รหัส %d\\n", result);
+  }
+  delay(1000);
+}
+`,{c:[X('th','mbth',1790,1390)]}),
+L('ใช้เบรดบอร์ดบนบอร์ดทดลอง','เสียบ LED และตัวต้านทานลงรูโดยตรง คอลัมน์เดียวกันต่อถึงกัน','RGND_1>bn1 bn2>a21 4>a16',`
+const int LED = 4;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED, HIGH);
+  delay(300);
+  digitalWrite(LED, LOW);
+  delay(300);
+}
+`,{c:[X('r1','resistor',790,690,{r:220}),X('led1','led',860,620,{color:'blue'})]}),
+L('สถานีอากาศ IoT','อ่าน DHT11 และ LDR แสดงบน OLED ส่งขึ้น MQTT และสั่งรีเลย์จากแท็บ IoT','CI_3V3>OLED_VCC CI_GND>OLED_GND CI_SCL>OLED_SCL CI_SDA>OLED_SDA R3V3_1>DHT_VCC RGND_1>DHT_GND L3V3_1>LDR_VCC LGND_1>LDR_GND 34>LDR_OUT 32>DHT_DATA 25>RL_1',`
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <DHT.h>
+
+const int LDR = 34;
+const int RELAY = 25;
+Adafruit_SSD1306 display(128, 64, &Wire, -1);
+DHT dht(32, DHT11);
+WiFiClient net;
+PubSubClient client(net);
+unsigned long last = 0;
+
+void onMessage(char* topic, byte* payload, unsigned int length) {
+  String msg = "";
+  for (int i = 0; i < length; i++) msg += (char)payload[i];
+  digitalWrite(RELAY, msg == "ON");
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(RELAY, OUTPUT);
+  dht.begin();
+  display.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  display.setTextColor(SSD1306_WHITE);
+  WiFi.begin("BEN2-Lab", "ben2iot2");         // WiFi ของตัวจำลอง
+  while (WiFi.status() != WL_CONNECTED) delay(300);
+  client.setServer("broker.hivemq.com", 1883);
+  client.setCallback(onMessage);
+}
+
+void loop() {
+  if (!client.connected()) {
+    if (client.connect("ben2-stlab")) client.subscribe("ben2/lab/relay");
+    else { delay(1000); return; }
+  }
+  client.loop();
+  if (millis() - last >= 2000) {
+    last = millis();
+    float t = dht.readTemperature();
+    float h = dht.readHumidity();
+    int light = map(analogRead(LDR), 0, 4095, 0, 100);
+    display.clearDisplay();
+    display.setTextSize(2);
+    display.setCursor(0, 0);
+    display.print("T "); display.print(t, 1);
+    display.setCursor(0, 22);
+    display.print("H "); display.print(h, 0);
+    display.setCursor(0, 44);
+    display.print("L "); display.print(light);
+    display.display();
+    client.publish("ben2/lab/temp", String(t, 1).c_str());
+    client.publish("ben2/lab/light", String(light).c_str());
+  }
+}
+`,{d:[{k:'sw',t:'ben2/lab/relay'}]}),
+L('ใช้ Arduino Nano บนบอร์ดเดียวกัน','เปลี่ยนตัวควบคุมเป็น Nano แล้วต่อสายที่แถวขา Nano สวิตช์ SW1 สลับทิศไฟวิ่ง','D2>SW_1 D3>LED_1 D4>LED_2 D5>LED_3 D6>LED_4 D7>LED_5 D8>LED_6 D9>LED_7 D10>LED_8',`
+const int SW = 2;
+int pos = 0;
+int dir = 1;
+int last = HIGH;
+
+void setup() {
+  pinMode(SW, INPUT_PULLUP);
+  for (int p = 3; p <= 10; p++) pinMode(p, OUTPUT);
+}
+
+void loop() {
+  int now = digitalRead(SW);
+  if (last == HIGH && now == LOW) dir = -dir;
+  last = now;
+  for (int i = 0; i < 8; i++) digitalWrite(i + 3, i == pos);
+  pos = (pos + dir + 8) % 8;
+  delay(150);
+}
+`,{n:1})]})();
+const stProj=i=>{const l=STLABS[i];return{comps:[{id:'esp',type:l.n?'stlabn':'stlab',x:0,y:0},...(l.c||[])],wires:l.w,code:l.s,name:'ทดลอง '+l.t,lesson:-1,dash:l.d}};
 
 /* ===== ส่วนที่ 3: บทเรียนตัวอย่าง ===== */
 const W=(...l)=>l.map(s=>{const[a,b]=s.split('>');return{a,b}});
@@ -2943,6 +3528,14 @@ async function checkWork(i,p,tick){const items=[];for(const[pts,t,f]of CHECKS[i]
 const PAC={'PV+':'บวกของแผง','PV−':'ลบของแผง','B+':'บวกของแบต','B−':'ลบของแบต','L+':'บวกไปโหลด','L−':'ลบไปโหลด','S+':'บวกจากแหล่งจ่าย','S−':'ลบจากแหล่งจ่าย','IN+':'ไฟเข้าบวก','IN−':'ไฟเข้าลบ','OUT+':'ไฟออกบวก','OUT−':'ไฟออกลบ','VIN+':'กระแสเข้า (ฝั่งแหล่งจ่าย)','VIN−':'กระแสออก (ฝั่งโหลด)',LE:'LDR ฝั่งตะวันออก',LW:'LDR ฝั่งตะวันตก',L:'สายมีไฟ',L1:'เฟสที่ 1',L2:'เฟสที่ 2 หรือสายมีไฟขาออก',N2:'สายนิวทรัลขาออก','1':'ขาเข้า','2':'ขาออก','3':'ขาเข้า','4':'ขาออก','5':'ขาเข้า','6':'ขาออก',X1:'รับไฟ 220V',X2:'ต่อ N',C:'ขากลาง',U1:'ต้นขดลวด 1',V1:'ต้นขดลวด 2',W1:'ต้นขดลวด 3',U2:'ปลายขดลวด 1',V2:'ปลายขดลวด 2',W2:'ปลายขดลวด 3',L3:'เฟสที่ 3',N:'สายนิวทรัล',PE:'สายดิน',A1:'คอยล์ ด้านรับคำสั่ง',A2:'คอยล์ ต่อ N','13':'หน้าสัมผัสช่วย NO','14':'หน้าสัมผัสช่วย NO','21':'หน้าสัมผัสช่วย NC','22':'หน้าสัมผัสช่วย NC','95':'NC ตัดเมื่อโอเวอร์โหลด','96':'NC ตัดเมื่อโอเวอร์โหลด','97':'NO สำหรับไฟเตือน','98':'NO สำหรับไฟเตือน','15':'ขากลางของไทเมอร์','16':'NC ก่อนครบเวลา','18':'NO หลังครบเวลา',U:'ขดลวดเฟส 1',V:'ขดลวดเฟส 2',W:'ขดลวดเฟส 3',ADDR:'เลือกที่อยู่ I2C ปล่อยว่างได้','0V':'ขั้วลบของแหล่งจ่าย 12V',O1:'ไฟ 12V ออกช่อง 1',O2:'ไฟ 12V ออกช่อง 2',O3:'ไฟ 12V ออกช่อง 3',O4:'ไฟ 12V ออกช่อง 4',};
 const PINT={VCC:'ไฟเลี้ยงบวก',GND:'กราวด์',OUT:'สัญญาณออก',DO:'สัญญาณดิจิทัล 0/1',AO:'สัญญาณแอนะล็อก',DATA:'ข้อมูลเข้า-ออก',SDA:'ข้อมูล I2C',SCL:'สัญญาณนาฬิกา I2C',SIG:'สัญญาณ PWM 50 Hz',IN:'สัญญาณสั่งงาน',COM:'หน้าสัมผัสร่วม',NO:'ต่อเมื่อรีเลย์ทำงาน',NC:'ต่อเมื่อรีเลย์ไม่ทำงาน',DIN:'ข้อมูลเข้า',TRIG:'สั่งยิงคลื่น',ECHO:'เวลาสะท้อนกลับ',ENA:'เปิดและปรับความเร็วมอเตอร์ A',ENB:'เปิดและปรับความเร็วมอเตอร์ B','12V':'ไฟมอเตอร์จากแบตเตอรี่',A:'ขั้วบวก (ขายาว)',K:'ขั้วลบ/ขาร่วม',CLK:'สัญญาณนาฬิกา',DT:'ข้อมูล',DIO:'ข้อมูล',SCK:'สัญญาณนาฬิกา',SW:'ปุ่มกด (กด = LOW)','+':'ขั้วบวก','−':'ขั้วลบ'};
 const INFO={
+ stlab:['บอร์ดเดียวรวมอุปกรณ์ 22 รายการ ตำแหน่งโมดูลและชื่อขาตรงกับชุด ST-LAB V2.0 จึงต่อสายและใช้เลขขาเดียวกับบอร์ดจริงได้ โมดูลส่วนใหญ่ต้องต่อ VCC และ GND เองจากแถวไฟเลี้ยง ส่วน LED, LED RGB, สวิตช์, BCD, RS485 และรีเลย์มีไฟบนบอร์ดแล้ว','ต่อแต่สายสัญญาณ ลืม VCC กับ GND ของโมดูล',''],
+ stlabn:['บอร์ดทดลองตัวเดียวกัน ใช้ Arduino Nano เป็นตัวควบคุม ลอจิก 5V และไม่มี WiFi','ต่อสายที่แถวขา ESP32 ทั้งที่เลือก Nano',''],
+ bb830:['เบรดบอร์ดเต็มแผ่น 63 คอลัมน์ รูแนวตั้ง 5 รูต่อถึงกัน รางบนและล่างต่อยาวตลอดแนว ใช้เป็นรางไฟ + และ −','ลืมว่ารางไฟบนกับล่างไม่ได้ต่อถึงกัน',''],
+ max7219:['ชิปเดียวคุมตัวเลขได้ 8 หลักด้วยสาย 3 เส้น ชิปกวาดจอเอง บอร์ดจึงส่งค่าเมื่อเปลี่ยนเท่านั้น','ลืม lc.shutdown(0, false) จอจะดับตลอด','#include <LedControl.h>\nLedControl lc = LedControl(23, 18, 5, 1); // DIN, CLK, LOAD\n\nvoid setup() {\n  lc.shutdown(0, false);\n  lc.setIntensity(0, 8);\n  lc.setDigit(0, 0, 7, false);\n}\nvoid loop() {}'],
+ bcd2:['รับเลขฐานสอง 4 บิตต่อหลัก น้ำหนัก D=8 C=4 B=2 A=1 แล้ว CD4543 แปลงเป็นขีดให้ ค่าเกิน 9 จอดับ','สลับลำดับ A กับ D ตัวเลขจึงเพี้ยน',''],
+ l293:['วงจร H-bridge กลับทิศมอเตอร์ด้วย IN1 กับ IN2 และปรับความเร็วด้วย PWM ที่ ENA มีแรงดันตกในชิปรวมประมาณ 2V','ลืมสั่ง ENA เป็น HIGH มอเตอร์จึงไม่หมุน',''],
+ rs485:['แปลงสัญญาณอนุกรมของบอร์ดเป็นสายคู่ A+ B− ทนสัญญาณรบกวน เดินสายได้ไกลถึงราว 1,200 เมตร และพ่วงหลายอุปกรณ์ในสายเดียว โมดูลนี้สลับทิศทางส่ง-รับให้เอง ขา TXD ต่อกับขา TX ของบอร์ด','ต่อ A+ กับ B− สลับกัน',''],
+ mbth:['เซนเซอร์แบบที่ใช้ในโรงงานและฟาร์ม พูดภาษา Modbus RTU ความเร็ว 9600 ฟังก์ชัน 04 รีจิสเตอร์ 1 คืออุณหภูมิ×10 รีจิสเตอร์ 2 คือความชื้น×10','หมายเลขในโค้ดไม่ตรงกับหมายเลขของเซนเซอร์',''],
  solar:['เซลล์แสงอาทิตย์จ่ายกระแสตามแดด แรงดันแทบไม่เปลี่ยน กำลังสูงสุดอยู่ที่ประมาณ 82% ของแรงดันขณะไม่มีโหลด เอียงออกจากแดดแล้วกำลังลดตามค่า cos ของมุม','ต่อแผงเข้าแบตโดยตรง แบตจะถูกอัดไฟเกิน ต้องผ่านตัวควบคุมการชาร์จ',''],
  strk:['แผง 6V 3W บนแกนหมุนตะวันออก-ตะวันตก มี LDR สองตัวคั่นด้วยแผ่นกั้น ด้านไหนสว่างกว่าแสดงว่าดวงอาทิตย์อยู่ทางนั้น มุมเซอร์โว 0° คือทิศตะวันออก 90° คือตั้งฉากพื้น สัญญาณ LE และ LW ในโมดูลนี้จำกัดไว้ไม่เกิน 3.2V','หมุนทันทีที่ค่าต่างกันเพียงเล็กน้อย แผงจะสั่นไปมา ต้องเว้นช่วงไว้','#include <ESP32Servo.h>\nServo s;\n// setup: s.attach(13, 500, 2400);\nint e = analogRead(34), w = analogRead(35);\nif (w > e + 80) angle++;\nif (e > w + 80) angle--;\ns.write(angle);'],
  wind:['ลมหมุนใบพัดให้ผลิตไฟ มีวงจรเรียงกระแสในตัว กำลังที่ได้แปรตามความเร็วลมยกกำลังสาม ลมแรงขึ้น 2 เท่า กำลังเพิ่ม 8 เท่า เริ่มหมุนที่ 2.5 m/s','คาดว่าได้ไฟตลอดเวลา ลมเปลี่ยนตลอดจึงต้องมีแบตช่วยเก็บ',''],
@@ -3377,6 +3970,74 @@ function still3(c,s,u,dt){const P=c.p,t=c.type,run=!!s,spin=(v,x,y)=>{c.rot=((c.
  case'ina219':u.tx.textContent=run&&s.u!==undefined&&sim.pow[c.id]?`${s.u.toFixed(2)} V  ${qa(s.i)}`:'';break;
  case'dcw':{const a=run&&s.u!==undefined?[qv(s.u),qa(s.i),qw(s.w),s.wh<1?(s.wh*1000).toFixed(s.wh<.1?2:0)+' mWh':s.wh.toFixed(2)+' Wh']:['','','',''];a.forEach((x,i)=>u['t'+i].textContent=x);break}}}
 
+/* ===== บอร์ดทดลอง IoT: ภาพวาดและการแสดงผล (ส่วนย่อยใช้ data-u="โมดูล:ชื่อ") ===== */
+const HO=P=>`<path data-f="" d="${P.map(p=>`M${p.x-3} ${p.y-3}h6v6h-6z`).join('')}" fill="#3c4252"/>`;
+const bb8=(x,y,P,bg='#f1f3ee')=>R(x,y,1300,400,bg,8)+R(x,y,1300,400,'none',8,'stroke="#c3c8bb"')+R(x,y+194,1300,22,'#dcdfd3')+[[14,'#1f5fbf'],[66,'#d8382c'],[334,'#1f5fbf'],[386,'#d8382c']].map(([d,c])=>`<path data-f="" d="M${x+40} ${y+d}H${x+1260}" stroke="${c}" stroke-width="2"/>`).join('')+HO(P)+[['j',90],['i',110],['h',130],['g',150],['f',170],['e',230],['d',250],['c',270],['b',290],['a',310]].map(([r,d])=>Tx(x+13,y+d+3,r,'#6a7065',10)+Tx(x+1287,y+d+3,r,'#6a7065',10)).join('')+Array.from({length:13},(_,i)=>i?i*5:1).map(n=>Tx(x+30+(n-1)*20,y+79,n,'#6a7065',9)+Tx(x+30+(n-1)*20,y+329,n,'#6a7065',9)).join('')+[[30,'−','#1f5fbf'],[50,'+','#d8382c'],[350,'−','#1f5fbf'],[370,'+','#d8382c']].map(([d,t,c])=>Tx(x+13,y+d+5,t,c,16)+Tx(x+1287,y+d+5,t,c,16)).join('');
+/* ตัวเลข 7 ขีด ชื่อขีด k+a..g และจุด k+p */
+const D7=(x,y,w,h,k,sw=7,dp=1)=>{const m=y+h/2,e=sw*.75,r=x+w,b=y+h;return Object.entries({a:`M${x+e} ${y}H${r-e}`,b:`M${r} ${y+e}V${m-e}`,c:`M${r} ${m+e}V${b-e}`,d:`M${x+e} ${b}H${r-e}`,e:`M${x} ${m+e}V${b-e}`,f:`M${x} ${y+e}V${m-e}`,g:`M${x+e} ${m}H${r-e}`}).map(([s,p])=>`<path data-u="${k}${s}" d="${p}" stroke="#3a2530" stroke-width="${sw}" stroke-linecap="round" fill="none"/>`).join('')+(dp?Ci(r+sw+3,b,sw*.55,'#3a2530',`data-u="${k}p"`):'')};
+const MX4=(x,y,k,s=1)=>R(x,y,320*s,120*s,'#1a1216',5)+[22,90,182,250].map((d,i)=>D7(x+d*s,y+18*s,44*s,84*s,k+'s'+i,8*s)).join('')+Ci(x+160*s,y+45*s,5*s,'#3a2530',`data-u="${k}c"`)+Ci(x+160*s,y+78*s,5*s,'#3a2530',`data-u="${k}c2"`)+Ci(x+238*s,y+20*s,4.5*s,'#3a2530',`data-u="${k}d"`);
+const IC_=(x,y,w,h,t,z=10)=>{let s='';const n=Math.floor((w-10)/16);for(let i=0;i<n;i++){const X=x+9+i*(w-18)/(n-1);s+=`M${X-3} ${y-5}h6v5h-6zM${X-3} ${y+h}h6v5h-6z`}return`<path data-f="" d="${s}" fill="#aab2c0"/>`+R(x,y,w,h,'#151922',3)+Ci(x+10,y+h/2,3.5,'#39435a','data-f=""')+Tx(x+w/2+4,y+h/2+z*.35,t,'#c4cce0',z)};
+Object.assign(DRAW,{
+ bb830:(c,d)=>bb8(0,0,d.pins),
+ max7219:(c,d)=>legs(d,106)+R(0,0,180,108,'#123a9c',5)+MX4(10,8,'',.5)+R(40,76,100,16,'#151922',2)+Tx(90,87,'MAX7219','#c4cce0',8)+lab(d,104),
+ bcd2:(c,d)=>legs(d,136)+R(0,0,220,138,'#123a9c',5)+[['s0',60],['s1',120]].map(([k,x])=>R(x-8,6,54,84,'#1a1216',3)+D7(x+5,16,28,62,k,6,0)).join('')+IC_(34,100,66,16,'CD4543',7)+IC_(120,100,66,16,'CD4543',7)+lab(d,134),
+ l293:(c,d)=>d.pins.map(p=>`<path d="M${p.x} ${p.y}V${p.y?106:14}" stroke="#aab2c0" stroke-width="3"/>`).join('')+R(0,12,120,96,'#123a9c',5)+R(24,14,72,20,'#2f9e44',2)+IC_(20,50,80,26,'L293D',9)+Tx(40,46,'+','#fff',10)+Tx(80,46,'−','#fff',10)+d.pins.filter(p=>p.y).map(p=>Tx(p.x,102,p.l,'#fff',7.5)).join(''),
+ rs485:(c,d)=>d.pins.map(p=>`<path d="M${p.x} ${p.y}V${p.y?136:14}" stroke="#aab2c0" stroke-width="3"/>`).join('')+R(0,12,100,126,'#1257a8',4)+R(14,14,72,22,'#2f9e44',2)+IC_(28,62,44,20,'RS485',7)+Tx(30,50,'A+','#fff',9)+Tx(70,50,'B−','#fff',9)+Ci(38,104,3.5,'#4b1717','data-u="l"')+Tx(56,107,'TX','#fff',7)+d.pins.filter(p=>p.y).map(p=>Tx(p.x,133,p.l,'#fff',7.5)).join(''),
+ mbth:(c,d)=>legs(d,94)+R(0,0,110,96,'#e9edf4',7)+R(0,0,110,96,'none',7,'stroke="#9aa5bd"')+R(10,10,90,34,'#10243a',3)+`<text data-u="tx" x="55" y="33" text-anchor="middle" fill="#8ef0c0" style="font:600 15px 'IBM Plex Mono',monospace"></text>`+Tx(55,60,'Modbus RTU','#2b3245',9)+Tx(55,74,'ID '+c.p.id+' · 9600','#59627a',8)+lab(d,91,'#2b3245',8)
+});
+/* ---- บอร์ดทดลองทั้งแผ่น ---- */
+const ZL=(x,y,w,h,t,n)=>R(x,y,w,h,'none',6,'stroke="#6f8fe0" stroke-width="1.6"')+(t?Tx(x+12,y+21,t,'#fff',14,'start')+(n?Tx(x+w-12,y+21,n,'#ffcb05',13,'end'):''):'');
+const TB_=(x,y,w,n)=>R(x,y,w,38,'#1f8a46',3)+Array.from({length:n},(_,i)=>{const X=x+w/n*(i+.5);return Ci(X,y+17,8,'#c9d0dd','data-f=""')+`<path data-f="" d="M${X-5} ${y+12}l10 10" stroke="#59627a" stroke-width="2.4"/>`}).join('');
+const STB=nano=>(c,d)=>{const P=n=>d.pins.find(p=>p.n===n),dim='opacity=".55"',out=[];
+ /* แถบเฮดเดอร์สีดำใต้ขา และป้ายชื่อขา */
+ const G=new Map();for(const p of d.pins)if(!p.h){const v=p.d==='l'||p.d==='r',k=v?'x'+p.x+(p.y>850):'y'+p.y+p.n.replace(/_.*/,'');(G.get(k)||G.set(k,[]).get(k)).push(p)}
+ const H=[...G.values()].map(q=>{const x=Math.min(...q.map(p=>p.x)),X=Math.max(...q.map(p=>p.x)),y=Math.min(...q.map(p=>p.y)),Y=Math.max(...q.map(p=>p.y));if(/^(MOT|RL\d|RS|V12|V5)_?/.test(q[0].n)&&!/^RS_[RT]X/.test(q[0].n))return'';return R(x-10,y-10,X-x+20,Y-y+20,'#0e1320',2)}).join('');
+ const LB=d.pins.filter(p=>!p.h&&!/^[RL](3V3|GND|5V)_/.test(p.n)).map(p=>{const z=p.l.length>3?(p.l.length>5?8.5:6.6):8.3,c=/GND|−/.test(p.l)?'#c7d3f2':/V/.test(p.l)&&p.l!=='MOSI'?'#ffb0a6':'#fff';if(p.x===600||p.x===1020)return Tx(p.x+13,p.y+3.5,p.l,c,10,'start');if(p.x===880||p.x===1180)return Tx(p.x-13,p.y+3.5,p.l,c,10,'end');if(p.d==='l')return Tx(p.x+14,p.y+3.5,p.l,c,9.5,'start');if(p.d==='r')return Tx(p.x-14,p.y+3.5,p.l,c,10,'end');if(/^MOT/.test(p.n))return Tx(p.x,114,p.l,c,15);if(/^(RL\d_|RS_[GAB]|V\d)/.test(p.n))return Tx(p.x,1236,p.l,c,11);return Tx(p.x,p.d==='d'?p.y-14:p.y+20,p.l,c,z)}).join('');
+ const u=(k,n)=>`data-u="${k}:${n}"`;
+ return R(0,0,2460,1320,'#0a1c55',26)+R(0,0,2460,1320,'none',26,'stroke="#ffcb05" stroke-width="3"')+[[40,40],[2420,40],[40,1280],[2420,1280]].map(([x,y])=>Ci(x,y,13,'#c9a227','data-f=""')+Ci(x,y,7,'#081238','data-f=""')).join('')
+ /* แถวบน */
+ +ZL(60,30,585,362,'จอ LCD 16×2','I2C 0x27')+R(72,76,560,292,'#0f6a5c',8)+R(92,112,520,196,'#10151f',6)+R(118,146,468,128,'#4a5a2a',3,u('lcd','bg'))+[0,1].map(r=>`<text ${u('lcd','r'+r)} x="130" y="${200+r*56}" xml:space="preserve" fill="#fff" textLength="444" style="font:600 43px 'IBM Plex Mono',monospace;white-space:pre"></text>`).join('')+Tx(352,344,'HD44780 + PCF8574','#bfe6d0',13)
+ +ZL(655,30,180,228,'Potentiometer')+R(688,70,104,104,'#1f5fbf',8)+Ci(740,122,46,'#c9d0dd')+`<g transform="translate(710 98)"><g ${u('pot','k')}><circle cx="30" cy="24" r="36" fill="#eef1f7"/><path d="M30 24V-6" stroke="#1b2233" stroke-width="6" stroke-linecap="round"/></g></g>`
+ +ZL(655,266,180,134,'LDR')+Ci(740,322,26,'#f0dfb8')+`<path data-f="" d="M722 310h36v8h-36v8h36v8h-36" stroke="#b5441c" fill="none" stroke-width="3"/>`+Ci(740,322,26,'#141a2c',u('ldr','dk')+' opacity=".2"')
+ +ZL(845,30,270,370,'จอ OLED','I2C 0x3C')+R(872,64,216,236,'#1a2b66',6)+R(884,92,192,104,'#05070d',3)+`<image ${u('oled','i')} x="888" y="98" width="184" height="92" preserveAspectRatio="none" style="image-rendering:pixelated"/>`+R(930,206,100,16,'#a9763f',2)+Tx(980,262,'128×64','#c4cce0',14)
+ +ZL(1125,30,390,370,'BCD 7-Segment','2 หลัก')+IC_(1160,66,140,42,'CD4543',12)+IC_(1340,66,140,42,'CD4543',12)+[['s0',1236],['s1',1326]].map(([k,x])=>R(x-2,132,82,150,'#1a1216',4)+D7(x+15,150,46,112,'bcd:'+k,9,0)).join('')+Tx(1270,308,'หลักสิบ','#ffcb05',13)+Tx(1350,308,'หลักหน่วย','#ffcb05',13)+Tx(1310,340,'8 4 2 1     8 4 2 1','#9fb3ea',10)
+ +ZL(1525,30,380,370,'7-Segment 4 หลัก','MAX7219')+IC_(1600,68,230,42,'MAX7219',12)+MX4(1555,142,'max:')
+ +ZL(1915,30,250,370,'Step Motor','28BYJ-48')+Ci(2040,112,50,'#9aa5bd')+Ci(2040,112,44,'#d5dae5')+`<g transform="translate(1975 80)"><g ${u('step','k')}><path d="M65 32V-6" stroke="#1f5fbf" stroke-width="9" stroke-linecap="round"/><circle cx="65" cy="32" r="10" fill="#ffcb05"/></g></g><text ${u('step','a')} x="2150" y="80" text-anchor="end" fill="#ffcb05" style="font-size:14px"></text>`+[1,2,3,4].map(i=>Ci(1980+i*24,188,8,'#1d4a2c',u('step','l'+i))).join('')+IC_(1980,216,120,46,'ULN2003',12)
+ +ZL(2175,30,255,370,'DC Motor')+TB_(2256,50,88,2)+IC_(2240,196,124,50,'L293D',13)+Tx(2300,140,'ต่อมอเตอร์ที่ขั้วเขียว','#9fb3ea',12)
+ /* กลาง */
+ +Tx(40,452,'BEN2 Maker Lab','#fff',38,'start','font-weight="700"')+Tx(40,486,'บอร์ดทดลอง IoT · เบญจมราชรังสฤษฎิ์ ๒','#ffcb05',18,'start')
+ +ZL(18,520,422,232,'SERVO MOTOR','SG90')+R(66,606,200,86,'#1f5fbf',6)+R(36,622,30,54,'#184a95',3)+R(266,622,30,54,'#184a95',3)+Ci(130,649,34,'#4a86dd')+`<g transform="translate(76 613)"><g ${u('servo','arm')}><path d="M54 36V-26" stroke="#f3f5fa" stroke-width="18" stroke-linecap="round"/></g></g>`+Ci(130,649,7,'#7b859c')+`<text ${u('servo','a')} x="215" y="590" text-anchor="middle" fill="#ffcb05" style="font-size:20px"></text>`
+ +bb8(460,430,d.pins.filter(p=>p.h))
+ +ZL(1775,408,225,118,'LED RGB')+Ci(1880,448,46,'#fff',u('rgb','glow')+' opacity="0" style="filter:blur(9px)"')+`<path ${u('rgb','on')} d="M1864 474V446a16 16 0 0 1 32 0V474Z" fill="#dfe5f2" stroke="#9aa5bd"/>`
+ +ZL(1775,534,225,216,'BUZZER (Passive)')+Ci(1880,630,46,'#20283a')+Ci(1880,628,40,'#38435c')+Ci(1880,628,8,'#0e1320')+`<g ${u('buz','s')} opacity="0"><path d="M1934 604q16 24 0 48M1948 592q26 36 0 72" stroke="#ffcb05" stroke-width="5" fill="none" stroke-linecap="round"/></g><text ${u('buz','f')} x="1822" y="690" text-anchor="middle" fill="#ffcb05" style="font-size:14px"></text>`
+ +ZL(2010,408,185,342,'DHT11','°C %RH')+R(2044,452,92,150,'#2d8fd6',6)+`<path data-f="" d="${[0,1,2,3,4,5,6,7].map(i=>`M2054 ${466+i*15}h72v6h-72z`).join('')}" fill="#155c94"/>`+Tx(2090,646,'อุณหภูมิ/ความชื้น','#9fb3ea',12)
+ +ZL(2205,408,225,342,'LED 8 ดวง')+LC8.map((k,i)=>Ci(2390,440+i*40,30,k[2],u('led','g'+(i+1))+' opacity="0" style="filter:blur(8px)"')+Ci(2390,440+i*40,13,k[1],u('led','n'+(i+1)))+`<path data-f="" d="M2332 ${500+i*20}L2374 ${440+i*40}" stroke="#4467c9" stroke-width="2"/>`).join('')
+ /* แถวล่าง */
+ +ZL(2010,760,420,140)+[['3V3',820],['GND',850],['5V',880]].map(([t,y])=>Tx(2064,y+4,t,'#fff',12,'end')).join('')+Tx(2022,783,'ไฟเลี้ยงสำหรับโมดูล','#ffcb05',13,'start')
+ +ZL(18,890,280,405)+Tx(30,912,'POWER','#fff',14,'start')+[['3V3',930],['GND',970],['5V',1010]].map(([t,y])=>Tx(74,y+4,t,'#fff',12,'end')+Tx(246,y+4,t,'#fff',12,'start')).join('')+R(-14,1180,80,62,'#151922',5)+R(-14,1096,60,60,'#1f8a46',3)+R(130,1100,70,150,'#0f6a5c',4)+R(146,1190,38,38,'#39435a',4)+Ci(230,1120,22,'#39435a')+Ci(230,1180,22,'#39435a')+Tx(165,1282,c.p.psw?'USB + อะแดปเตอร์ 12V':'ใช้ไฟจาก USB','#ffcb05',14)+Ci(90,1282,5,'#4aa8ff','data-f=""')
+ +ZL(306,1010,162,285)+Tx(387,1032,'COMMUNICATION','#fff',12)+Tx(387,1066,'I2C','#ffcb05',13)+Tx(387,1186,'SPI','#ffcb05',13)+Tx(387,1142,'IO21 · IO22','#9fb3ea',10)+Tx(387,1262,'IO18 19 23 5','#9fb3ea',10)
+ +`<g ${nano?dim:''}>`+ZL(478,872,462,423)+Tx(488,893,'ESP32','#fff',15,'start')+'</g>'+R(648,880,184,424,'#151a28',8)+R(684,892,112,130,'#c9ced8',4)+`<path data-f="" d="M694 906v-8h12v8h12v-8h12v8h12v-8h12v8h12v-8h12" stroke="#d9b24a" fill="none" stroke-width="2.6"/>`+Tx(740,958,'ESP32','#2b3245',20)+Tx(740,978,'38 ขา','#2b3245',11)+R(714,1070,52,52,'#0e1220',3)+(nano?Tx(740,1160,'ไม่ได้ใช้','#8f9cc0',15):Ci(740,1160,6,'#20304f','data-u="led"')+Tx(740,1182,'IO2','#c4cce0',10))+R(712,1268,56,46,'#c9ced8',5)+R(664,1262,26,20,'#c9ced8',3)+R(790,1262,26,20,'#c9ced8',3)+Tx(677,1256,'EN','#c4cce0',9)+Tx(803,1256,'BOOT','#c4cce0',9)+Tx(740,1222,'BEN2','#ffcb05',18)
+ +ZL(948,872,294,423)+Tx(958,893,'ARDUINO NANO','#fff',14,'start')+R(1062,930,76,374,'#0f6478',6)+R(1076,1070,48,48,'#151b28',3,'transform="rotate(45 1100 1094)"')+(nano?Ci(1100,1010,6,'#20304f','data-u="led"')+Tx(1100,1030,'L','#fff',10):Tx(1100,1020,'ไม่ได้ใช้','#a9c9d4',12))+R(1078,1274,44,42,'#c9ced8',4)+Tx(1100,1180,'NANO','#fff',16)
+ +ZL(1250,872,242,423,'SWITCH INPUT')+[1,2,3,4].map(i=>{const x=1230+i*56;return`<path data-f="" d="M${1320+i*20} 1068L${x} 1158" stroke="#4467c9" stroke-width="2"/><g data-s="sw${i}" style="cursor:pointer">${R(x-23,1162,46,46,'#2b3143',5)}${Ci(x,1185,15,'#a9b1c1')}${Ci(x,1185,11.5,'#ffcb05',u('sw'+i,'cap'))}</g>`+Tx(x,1232,'SW'+i,'#fff',13)}).join('')+Tx(1370,1270,'กด = LOW','#9fb3ea',12)
+ +ZL(1500,872,265,423,'INFRARED SENSOR')+R(1560,1080,140,150,'#10141f',5)+R(1574,1180,40,90,'#1b2030',5)+R(1646,1180,40,90,'#1b2030',5)+R(1606,1100,48,36,'#39435a',3)+R(1622,1196,16,80,'#ffcb05',2,u('ir','mg')+' opacity="0"')+`<path data-f="" d="M1610 1036V1080M1630 1036V1080M1650 1036V1080" stroke="#aab2c0" stroke-width="3"/>`
+ +ZL(1775,760,225,535,'RS485')+R(1826,850,88,250,'#1257a8',5)+IC_(1842,880,56,44,'TTL',11)+IC_(1842,960,56,40,'RS485',10)+Ci(1850,1040,6,'#4b1717',u('rs','l'))+Tx(1880,1044,'TX','#fff',11)+Tx(1870,1140,'ต่อเซนเซอร์ที่ขั้วเขียว','#9fb3ea',11)+TB_(1780,1244,120,3)+TB_(1902,1244,80,2)
+ +ZL(2010,910,420,385,'RELAY 2 ช่อง',c.p.trig==='H'?'ทำงานเมื่อ HIGH':'ทำงานเมื่อ LOW')+[[2,2044],[1,2254]].map(([i,x])=>R(x,1070,150,130,'#171b26',5)+Tx(x+75,1130,'RELAY '+i,'#c4cce0',16)+Tx(x+75,1152,'5V','#8f9cc0',12)+Ci(x+75,1052,7,'#4b1717',u('rl'+i,'l'))+TB_(x+6,1244,120,3)).join('')
+ +H+LB};
+const LC8=[...Array(2).fill([[255,59,48],'#4b1717','#ff3b30']),...Array(3).fill([[255,196,0],'#4d3f10','#ffc400']),...Array(3).fill([[46,204,80],'#17431f','#2ecc50'])];
+DRAW.stlab=STB(0);DRAW.stlabn=STB(1);
+/* อุปกรณ์ย่อยของบอร์ดในหน้าจอ */
+const stSubs=c=>{if(!BOARDS[c.type]?.st)return;c.subs=subs(c).filter(s=>s.type!=='resistor'&&s.type!=='battery');for(const s of c.subs){s.el={};for(const k in c.el)if(k.startsWith(s.k+':'))s.el[k.slice(s.k.length+1)]=c.el[k]}},U_=()=>comps.flatMap(c=>c.subs?[c,...c.subs]:[c]);
+const segOn=(u,k,v)=>{for(let i=0;i<7;i++)at(u[k+'abcdefg'[i]],'stroke',v>>6-i&1?'#ff4338':'#3a2530');at(u[k+'p'],'fill',v&128?'#ff4338':'#3a2530')};
+const stOff=(c,u)=>{if(c.type==='max7219'){for(let i=0;i<4;i++)segOn(u,'s'+i,0);for(const k of['c','c2','d'])at(u[k],'fill','#3a2530')}if(c.type==='bcd2'){segOn(u,'s0',0);segOn(u,'s1',0)}if(c.type==='rs485')at(u.l,'fill','#4b1717');if(c.type==='mbth'&&u.tx)u.tx.textContent='';if(c.type==='stepper'&&c.host)for(let i=1;i<5;i++)at(u['l'+i],'fill','#1d4a2c')};
+function stLive(c,s,u){const p=sim.pow[c.id];if(c.type==='max7219'){for(let i=0;i<4;i++)segOn(u,'s'+i,p?mxDig(s,i):0);const v=p?mxDig(s,4):0;for(const k of['c','c2'])at(u[k],'fill',v&3?'#ff4338':'#3a2530');at(u.d,'fill',v&4?'#ff4338':'#3a2530')}
+ if(c.type==='bcd2')for(const[k,n]of[['s0',2],['s1',1]]){const v=['A','B','C','D'].reduce((a,b,i)=>a+(sim.V[sim.nt(c,b+n)]>2?1<<i:0),0);segOn(u,k,p&&v<10?MXF[v]:0)}
+ if(c.type==='rs485')at(u.l,'fill',p&&sim.objs.Serial2.tt&&sim.t-sim.objs.Serial2.tt<12e4?'#ff3b30':'#4b1717');if(c.type==='mbth')u.tx.textContent=p?(+c.p.t).toFixed(1)+'°':'';if(c.type==='stepper'&&c.host)for(let i=1;i<5;i++)at(u['l'+i],'fill',p&&sim.logic(s,'IN'+i,.5)?'#4cf07a':'#1d4a2c')}
+/* ตรวจสายของโมดูลบนบอร์ด */
+function stCheck(S,w){const B=board(),nn=new Set(wires.flatMap(x=>[x.a,x.b])),N=comps.find(c=>c.subs),off=def(N).pins.filter(p=>!p.h&&!/_/.test(p.n)&&p.x>590&&p.x<1190&&p.y>=900&&!p.j&&!/GND|3V3|VIN/.test(p.n)&&B.num(p.n)<0&&nn.has(N.id+'.'+p.n)).filter(p=>(p.x<1000)===(N.type==='stlabn'));if(off.length)w.push(`สายต่อที่แถวขา ${N.type==='stlabn'?'ESP32':'Nano'} (${off.slice(0,6).map(p=>p.l).join(', ')}) แต่เลือกใช้ ${B.name} อยู่`);for(const s of S.comps){if(!s.host||s.type==='resistor'||s.type==='battery')continue;const own=s.un.filter(([,p])=>/_/.test(p)),on=([,p])=>wires.some(x=>x.a===s.host+'.'+p||x.b===s.host+'.'+p),miss=own.filter(x=>!on(x)),l=p=>DEFS.stlab.pins.find(q=>q.n===p).l;const pw=[...miss.map(x=>x[1]),...(s.type==='buzzer'&&!on([0,'BUZ_VCC'])?['BUZ_VCC']:[])].filter(p=>/(VCC|GND)$/.test(p));if(pw.length)w.push(`${s.nm}: ยังไม่ได้ต่อ ${pw.map(l).join(', ')}`);else if(/^(lcd|oled|pot|ldr|dht|max7219|servo|buzzer|photoint|rs485|stepper)$/.test(s.type)&&miss.some(([a])=>!/^[AB][+−]$/.test(a)))w.push(`${s.nm}: ยังไม่ได้ต่อขา ${miss.filter(([a])=>!/^[AB][+−]$/.test(a)).map(x=>l(x[1])).join(', ')}`);else if(s.un.some(([a])=>a==='VCC')&&!S.pow[s.id])w.push(`${s.nm}: ไม่มีไฟเลี้ยง ต่อ VCC เข้าแถว ${s.lo||DEFS[s.type].v5!==1&&s.type!=='servo'?'3V3':'5V'} และ GND`)}}
+/* แถบการทดลอง */
+const stPal=()=>{const d=DEFS.stlab;return`<button data-t="stlab"><svg viewBox="-10 -10 ${d.w+20} ${d.h+20}" aria-hidden="true">${DRAW.stlab({p:{trig:'H'}},d).replace(/data-u="[^"]+"/g,'')}</svg>บอร์ดเปล่า</button>`+STLABS.map((l,i)=>`<button class="xp" data-x="${i}" title="${esc(l.g)}"><b>${i+1}</b>${esc(l.t)}</button>`).join('')};
+const openLab=i=>{swap(stProj(i),`เปิดการทดลอง ${i+1}: ${STLABS[i].t}`);msg(STLABS[i].g)};
+
 /* ---- โครงงาน ---- */
 const def=c=>DEFS[c.type],isB=c=>!!BOARDS[c?.type],board=()=>BOARDS[comps.find(isB)?.type]||BOARDS.esp32;
 function full(c){const d=DEFS[c.type],p={...d.p};for(const k of d.ctl||[])p[k[0]]=k[6];const q=c.p||{};for(const k in d.opt||{})if(d.opt[k][1].some(o=>o[0]===q[k]))p[k]=q[k];for(const[k,,lo,hi]of d.ctl||[])if(Number.isFinite(q[k]))p[k]=Math.min(hi,Math.max(lo,q[k]));return{id:c.id,type:c.type,x:Math.round(+c.x)||0,y:Math.round(+c.y)||0,p}}
@@ -3399,35 +4060,35 @@ const DV={l:[-1,0],r:[1,0],u:[0,-1],d:[0,1]};
 function wpath(a,b){const E=comps.find(c=>isB(c)&&def(c).w<200);if(E)for(const[p,q]of[[a,b],[b,a]]){const w=def(E).w,sd=p.x===E.x?-1:p.x===E.x+w?1:0,on=sd&&p.y>E.y&&p.y<E.y+def(E).h&&(p.d==='l'||p.d==='r');if(on&&(sd<0?q.x>E.x+w:q.x<E.x)){ // อ้อมใต้บอร์ด
    const g=10+(E.y+def(E).h-p.y)*.12,X=p.x+sd*g,Y=E.y+def(E).h+8+g*.8+Math.abs(q.x-p.x)*.03,x2=sd<0?E.x+w+10:E.x-10,v=DV[q.d||'u'],L=Math.min(80,Math.max(24,Math.hypot(x2-q.x,Y-q.y)*.4));return`M${p.x} ${p.y}Q${X} ${p.y} ${X} ${p.y+g}V${Y-g}Q${X} ${Y} ${X-sd*g} ${Y}H${x2}C${x2-sd*L} ${Y} ${q.x+v[0]*L} ${q.y+v[1]*L} ${q.x} ${q.y}`}}
  const L=Math.min(90,Math.max(24,Math.hypot(a.x-b.x,a.y-b.y)*.4)),p=DV[a.d],q=DV[b.d||'u'];return`M${a.x} ${a.y}C${a.x+p[0]*L} ${a.y+p[1]*L} ${b.x+q[0]*L} ${b.y+q[1]*L} ${b.x} ${b.y}`}
-function wcol(w,i){if(w.c&&WC[w.c])return WC[w.c][0];const z=acM.get(w.a);if(z)return z;const n=[w.a,w.b].map(k=>k.split('.')[1]);if(n.some(x=>/^(GND\d?|K2?|−)$/.test(x)))return'var(--gnd)';if(n.some(x=>/^(3V3[bc]?|5V2?|12V|VIN|VBUS|VSYS|VCC|\+)$/.test(x)))return'#e0291d';return PALW[i%6]}
-const zc=()=>[...comps].sort((a,b)=>(b.type==='breadboard')-(a.type==='breadboard'));
+function wcol(w,i){if(w.c&&WC[w.c])return WC[w.c][0];const z=acM.get(w.a);if(z)return z;const n=[w.a,w.b].map(k=>k.split('.')[1].replace(/^[RL](3V3|GND|5V)_\d+$/,'$1').replace(/^[A-Z0-9]{2,}_/,''));if(n.some(x=>/^(GND\d?|K2?|−)$/.test(x)))return'var(--gnd)';if(n.some(x=>/^(3V3[bc]?|5V2?|12V|VIN|VBUS|VSYS|VCC|\+)$/.test(x)))return'#e0291d';return PALW[i%6]}
+const zc=()=>[...comps].sort((a,b)=>isBB(b)-isBB(a));
 /* บอร์ด Raspberry Pi ใช้ Python บอร์ดอื่นใช้ C++ เก็บโค้ดของอีกภาษาไว้ให้เมื่อสลับกลับ */
 const START=py=>{let g=0;try{const S=new Sim(comps,wires,{});const l=S.comps.find(c=>c.type==='led');g=l?+(Object.keys(S.pinNet).find(k=>S.linked(+k,l,'A'))||0):0}catch{}/* ใช้ขาที่ LED ต่ออยู่จริง */
  return py?`from gpiozero import LED\nfrom time import sleep\n\nled = LED(${g||17})\n\nwhile True:\n    led.on()\n    sleep(1)\n    led.off()\n    sleep(1)\n`:`const int LED = ${g||'LED_BUILTIN'};\n\nvoid setup() {\n  pinMode(LED, OUTPUT);\n}\n\nvoid loop() {\n  digitalWrite(LED, HIGH);\n  delay(1000);\n  digitalWrite(LED, LOW);\n  delay(1000);\n}\n`};
 function syncLang(){const p=!!board().py;if(p===curPy)return false;const c=$('src').value;$('src').value=alt||START(p);alt=c;curPy=p;errLine=0;paint();return true}
 function render(){syncLang();acTrace();nbView();queueMicrotask(()=>v3?.sync());$('gc').innerHTML=zc().map(c=>`<g class="cmp" data-c="${c.id}" transform="translate(${c.x} ${c.y})">${sel===c.id?R(-8,-8,def(c).w+16,def(c).h+14,'#ffcb0533',8,'stroke="#ffcb05" stroke-width="2"'):''}${R(0,0,def(c).w,def(c).h,'transparent')}${DRAW[c.type](c,def(c))}${(def(c).ctl||c.type==='lprobe')&&nth(c)?Tx(def(c).w+4,12,nth(c).trim(),'var(--ink)',12,'start'):''}</g>`).join('');
- for(const c of comps){c.el={};$('gc').querySelector(`[data-c="${c.id}"]`).querySelectorAll('[data-u]').forEach(e=>c.el[e.dataset.u]=e);still(c)}
- rWires();rH();dock();live();$('und').disabled=!undoS.length;$('wx').hidden=!start;$('emp').hidden=comps.length>0;$('ck').hidden=!comps.length;$('hint').textContent=!comps.length?'':start?(on3?'แตะขาปลายทางเพื่อต่อสาย':'แตะขาปลายทางเพื่อต่อสาย แตะที่ว่างเพื่อหักมุม'):selW()?(on3?'ลากสายเพื่อดัด':'ลากสายเพื่อดัด แตะจุดสองครั้งเพื่อลบจุดงอ'):comps.length<2?'แตะอุปกรณ์ด้านบนเพื่อวาง แล้วแตะขาสองจุดเพื่อต่อสาย':''}
+ for(const c of comps){c.el={};$('gc').querySelector(`[data-c="${c.id}"]`).querySelectorAll('[data-u]').forEach(e=>c.el[e.dataset.u]=e);stSubs(c);still(c)}
+ rWires();rH();dock();live();$('und').disabled=!undoS.length;$('wx').hidden=!start;$('emp').hidden=comps.length>0;$('ck').hidden=!comps.length;$('cw').classList.toggle('stb',!!board().st&&!start);$('hint').textContent=!comps.length?'':start?(on3?'แตะขาปลายทางเพื่อต่อสาย':'แตะขาปลายทางเพื่อต่อสาย แตะที่ว่างเพื่อหักมุม'):selW()?(on3?'ลากสายเพื่อดัด':'ลากสายเพื่อดัด แตะจุดสองครั้งเพื่อลบจุดงอ'):comps.length<2?board().st?'เลือกการทดลองที่หมวดชุดทดลอง หรือแตะขาสองจุดเพื่อต่อสายเอง':'แตะอุปกรณ์ด้านบนเพื่อวาง แล้วแตะขาสองจุดเพื่อต่อสาย':''}
 let v3=null,on3=false;
-function rWires(){$('gw').innerHTML=wires.map((w,i)=>{const a=pinPos(w.a),b=pinPos(w.b);if(!a||!b)return'';const d=w.m?wpoly(wpts(w)):acM.has(w.a)&&/[ud]/.test(a.d)&&/[ud]/.test(b.d)?acPath(a,b,i):wpath(a,b);return`${sel===i?`<path class="wire" d="${d}" stroke="#ffcb05" style="stroke-width:11;opacity:.6"/>`:''}${w.c==='wht'?`<path class="wire" d="${d}" stroke="#7d879c" style="stroke-width:5.4"/>`:''}<path class="wire${sel===i?' on':''}" d="${d}" stroke="${wcol(w,i)}"/>${!w.c&&acM.get(w.a)===ACC.PE?`<path class="wire" d="${d}" stroke="#ffe14d" style="stroke-width:1.5;stroke-dasharray:7 9"/>`:''}<path class="wh" data-w="${i}" d="${d}"/>`}).join('');
- $('gp').innerHTML=zc().map(c=>def(c).pins.map(p=>{const k=c.id+'.'+p.n,x=c.x+p.x,y=c.y+p.y;return`${c.type==='breadboard'?'':`<circle class="pin" cx="${x}" cy="${y}" r="3.6"/>`}<circle class="ph${start===k?' hot':''}" cx="${x}" cy="${y}" r="9" data-p="${k}"><title>${esc((c.type==='esp32'&&board().num(p.n)>=0?'GPIO ':'')+p.l)}</title></circle>`}).join('')).join('')}
+function rWires(){const stb=!!board().st;$('gw').innerHTML=wires.map((w,i)=>{const a=pinPos(w.a),b=pinPos(w.b);if(!a||!b)return'';const d=w.m?wpoly(wpts(w)):acM.has(w.a)&&/[ud]/.test(a.d)&&/[ud]/.test(b.d)?acPath(a,b,i):wpath(a,b);return`${sel===i?`<path class="wire" d="${d}" stroke="#ffcb05" style="stroke-width:11;opacity:.6"/>`:''}${w.c==='wht'||stb&&wcol(w,i)==='var(--gnd)'?`<path class="wire" d="${d}" stroke="${w.c==='wht'?'#7d879c':'#aebbd9'}" style="stroke-width:5.4"/>`:''}<path class="wire${sel===i?' on':''}" d="${d}" stroke="${wcol(w,i)}"/>${!w.c&&acM.get(w.a)===ACC.PE?`<path class="wire" d="${d}" stroke="#ffe14d" style="stroke-width:1.5;stroke-dasharray:7 9"/>`:''}<path class="wh" data-w="${i}" d="${d}"/>`}).join('');
+ $('gp').innerHTML=zc().map(c=>def(c).pins.map(p=>{const k=c.id+'.'+p.n,x=c.x+p.x,y=c.y+p.y;if(p.h&&c.type!=='breadboard'&&start!==k)return'';return`${p.h||isBB(c)&&!BOARDS[c.type]?'':`<circle class="pin" cx="${x}" cy="${y}" r="3.6"/>`}<circle class="ph${start===k?' hot':''}" cx="${x}" cy="${y}" r="9" data-p="${k}"><title>${esc((c.type==='esp32'&&board().num(p.n)>=0?'GPIO ':'')+p.l)}</title></circle>`}).join('')).join('')}
 const at=(e,k,v)=>e&&e.setAttribute(k,v);
-function still(c){const u=c.el;still2(c,running?sim?.comps.find(x=>x.id===c.id):null);if(c.type==='lsw'){at(u.kn,'cx',c.p.on?29:17);at(u.kn,'fill',c.p.on?'#ffcb05':'#8d95a5');u.tx.textContent=c.p.on?1:0}if(c.type==='vr')at(u.k,'transform',`rotate(${c.p.v*2.7-135} 30 28)`);if(c.type==='ldr2')at(u.dk,'opacity',(1-c.p.lux/100)*.75);if(u.mg)at(u.mg,'opacity',c.type==='hall49'||c.type==='hall24'?Math.abs(c.p.m)/100:c.p.m?1:0);if(u.ti)at(u.ti,'transform',`rotate(${c.p.m?28:0} ${def(c).w/2} 24)`);if(c.type==='pot')at(u.k,'transform',`rotate(${c.p.v*2.7-135} 30 24)`);if(c.type==='ldr')at(u.dk,'opacity',(1-c.p.lux/100)*.75);if(c.type==='mpu6050')at(u.b,'transform',`rotate(${c.p.roll} 64 24)`);if(c.type==='pir')at(u.l,'fill',c.p.m&&running?'#ff3b30':'#4b1717');if(u.cap)at(u.cap,'r',c.down?9:11.5);if(c.type==='track'){const b=c.bot||trackHome();at(u.bot,'transform',`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.a*57.2958).toFixed(1)})`)}if(c.type==='hx711')at(u.w,'opacity',c.p.g?1:0);if(c.type==='stepper')at(u.k,'transform',`rotate(${c.ang||0} 65 32)`);if(c.type==='encoder')at(u.k,'transform',`rotate(${(c.pos||0)*18} 50 42)`);if(c.type==='slide')at(u.kn,'x',c.p.on?32:12);if(c.type==='joystick')at(u.st,'transform',`translate(${(c.p.x-50)*.3} ${(c.p.y-50)*.3})`);if(c.type==='touch')at(u.tp,'fill',c.p.m?'#ffcb05':'#e9edf4');if(c.type==='line'){at(u.gr,'fill',c.p.m?'#111':'#fff');at(u.l,'fill',!c.p.m&&running?'#ff3b30':'#4b1717')}if(c.type==='servo')at(u.arm,'transform',`rotate(${(c.ang??90)-90} 54 36)`)}
+function still(c){if(c.subs)c.subs.forEach(still);const u=c.el;still2(c,running?sim?.comps.find(x=>x.id===c.id):null);if(c.type==='lsw'){at(u.kn,'cx',c.p.on?29:17);at(u.kn,'fill',c.p.on?'#ffcb05':'#8d95a5');u.tx.textContent=c.p.on?1:0}if(c.type==='vr')at(u.k,'transform',`rotate(${c.p.v*2.7-135} 30 28)`);if(c.type==='ldr2')at(u.dk,'opacity',(1-c.p.lux/100)*.75);if(u.mg)at(u.mg,'opacity',c.type==='hall49'||c.type==='hall24'?Math.abs(c.p.m)/100:c.p.m?1:0);if(u.ti)at(u.ti,'transform',`rotate(${c.p.m?28:0} ${def(c).w/2} 24)`);if(c.type==='pot')at(u.k,'transform',`rotate(${c.p.v*2.7-135} 30 24)`);if(c.type==='ldr')at(u.dk,'opacity',(1-c.p.lux/100)*.75);if(c.type==='mpu6050')at(u.b,'transform',`rotate(${c.p.roll} 64 24)`);if(c.type==='pir')at(u.l,'fill',c.p.m&&running?'#ff3b30':'#4b1717');if(u.cap)at(u.cap,'r',c.down?9:11.5);if(c.type==='track'){const b=c.bot||trackHome();at(u.bot,'transform',`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${(b.a*57.2958).toFixed(1)})`)}if(c.type==='hx711')at(u.w,'opacity',c.p.g?1:0);if(c.type==='stepper')at(u.k,'transform',`rotate(${c.ang||0} 65 32)`);if(c.type==='encoder')at(u.k,'transform',`rotate(${(c.pos||0)*18} 50 42)`);if(c.type==='slide')at(u.kn,'x',c.p.on?32:12);if(c.type==='joystick')at(u.st,'transform',`translate(${(c.p.x-50)*.3} ${(c.p.y-50)*.3})`);if(c.type==='touch')at(u.tp,'fill',c.p.m?'#ffcb05':'#e9edf4');if(c.type==='line'){at(u.gr,'fill',c.p.m?'#111':'#fff');at(u.l,'fill',!c.p.m&&running?'#ff3b30':'#4b1717')}if(c.type==='servo')at(u.arm,'transform',`rotate(${(c.ang??90)-90} 54 36)`)}
 const TAG={lsw:i=>'ABCDEFGHIJKLMNOP'[i]||i,lprobe:i=>'Y'+(i+1)};
 const nth=c=>{if(TAG[c.type])return' '+TAG[c.type](comps.filter(x=>x.type===c.type).indexOf(c));const l=comps.filter(x=>x.type===c.type);return l.length>1?' #'+(l.indexOf(c)+1):''};
-function dock(){const c=comps.find(c=>c.id===sel);let h='';if(c){h+=`<div class="sel"><b>${esc(def(c).name)}</b><button data-g="${c.type}">คู่มือ</button>`;for(const k in def(c).opt||{}){const[t,o]=def(c).opt[k];h+=`<label><span>${t}</span><select data-o="${k}">${o.map(([v,n])=>`<option value="${v}"${v===c.p[k]?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`}if(isB(c))h+='<span style="color:var(--mute);font-size:14px">เปลี่ยนบอร์ดได้ที่หมวด “บอร์ด” ด้านบน</span><button data-del>เอาบอร์ดออก</button>';else h+=(c.type==='sdcard'?'<button data-sd>ดูไฟล์ในการ์ด</button>':'')+'<button data-del>ลบ</button>';h+='</div>'}else if(selW())h+=wDock(selW());
+function dock(){const c=comps.find(c=>c.id===sel);let h='';if(c){h+=`<div class="sel"><b>${esc(def(c).name)}</b><button data-g="${c.type}">คู่มือ</button>`;for(const k in def(c).opt||{}){const[t,o]=def(c).opt[k];h+=`<label><span>${t}</span><select data-o="${k}">${o.map(([v,n])=>`<option value="${v}"${v===c.p[k]?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`}if(BOARDS[c.type]?.st)h+=`<label><span>ตัวควบคุม</span><select data-mcu><option value="stlab">ESP32</option><option value="stlabn"${c.type==='stlabn'?' selected':''}>Arduino Nano</option></select></label>`;if(isB(c))h+='<span style="color:var(--mute);font-size:14px">เปลี่ยนบอร์ดได้ที่หมวด “บอร์ด” ด้านบน</span><button data-del>เอาบอร์ดออก</button>';else h+=(c.type==='sdcard'?'<button data-sd>ดูไฟล์ในการ์ด</button>':'')+'<button data-del>ลบ</button>';h+='</div>'}else if(selW())h+=wDock(selW());
  for(const c of comps)for(const[k,t,lo,hi,st,u]of def(c).ctl||[])h+=`<label><span>${t}${nth(c)}</span><input type="range" data-k="${c.id}.${k}" min="${lo}" max="${hi}" step="${st}" value="${c.p[k]}"><output>${fv(c,k,u)}</output></label>`;$('dock').innerHTML=h}
-const BV={cup:['ตั้งตรง','เอียง'],tilt:['ตั้งตรง','เอียง'],mercury:['ตั้งตรง','เอียง'],laser:['โล่ง','บัง'],reed:['ไม่มี','มี'],reedl:['ไม่มี','มี'],hallsw:['ไม่มี','มี'],hit:['ปกติ','เคาะ'],vibsw:['นิ่ง','เขย่า'],photoint:['โล่ง','บัง'],pulse:['ไม่วาง','วาง'],mtouch:['ไม่แตะ','แตะ'],psu:['ปิด','เปิด'],vib:['นิ่ง','สั่น'],obst:['ไม่พบ','พบ'],encoder:['ปล่อย','กด'],pir:['ไม่มี','มี'],touch:['ไม่แตะ','แตะ'],line:['พื้นขาว','เส้นดำ'],slide:['1','2'],joystick:['ปล่อย','กด'],heat:['ปกติ','รั่ว'],float:['ไม่ถึง','ถึง']};
+const BV={cup:['ตั้งตรง','เอียง'],tilt:['ตั้งตรง','เอียง'],mercury:['ตั้งตรง','เอียง'],laser:['โล่ง','บัง'],reed:['ไม่มี','มี'],reedl:['ไม่มี','มี'],hallsw:['ไม่มี','มี'],hit:['ปกติ','เคาะ'],vibsw:['นิ่ง','เขย่า'],photoint:['โล่ง','บัง'],stlab:['โล่ง','บัง'],stlabn:['โล่ง','บัง'],pulse:['ไม่วาง','วาง'],mtouch:['ไม่แตะ','แตะ'],psu:['ปิด','เปิด'],vib:['นิ่ง','สั่น'],obst:['ไม่พบ','พบ'],encoder:['ปล่อย','กด'],pir:['ไม่มี','มี'],touch:['ไม่แตะ','แตะ'],line:['พื้นขาว','เส้นดำ'],slide:['1','2'],joystick:['ปล่อย','กด'],heat:['ปกติ','รั่ว'],float:['ไม่ถึง','ถึง']};
 const fv=(c,k,u)=>BV[c.type]&&!u?BV[c.type][c.p[k]]:c.p[k]+(u?' '+u:'');
 $('dock').oninput=e=>{const k=e.target.dataset.k;if(k){const[i,n]=k.split('.'),c=comps.find(c=>c.id===i);c.p[n]=+e.target.value;e.target.nextElementSibling.textContent=fv(c,n,def(c).ctl.find(x=>x[0]===n)[5]);still(c);if(sim)sim.input();save()}};
-$('dock').onchange=e=>{const k=e.target.dataset.o;if(k){mark();stop();const c=comps.find(c=>c.id===sel);const o=def(c).opt[k][1].find(o=>String(o[0])===e.target.value);c.p[k]=o[0];render();save()}};
+$('dock').onchange=e=>{if('mcu'in e.target.dataset){mark();stop();comps.find(c=>c.id===sel).type=e.target.value;render();save();toast(`ใช้ ${board().name} แล้ว ต่อสายสัญญาณที่แถวขาของ ${board().name}`);return}const k=e.target.dataset.o;if(k){mark();stop();const c=comps.find(c=>c.id===sel);const o=def(c).opt[k][1].find(o=>String(o[0])===e.target.value);c.p[k]=o[0];render();save()}};
 $('dock').onclick=e=>{if(e.target.dataset.g)guide(e.target.dataset.g,comps.find(c=>c.id===sel)?.p);if('sd'in e.target.dataset)sdView();if('del'in e.target.dataset)del()};
 function sdView(){$('gt').textContent='ไฟล์ใน SD Card';const L=Object.keys(nv).filter(k=>k[0]==='$');$('gb').innerHTML=L.length?L.map(k=>`<h3>${esc(k.slice(1))} <small>${bytes(nv[k]).length} ไบต์</small></h3><pre>${esc(nv[k].slice(-4000))||'(ว่าง)'}</pre>`).join(''):'<p>ยังไม่มีไฟล์ในการ์ด เมื่อโปรแกรมเรียก close() ไฟล์จะแสดงที่นี่</p>';$('dg').showModal();$('gb').scrollTop=0}
-function guide(t,q){const d=DEFS[t],I=DIG[t],[a,b,c]=INFO[t]||['','',''];$('gt').textContent=d.name;const B=BOARDS[t];$('gb').innerHTML=`<div style="display:grid;place-items:center;background:var(--soft);border-radius:6px;padding:12px"><svg viewBox="-12 -28 ${d.w+24} ${d.h+40}" style="height:min(190px,28vh);max-width:100%">${DRAW[t]({p:{...d.p}},d).replace(/data-u="\w+"/g,'')}</svg></div><p style="color:var(--ink);font-size:16px">${esc(a)}</p>${b?`<h3>ข้อผิดพลาดที่พบบ่อย</h3><p style="color:var(--ink);font-size:16px">${esc(b)}</p>`:''}${B||t==='breadboard'||!d.pins.length?'':`<h3>ขาต่อ</h3><table class="gt">${(d.no?d.no.map(n=>d.pins.find(p=>p.n===n)):d.pins).map((p,i)=>`<tr><td>${d.no?i+1+' · ':''}${esc(p.l==='K2'?'−':p.l)}</td><td>${esc(['ไฟฟ้า AC','ฟาร์ม','พลังงาน'].includes(d.cat)&&PAC[p.n]||t==='drv4'&&PAC[p.n]?PAC[p.n]:I&&I.out.includes(p.n)?'ขาออก':I&&I.in.includes(p.n)?PINT[p.n]||'ขาเข้า':p.l==='NC'?'ไม่ใช้':PINT[p.l]||PINT[p.n]||(/^(IN|OUT)\d/.test(p.n)?(p.n[0]==='I'?'สัญญาณควบคุม':'ออกไปมอเตอร์'):/^[RC]\d/.test(p.n)?(p.n[0]==='R'?'แถว':'หลัก'):/^S[LCR]$/.test(p.n)?'เซนเซอร์'+{L:'ซ้าย',C:'กลาง',R:'ขวา'}[p.n[1]]:/^M[LR]/.test(p.n)?'มอเตอร์'+(p.n[1]==='L'?'ซ้าย':'ขวา'):/^IP/.test(p.n)?'ต่ออนุกรมกับโหลด':/^VR/.test(p.n)?'แรงดันตามแกน '+p.n[2]:t==='seg7'?'ขีด '+p.n:t==='rgb'?'สี '+p.n:'ขาต่อวงจร'))}</td></tr>`).join('')}</table>`}${c?`<h3>โค้ดตัวอย่าง</h3><pre>${esc(c)}</pre>`:''}`;const ki=kitOf(t,q);if(ki>=0){const b=document.createElement('button');b.textContent='เปิดวงจรทดลองบน Arduino Uno';b.className='pri';b.style.marginTop='12px';b.onclick=()=>{$('dg').close();swap(tryKit(ki),`เปิดวงจรทดลอง ${KIT[ki][0]} แล้ว กดรันได้เลย`)};$('gb').append(b)}$('dg').showModal();$('gb').scrollTop=0}
+function guide(t,q){const d=DEFS[t],I=DIG[t],[a,b,c]=INFO[t]||['','',''];$('gt').textContent=d.name;const B=BOARDS[t];$('gb').innerHTML=`<div style="display:grid;place-items:center;background:var(--soft);border-radius:6px;padding:12px"><svg viewBox="-12 -28 ${d.w+24} ${d.h+40}" style="height:min(190px,28vh);max-width:100%">${DRAW[t]({p:{...d.p}},d).replace(/data-u="[^"]+"/g,'')}</svg></div><p style="color:var(--ink);font-size:16px">${esc(a)}</p>${b?`<h3>ข้อผิดพลาดที่พบบ่อย</h3><p style="color:var(--ink);font-size:16px">${esc(b)}</p>`:''}${B||isBB({type:t})||!d.pins.length?'':`<h3>ขาต่อ</h3><table class="gt">${(d.no?d.no.map(n=>d.pins.find(p=>p.n===n)):d.pins).map((p,i)=>`<tr><td>${d.no?i+1+' · ':''}${esc(p.l==='K2'?'−':p.l)}</td><td>${esc(['ไฟฟ้า AC','ฟาร์ม','พลังงาน'].includes(d.cat)&&PAC[p.n]||t==='drv4'&&PAC[p.n]?PAC[p.n]:I&&I.out.includes(p.n)?'ขาออก':I&&I.in.includes(p.n)?PINT[p.n]||'ขาเข้า':p.l==='NC'?'ไม่ใช้':PINT[p.l]||PINT[p.n]||(/^(IN|OUT)\d/.test(p.n)?(p.n[0]==='I'?'สัญญาณควบคุม':'ออกไปมอเตอร์'):/^[RC]\d/.test(p.n)?(p.n[0]==='R'?'แถว':'หลัก'):/^S[LCR]$/.test(p.n)?'เซนเซอร์'+{L:'ซ้าย',C:'กลาง',R:'ขวา'}[p.n[1]]:/^M[LR]/.test(p.n)?'มอเตอร์'+(p.n[1]==='L'?'ซ้าย':'ขวา'):/^IP/.test(p.n)?'ต่ออนุกรมกับโหลด':/^VR/.test(p.n)?'แรงดันตามแกน '+p.n[2]:t==='seg7'?'ขีด '+p.n:t==='rgb'?'สี '+p.n:'ขาต่อวงจร'))}</td></tr>`).join('')}</table>`}${c?`<h3>โค้ดตัวอย่าง</h3><pre>${esc(c)}</pre>`:''}`;const ki=kitOf(t,q);if(ki>=0){const b=document.createElement('button');b.textContent='เปิดวงจรทดลองบน Arduino Uno';b.className='pri';b.style.marginTop='12px';b.onclick=()=>{$('dg').close();swap(tryKit(ki),`เปิดวงจรทดลอง ${KIT[ki][0]} แล้ว กดรันได้เลย`)};$('gb').append(b)}$('dg').showModal();$('gb').scrollTop=0}
 /* ตรวจวงจรสดขณะยังไม่รัน */
 function live(){const w=[];const used=new Set(wires.flatMap(x=>[x.a,x.b]));let S;const seen=[];try{S=new Sim(comps,wires,{warn:x=>seen.push(x)});S.solve()}catch{return}if(!comps.some(isB)&&!noBoard(comps))w.push('ยังไม่มีบอร์ดหรือแหล่งจ่ายไฟ เลือกบอร์ดที่หมวด “บอร์ด” หรือแบตเตอรี่ที่หมวด “พื้นฐาน”');for(const x of seen)w.push(x);
  const net=new Map();for(const k in S.net)net.set(S.net[k],(net.get(S.net[k])||0)+1);
- for(const c of comps){if(isB(c)||c.type==='breadboard'||c.type==='remote')continue;const d=def(c);if(d.no){if(!d.pins.some(p=>net.get(S.net[c.id+'.'+p.n])>1)){w.push(`${d.name}${nth(c)}: ยังไม่ได้ต่อสาย`);continue}if(!S.pow[c.id])w.push(`${d.name}${nth(c)}: ไม่มีไฟเลี้ยง ต่อ VCC และ GND`);continue}if(['scope','meter','hexd','lsw','lprobe','vcc','gnd','lclk'].includes(c.type)||def(c).cat==='ไฟฟ้า AC'&&d.pins.some(p=>net.get(S.net[c.id+'.'+p.n])>1)||c.type==='farm')continue;const nm=d.name+nth(c),on=p=>net.get(S.net[c.id+'.'+p.n])>1,need=d.pins.filter(p=>!/^(DO|AO|NC|NO|5V|3V3|SW|dp|K2)$/.test(p.n)),miss=need.filter(p=>!on(p));
+ if(comps.some(c=>c.subs))stCheck(S,w);for(const c of comps){if(isB(c)||isBB(c)||c.type==='remote')continue;const d=def(c);if(d.no){if(!d.pins.some(p=>net.get(S.net[c.id+'.'+p.n])>1)){w.push(`${d.name}${nth(c)}: ยังไม่ได้ต่อสาย`);continue}if(!S.pow[c.id])w.push(`${d.name}${nth(c)}: ไม่มีไฟเลี้ยง ต่อ VCC และ GND`);continue}if(['scope','meter','hexd','lsw','lprobe','vcc','gnd','lclk'].includes(c.type)||def(c).cat==='ไฟฟ้า AC'&&d.pins.some(p=>net.get(S.net[c.id+'.'+p.n])>1)||c.type==='farm')continue;const nm=d.name+nth(c),on=p=>net.get(S.net[c.id+'.'+p.n])>1,need=d.pins.filter(p=>!/^(DO|AO|NC|NO|5V|3V3|SW|dp|K2)$/.test(p.n)),miss=need.filter(p=>!on(p));
   if(miss.length===need.length&&!d.pins.some(on)){w.push(`${nm}: ยังไม่ได้ต่อสาย`);continue}const pw=miss.filter(p=>/^(VCC|GND|12V)$/.test(p.n));if(pw.length){w.push(`${nm}: ยังไม่ได้ต่อ ${pw.map(p=>p.l).join(', ')}`);continue}
   if(d.pins.some(p=>p.n==='VCC')&&!S.pow[c.id]&&!seen.length)w.push(`${nm}: ไม่มีไฟเลี้ยง`);if((['led','resistor','button','buzzer','motor','lamp','battery'].includes(c.type)||PNEG[c.type])&&miss.length)w.push(`${nm}: ขา ${miss.map(p=>p.l).join(', ')} ยังไม่ได้ต่อ`);
   if(c.type==='led'&&!miss.length){const g=n=>{const N=S.net[c.id+'.'+n];return Object.values(S.pinNet).includes(N)||S.rail(N)};if(g('A')&&g('K'))w.push(`${nm}: ไม่มีตัวต้านทานอนุกรม`);if(S.rail(S.net[c.id+'.A'])&&S.net[c.id+'.A']===0)w.push(`${nm}: อาจต่อกลับขั้ว`)}}
@@ -3472,20 +4133,22 @@ function fit(){const b=cv.getBoundingClientRect();if(!b.width||!comps.length)ret
 function zoom(f,x,y){autoFit=false;const b=cv.getBoundingClientRect();x??=b.width/2;y??=b.height/2;const s=Math.min(4,Math.max(.25,view.s*f));view.x=x-(x-view.x)*s/view.s;view.y=y-(y-view.y)*s/view.s;view.s=s;setV()}
 const loc=e=>{const b=cv.getBoundingClientRect();return{sx:e.clientX-b.left,sy:e.clientY-b.top,x:(e.clientX-b.left-view.x)/view.s,y:(e.clientY-b.top-view.y)/view.s}};
 function near(p,tch){let b=null,m=(tch?20:11)/view.s;m=Math.min(m,16);for(const c of comps)for(const q of def(c).pins){const d=Math.hypot(c.x+q.x-p.x,c.y+q.y-p.y);if(d<m){m=d;b=c.id+'.'+q.n}}return b}
-const onBoard=b=>{const s=new Set(def(b).pins.map(p=>(b.x+p.x)+','+(b.y+p.y)));return comps.filter(c=>c.type!=='breadboard'&&def(c).pins.some(p=>s.has((c.x+p.x)+','+(c.y+p.y))))};
+const onBoard=b=>{const s=new Set(def(b).pins.map(p=>(b.x+p.x)+','+(b.y+p.y)));return comps.filter(c=>!isBB(c)&&def(c).pins.some(p=>s.has((c.x+p.x)+','+(c.y+p.y))))};
 const ptr=new Map();let drag=null,pinch=0;
 function link(a,b){if(a===b||wires.some(w=>(w.a===a&&w.b===b)||(w.a===b&&w.b===a)))return;mark();stop();wires.push({a,b,...(startM.length?{m:startM}:{})});tidyW(wires.at(-1));save()}
 function endWire(){start=null;startM=[];$('wx').hidden=true;at($('tmp'),'d','')}
 cv.onpointerdown=e=>{const p=loc(e);ptr.set(e.pointerId,p);try{cv.setPointerCapture(e.pointerId)}catch{}
  if(ptr.size===2){const[a,b]=[...ptr.values()];pinch=Math.hypot(a.sx-b.sx,a.sy-b.sy);if(drag?.mv)save();drag=null;return}
  const H=e.target.dataset,hw=!start&&selW();if(hw&&(H.h!==undefined||H.hm!==undefined)){const j=+(H.h??H.hm),n=performance.now();if(H.h!==undefined){if(tapH&&tapH.w===hw&&tapH.j===j&&n-tapH.t<400){tapH=null;mark();hw.m.splice(j,1);if(!hw.m.length)delete hw.m;render();save();return}tapH={w:hw,j,t:n}}drag={m:'bend',w:hw,j,ins:H.h===undefined,sx:p.sx,sy:p.sy};return}
- const k=near(p,e.pointerType==='touch'),ci=e.target.closest('.cmp')?.dataset.c,wi=e.target.dataset.w;const c=comps.find(c=>c.id===ci);
+ const k=near(p,e.pointerType==='touch'),ci=e.target.closest('.cmp')?.dataset.c,wi=e.target.dataset.w;const c=comps.find(c=>c.id===ci),sb=running&&c?.subs?.find(x=>x.k===e.target.closest('[data-s]')?.dataset.s);
+ if(sb&&!(k&&start)){const s=sim.comps.find(x=>x.id===sb.id);if(!s)toast(`${sb.nm} ยังไม่ได้ต่อสายเข้ากับบอร์ด`);else{sb.down=s.down=true;sim.input();still(sb);drag={m:'press',c:sb,s}}return}
  if(running&&MOM.has(c?.type)&&!(k&&start)){c.down=true;const s=sim.comps.find(x=>x.id===c.id);s.down=true;sim.input();still(c);drag={m:'press',c,s};return}
  const ik=e.target.closest('[data-ir]'),en=e.target.closest('[data-en]');if(running&&ik){sim.irq.push(+ik.dataset.ir);sim.irAt=sim.t;at(ik,'opacity',.5);setTimeout(()=>at(ik,'opacity',1),140);return}if(running&&en&&!k){const s=sim.comps.find(x=>x.id===c.id);s.turn=(s.turn||0)+ +en.dataset.en;return}
  const kp=e.target.closest('[data-kp]');if(running&&c?.type==='keypad'&&kp&&!(k&&start)){const s=sim.comps.find(x=>x.id===c.id);s.key=kp.dataset.kp.split(',').map(Number);sim.input();at(kp,'opacity',.55);drag={m:'key',s,kp};return}
  if(k){if(start&&start!==k){link(start,k);endWire();render();drag=null;return}if(start===k){endWire();render();return}start=k;sel=null;drag={m:'wire'};render();return}
  if(start){drag={m:'wpt',sx:p.sx,sy:p.sy,x:p.sx-view.x,y:p.sy-view.y,c:!!c};return}
- if(c){drag={m:'move',c,ox:p.x-c.x,oy:p.y-c.y,mv:false,on:c.type==='breadboard'?onBoard(c):[]};if(sel!==c.id){sel=c.id;render()}return}
+ if(c&&def(c).fix){drag={m:'pan',x:p.sx-view.x,y:p.sy-view.y,tap:c,sx:p.sx,sy:p.sy};return}
+ if(c){drag={m:'move',c,ox:p.x-c.x,oy:p.y-c.y,mv:false,on:isBB(c)?onBoard(c):[]};if(sel!==c.id){sel=c.id;render()}return}
  if(wi!==undefined){sel=+wi;const w=wires[sel];render();drag={m:'bend',w,j:segAt(w,p),ins:true,sx:p.sx,sy:p.sy};return}
  if(sel!==null){sel=null;render()}drag={m:'pan',x:p.sx-view.x,y:p.sy-view.y}};
 cv.onpointermove=e=>{const p=loc(e);if(ptr.has(e.pointerId))ptr.set(e.pointerId,p);
@@ -3493,28 +4156,28 @@ cv.onpointermove=e=>{const p=loc(e);if(ptr.has(e.pointerId))ptr.set(e.pointerId,
  if(start)tmpW(p);if(!drag)return;
  if(drag.m==='wpt'&&Math.hypot(p.sx-drag.sx,p.sy-drag.sy)>7)drag.m='pan';
  if(drag.m==='bend'){const w=drag.w;if(!drag.mv){if(Math.hypot(p.sx-drag.sx,p.sy-drag.sy)<5)return;if(drag.ins&&(w.m?.length||0)>=WMAX){toast(`สายหนึ่งเส้นงอได้ ${WMAX} จุด`);drag=null;return}mark();drag.mv=true;tapH=null;$('und').disabled=false;if(drag.ins)(w.m??=[]).splice(drag.j,0,[p.x,p.y])}bendTo(w,drag.j,p);rWires();rH()}
- if(drag.m==='pan'){autoFit=false;view.x=p.sx-drag.x;view.y=p.sy-drag.y;setV()}
- if(drag.m==='move'){const x=Math.round((p.x-drag.ox)/10)*10,y=Math.round((p.y-drag.oy)/10)*10,c=drag.c;if(x!==c.x||y!==c.y){if(!drag.mv){mark();drag.mv=true;$('und').disabled=false;if(running&&comps.some(c=>c.type==='breadboard'))stop()}const dx=x-c.x,dy=y-c.y;for(const o of[c,...drag.on]){o.x+=dx;o.y+=dy;at($('gc').querySelector(`[data-c="${o.id}"]`),'transform',`translate(${o.x} ${o.y})`)}shiftW([c,...drag.on],dx,dy);rWires()}}};
-cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pinch=0;const d=drag;drag=null;if(!d)return;if(d.m==='key'){d.s.key=null;if(sim)sim.input();at(d.kp,'opacity',1)}if(d.m==='press'){d.c.down=d.s.down=false;if(sim)sim.input();still(d.c)}if(d.m==='wire'){const k=near(loc(e),e.pointerType==='touch');if(k&&k!==start){link(start,k);endWire();render()}else if(!k){endWire();render()}}if(d.m==='wpt'&&start&&!d.c&&e.type==='pointerup'){const p=loc(e);if(startM.length<WMAX)startM.push(snapW([startM.length?{x:startM.at(-1)[0],y:startM.at(-1)[1]}:pinPos(start)],p));tmpW(p)}if(d.m==='bend'&&d.mv){tidyW(d.w);render()}if(d.m==='move'&&!d.mv&&SW2.has(d.c.type))flip(d.c);if(d.mv)save()};
+ if(drag.m==='pan'){if(drag.tap){if(Math.hypot(p.sx-drag.sx,p.sy-drag.sy)<5)return;drag.tap=null}autoFit=false;view.x=p.sx-drag.x;view.y=p.sy-drag.y;setV()}
+ if(drag.m==='move'){const x=Math.round((p.x-drag.ox)/10)*10,y=Math.round((p.y-drag.oy)/10)*10,c=drag.c;if(x!==c.x||y!==c.y){if(!drag.mv){mark();drag.mv=true;$('und').disabled=false;if(running&&comps.some(c=>isBB(c)))stop()}const dx=x-c.x,dy=y-c.y;for(const o of[c,...drag.on]){o.x+=dx;o.y+=dy;at($('gc').querySelector(`[data-c="${o.id}"]`),'transform',`translate(${o.x} ${o.y})`)}shiftW([c,...drag.on],dx,dy);rWires()}}};
+cv.onpointerup=cv.onpointercancel=e=>{ptr.delete(e.pointerId);pinch=0;const d=drag;drag=null;if(!d)return;if(d.m==='pan'&&d.tap&&e.type==='pointerup'&&!start&&sel!==d.tap.id){sel=d.tap.id;render()}if(d.m==='key'){d.s.key=null;if(sim)sim.input();at(d.kp,'opacity',1)}if(d.m==='press'){d.c.down=d.s.down=false;if(sim)sim.input();still(d.c)}if(d.m==='wire'){const k=near(loc(e),e.pointerType==='touch');if(k&&k!==start){link(start,k);endWire();render()}else if(!k){endWire();render()}}if(d.m==='wpt'&&start&&!d.c&&e.type==='pointerup'){const p=loc(e);if(startM.length<WMAX)startM.push(snapW([startM.length?{x:startM.at(-1)[0],y:startM.at(-1)[1]}:pinPos(start)],p));tmpW(p)}if(d.m==='bend'&&d.mv){tidyW(d.w);render()}if(d.m==='move'&&!d.mv&&SW2.has(d.c.type))flip(d.c);if(d.mv)save()};
 function flip(c){const s=sim?.comps.find(x=>x.id===c.id);if(s?.trip){s.trip='';s.ht=0;c.p.on=1}else if(c.type==='olr')return;else c.p.on=c.p.on?0:1;still(c);dock();if(sim)sim.input();save()}
 cv.addEventListener('wheel',e=>{e.preventDefault();const p=loc(e);zoom(Math.exp(-e.deltaY*.0012),p.sx,p.sy)},{passive:false});
 $('zi').onclick=()=>on3?v3.zoom(1.25):zoom(1.25);$('zo').onclick=()=>on3?v3.zoom(.8):zoom(.8);$('zf').onclick=()=>on3?v3.fit():fit();
 /* ---- มุมมอง 3 มิติ โหลดเมื่อกดใช้ครั้งแรก ---- */
-const act=(id,ds)=>{const c=comps.find(c=>c.id===id);if(SW2.has(c?.type))return()=>flip(c);if(!running||!c)return null;const s=sim.comps.find(x=>x.id===id);if(MOM.has(c.type)){c.down=s.down=true;sim.input();still(c);return()=>{c.down=s.down=false;if(sim)sim.input();still(c)}}if(ds?.ir){sim.irq.push(+ds.ir);sim.irAt=sim.t;return()=>{}}if(ds?.en){s.turn=(s.turn||0)+ +ds.en;return()=>{}}if(ds?.kp&&c.type==='keypad'){s.key=ds.kp.split(',').map(Number);sim.input();return()=>{s.key=null;if(sim)sim.input()}}return null};
-const api3={comps:()=>comps,wires:()=>wires,def,isB,draw:c=>DRAW[c.type]({p:c.p,id:c.id},def(c)),led:c=>LEDC[c.p.color].c,wcol,sel:()=>sel,start:()=>start,running:()=>running,simc:id=>sim?.comps.find(c=>c.id===id),level:k=>running&&sim?Math.max(0,Math.min(1,(sim.V[sim.net[k]]||0)/sim.B.v)):0,act,save,
+const act=(id,ds)=>{const c=comps.find(c=>c.id===id);if(ds?.s){const b=running&&c?.subs?.find(x=>x.k===ds.s),s=b&&sim.comps.find(x=>x.id===b.id);if(!s)return null;b.down=s.down=true;sim.input();still(b);return()=>{b.down=s.down=false;if(sim)sim.input();still(b)}}if(SW2.has(c?.type))return()=>flip(c);if(!running||!c)return null;const s=sim.comps.find(x=>x.id===id);if(MOM.has(c.type)){c.down=s.down=true;sim.input();still(c);return()=>{c.down=s.down=false;if(sim)sim.input();still(c)}}if(ds?.ir){sim.irq.push(+ds.ir);sim.irAt=sim.t;return()=>{}}if(ds?.en){s.turn=(s.turn||0)+ +ds.en;return()=>{}}if(ds?.kp&&c.type==='keypad'){s.key=ds.kp.split(',').map(Number);sim.input();return()=>{s.key=null;if(sim)sim.input()}}return null};
+const api3={comps:()=>comps,wires:()=>wires,def,isB,draw:c=>DRAW[c.type]({p:c.p,id:c.id},def(c)),led:c=>LEDC[c.p.color].c,fix:id=>!!def(comps.find(c=>c.id===id)||{type:'led'}).fix,wcol,sel:()=>sel,start:()=>start,running:()=>running,simc:id=>sim?.comps.find(c=>c.id===id),level:k=>running&&sim?Math.max(0,Math.min(1,(sim.V[sim.net[k]]||0)/sim.B.v)):0,act,save,
  select:id=>{if(id===null){if(start)endWire();if(sel===null&&!start){$('hint').textContent='';v3.wires();return}sel=null}else sel=id;render()},pin:k=>{if(start&&start!==k){link(start,k);endWire()}else if(start===k)endWire();else{start=k;sel=null}render();return true},
- move:(id,x,y,first)=>{const c=comps.find(c=>c.id===id);if(x===c.x&&y===c.y)return false;if(first){mark();$('und').disabled=false;if(running&&comps.some(c=>c.type==='breadboard'))stop()}const dx=x-c.x,dy=y-c.y;const G=[c,...(c.type==='breadboard'?onBoard(c):[])];for(const o of G){o.x+=dx;o.y+=dy;at($('gc').querySelector(`[data-c="${o.id}"]`),'transform',`translate(${o.x} ${o.y})`)}shiftW(G,dx,dy);return true},bend:bend3,bent:i=>{if(wires[i]){tidyW(wires[i]);render();save()}}};
+ move:(id,x,y,first)=>{const c=comps.find(c=>c.id===id);if(x===c.x&&y===c.y)return false;if(first){mark();$('und').disabled=false;if(running&&comps.some(c=>isBB(c)))stop()}const dx=x-c.x,dy=y-c.y;const G=[c,...(isBB(c)?onBoard(c):[])];for(const o of G){o.x+=dx;o.y+=dy;at($('gc').querySelector(`[data-c="${o.id}"]`),'transform',`translate(${o.x} ${o.y})`)}shiftW(G,dx,dy);return true},bend:bend3,bent:i=>{if(wires[i]){tidyW(wires[i]);render();save()}}};
 const set3=v=>{on3=v;$('cw').classList.toggle('d3',v);$('b3').textContent=v?'2D':'3D';$('b3').title=v?'กลับไปแบบแผนผัง':'ดูวงจรแบบสามมิติ';at($('b3'),'aria-pressed',v);$('b3s').hidden=$('b3t').hidden=!v;v3?.show(v);if(!v){at($('b3s'),'aria-pressed',false);if(v3)v3.ctl.autoRotate=false;fit()}};
 $('b3').onclick=async()=>{if(on3){set3(false);return}if(!v3){const b=$('b3');b.disabled=true;b.textContent='กำลังโหลด';try{if(!window.V3D)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='view3d.js';s.onload=ok;s.onerror=()=>no(Error('load'));document.head.append(s)});v3=V3D.create($('cw'),api3)}catch(e){console.error(e);b.disabled=false;b.textContent='3D';toast(e.message==='load'?'โหลดไฟล์ view3d.js ไม่ได้ ต้องอยู่โฟลเดอร์เดียวกับ index.html':'เครื่องนี้แสดงภาพสามมิติไม่ได้ ใช้แบบ 2D ต่อได้ตามปกติ');return}b.disabled=false}set3(true)};
 $('b3s').onclick=()=>at($('b3s'),'aria-pressed',v3.spin());$('b3t').onclick=()=>v3.top();$('und').onclick=undo;
 addEventListener('keydown',e=>{if(mode!=='sim'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;if(e.key==='f'||e.key==='F')fit();if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();del()}if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undo()}if(e.key==='Escape'){endWire();sel=null;render()}});
 const kitOf=(t,q)=>{const a=KIT.map((k,i)=>[k,i]).filter(([k])=>k[1]===t);return(a.find(([k])=>k[2]&&Object.entries(k[2]).every(([x,v])=>q?.[x]===v))||a[0]||[0,-1])[1]};
-const CATS=['ชุด 45 in 1','บอร์ด','พื้นฐาน','พลังงาน','ดิจิทัล','เครื่องมือวัด','ไฟฟ้า AC','ฟาร์ม','อินพุต','เซนเซอร์','แสดงผล','ขับเคลื่อน','หุ่นยนต์'];for(const k of['resistor','led','seg7','button','psu'])DEFS[k].cat2='ดิจิทัล';for(const k of['line','l298n','motor'])DEFS[k].cat2='หุ่นยนต์';
-const setCat=(n,q='')=>{q=q.trim().toLowerCase();$('cat').innerHTML=CATS.map(x=>`<button data-n="${x}" aria-pressed="${!q&&x===n}">${x}</button>`).join('');const KT=n==='ชุด 45 in 1'&&!q;$('pal').innerHTML=KT?KIT.map(([nm,k,p],i)=>{const d=DEFS[k];return`<button data-t="${k}" data-k="${i}"><svg viewBox="-4 -4 ${d.w+8} ${d.h+8}" aria-hidden="true">${DRAW[k]({p:{...d.p,...p}},d).replace(/data-u="\w+"/g,'')}</svg>${i+1}. ${esc(nm)}</button>`}).join(''):Object.keys(DEFS).filter(k=>q?(DEFS[k].name+k+DEFS[k].cat+KIT.filter(x=>x[1]===k).map(x=>x[0]+x[0].replace('-','')).join()).toLowerCase().includes(q):DEFS[k].cat===n||DEFS[k].cat2===n).map(k=>{const d=DEFS[k];return`<button data-t="${k}"><svg viewBox="-4 -4 ${d.w+8} ${d.h+8}" aria-hidden="true">${DRAW[k]({p:{...d.p}},d).replace(/data-u="\w+"/g,'')}</svg>${esc(d.name)}</button>`}).join('');if(!$('pal').innerHTML)$('pal').innerHTML='<p style="margin:auto;height:84px;display:grid;place-items:center">ไม่พบอุปกรณ์ที่ค้นหา</p>';$('pal').scrollLeft=0};setCat('พื้นฐาน');$('q').oninput=e=>setCat('พื้นฐาน',e.target.value);$('cat').onclick=e=>{if(e.target.dataset.n){$('q').value='';setCat(e.target.dataset.n)}};
+const CATS=['ชุดทดลอง','ชุด 45 in 1','บอร์ด','พื้นฐาน','พลังงาน','ดิจิทัล','เครื่องมือวัด','ไฟฟ้า AC','ฟาร์ม','อินพุต','เซนเซอร์','แสดงผล','ขับเคลื่อน','หุ่นยนต์'];for(const k of['resistor','led','seg7','button','psu'])DEFS[k].cat2='ดิจิทัล';for(const k of['line','l298n','motor'])DEFS[k].cat2='หุ่นยนต์';
+const setCat=(n,q='')=>{q=q.trim().toLowerCase();$('cat').innerHTML=CATS.map(x=>`<button data-n="${x}" aria-pressed="${!q&&x===n}">${x}</button>`).join('');const KT=n==='ชุด 45 in 1'&&!q;$('pal').innerHTML=n==='ชุดทดลอง'&&!q?stPal():KT?KIT.map(([nm,k,p],i)=>{const d=DEFS[k];return`<button data-t="${k}" data-k="${i}"><svg viewBox="-4 -4 ${d.w+8} ${d.h+8}" aria-hidden="true">${DRAW[k]({p:{...d.p,...p}},d).replace(/data-u="[^"]+"/g,'')}</svg>${i+1}. ${esc(nm)}</button>`}).join(''):Object.keys(DEFS).filter(k=>!DEFS[k].hid).filter(k=>q?(DEFS[k].name+k+DEFS[k].cat+KIT.filter(x=>x[1]===k).map(x=>x[0]+x[0].replace('-','')).join()).toLowerCase().includes(q):DEFS[k].cat===n||DEFS[k].cat2===n).map(k=>{const d=DEFS[k];return`<button data-t="${k}"><svg viewBox="-4 -4 ${d.w+8} ${d.h+8}" aria-hidden="true">${DRAW[k]({p:{...d.p}},d).replace(/data-u="[^"]+"/g,'')}</svg>${esc(d.name)}</button>`}).join('');if(!$('pal').innerHTML)$('pal').innerHTML='<p style="margin:auto;height:84px;display:grid;place-items:center">ไม่พบอุปกรณ์ที่ค้นหา</p>';$('pal').scrollLeft=0};setCat('พื้นฐาน');$('q').oninput=e=>setCat('พื้นฐาน',e.target.value);$('cat').onclick=e=>{if(e.target.dataset.n){$('q').value='';setCat(e.target.dataset.n)}};
 /* เปลี่ยนบอร์ด: ย้ายสายไฟเลี้ยงให้ ส่วนสายสัญญาณต้องต่อใหม่เพราะเลขขาต่างกัน */
 function swapBoard(t){const o=comps.find(isB);if(o?.type===t){toast('ใช้บอร์ดนี้อยู่แล้ว');return}mark();stop();const id=o?.id||'esp',was=o&&BOARDS[o.type],now=BOARDS[t];const moved=new Map(),taken=new Set(),pn=g=>(DEFS[t].pins.find(p=>now.num(p.n)===g&&!/^S[DC]/.test(p.n))||DEFS[t].pins.find(p=>now.num(p.n)===g))?.n,I2=new Set(['oled','lcd','mpu6050','rtc','bmp280']);if(comps.some(c=>I2.has(c.type))){taken.add(now.sda);taken.add(now.scl)}
  const okD=g=>g>1&&now.set.has(g)&&!now.inonly.has(g)&&!(now.py&&g<2)&&pn(g)&&!taken.has(g);
- const mp=(n,oth)=>{if(was.uf&&now.uf)return n;if(/^GND/.test(n))return'GND';const ty=comps.find(c=>c.id===oth.slice(0,oth.indexOf('.')))?.type;const n5=DEFS[ty]?.v5||['lcd','hcsr04','servo','l298n','battery','neopixel'].includes(ty);if(/^3V3/.test(n))return now.v===5?'5V':'3V3';if(n===was.v5||/^5V/.test(n))return now.v<4&&!n5?'3V3':now.v5;const g=was.num(n);if(g<0)return null;
+ const mp=(n,oth)=>{if(was.uf&&now.uf)return n;if(/^GND/.test(n))return'GND';const ty=comps.find(c=>c.id===oth.slice(0,oth.indexOf('.')))?.type;const n5=DEFS[ty]?.v5||['lcd','hcsr04','servo','l298n','battery','neopixel'].includes(ty);if(/^3V3/.test(n))return now.st?(now.v===5?'VIN':'3V3'):now.v===5?'5V':'3V3';if(n===was.v5||/^5V/.test(n))return now.v<4&&!n5?'3V3':now.v5;const g=was.num(n);if(g<0)return null;
   if(I2.has(ty)&&(g===was.sda||g===was.scl))return pn(g===was.sda?now.sda:now.scl);if(moved.has(g))return pn(moved.get(g));
   const ana=(DEFS[ty]?.pins.some(p=>/^(AO|VRX|VRY)$/.test(p.n)&&oth.endsWith('.'+p.n))||(ty==='pot'))&&was.adc.has(g);let m=-1;
   if(ana){m=now.adc.has(g)&&!taken.has(g)?g:[...now.adc].find(x=>!taken.has(x)&&pn(x))??-1}else m=okD(g)?g:(now.py?[17,27,22,23,24,25,5,6,12,13,16,26]:now===BOARDS.esp32?[4,5,18,19,23,16,17,13,14,27]:now.e8?[5,4,14,12,13]:now.pico?[15,14,13,12,11,10,16,17]:[2,3,4,5,6,7,8,9,10,11,12]).find(okD)??-1;
@@ -3522,7 +4185,7 @@ function swapBoard(t){const o=comps.find(isB);if(o?.type===t){toast('ใช้�
  if(o)wires=wires.filter(w=>{for(const[k,q]of[['a','b'],['b','a']])if(w[k].startsWith(id+'.')){const n=mp(w[k].slice(id.length+1),w[q]);if(!n){lost++;return false}w[k]=id+'.'+n}return true});const c=full({id,type:t,x:o?.x??60,y:o?.y??60});comps=[c,...comps.filter(x=>x!==o)];if(o){const dx=DEFS[t].w-DEFS[o.type].w;if(dx){const X=c.x+DEFS[o.type].w,D=Math.round(dx/10)*10;for(const x of comps)if(x!==c&&x.x>=X)x.x+=D;for(const w of wires)for(const q of w.m||[])if(q[0]>=X)q[0]+=D}}sel=null;render();fit();save();const ch=[...moved].filter(([a,b])=>a!==b),lg=!!was?.py!==!!now.py;$('msg').textContent='';if(ch.length&&!lg)msg('เปลี่ยนบอร์ดแล้ว ต้องแก้เลขขาในโค้ดให้ตรงกับสาย: '+ch.map(([a,b])=>`${a} → ${/^A\d/.test(pn(b))?pn(b):b}`).join(', '));if(lost)msg(`มีสาย ${lost} เส้นต่อกับบอร์ดใหม่ไม่ได้ ต้องต่อเอง`);if(lg)msg(`ช่องโค้ดเปลี่ยนเป็น ${now.py?'Python':'Arduino C++'} โค้ดเดิมยังเก็บไว้ เลือกบอร์ดเดิมเพื่อเรียกกลับมา`);
  toast(`เปลี่ยนเป็น ${DEFS[t].name} แล้ว`+(ch.length||lost?' ดูสิ่งที่ต้องแก้ในช่องผลลัพธ์':''),'เลิกทำ',undo)}
 $('pal').addEventListener('wheel',e=>{if(!e.deltaX&&e.deltaY){e.preventDefault();$('pal').scrollLeft+=e.deltaY}},{passive:false});
-$('pal').onclick=e=>{const kb=e.target.closest('button'),t=kb?.dataset.t;if(!t)return;if(BOARDS[t]){swapBoard(t);return}mark();stop();const b=cv.getBoundingClientRect(),d=DEFS[t];let n=1;while(comps.some(c=>c.id===t+n))n++;
+$('pal').onclick=e=>{const kb=e.target.closest('button'),t=kb?.dataset.t;if(kb?.dataset.x){openLab(+kb.dataset.x);return}if(!t)return;if(BOARDS[t]){swapBoard(t);return}mark();stop();const b=cv.getBoundingClientRect(),d=DEFS[t];let n=1;while(comps.some(c=>c.id===t+n))n++;
  const cx=(b.width/2-view.x)/view.s,cy=(b.height/2-view.y)/view.s;let best=null;for(let r=0;r<16&&!best;r++)for(let a=0;a<12&&!best;a++){const x=Math.round((cx+Math.cos(a*Math.PI/6)*r*40-d.w/2)/10)*10,y=Math.round((cy+Math.sin(a*Math.PI/6)*r*40-d.h/2)/10)*10;if(comps.every(c=>x+d.w+18<c.x||x>c.x+def(c).w+18||y+d.h+18<c.y||y>c.y+def(c).h+18))best={x,y}}best??={x:cx,y:cy};
  comps.push(full({id:t+n,type:t,...best,p:KIT[kb.dataset.k]?.[2]}));sel=t+n;render();const X=best.x*view.s+view.x,Y=best.y*view.s+view.y;if(X<0||Y<0||X+d.w*view.s>b.width||Y+d.h*view.s>b.height)fit();save()};
 /* ---- โค้ด ---- */
@@ -3541,7 +4204,7 @@ function run(){if(!running&&!comps.length){toast('ยังไม่มีวง
  try{sim=new Sim(comps,wires,{serial:s=>{serBuf+=s},warn:t=>msg(t),mqtt:gotMq,net:MQ.real?mqNet:null,http:gotHttp,bt:btAdd,nv,usb:gotUsb});ut='';ul=[];mx=my=50;drawUsb();btL='';$('bl').textContent='';reqs.clear();topics.clear();drawIot();MQ.w=MQ.w2=0;sim.load($('src').value)}catch(e){sim=null;fail(e);return}
  if(sound){try{actx??=new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}}running=true;if(MQ.real&&mqHas())$('mqx').open=false;$('run').textContent='หยุด';render();last=performance.now();raf=requestAnimationFrame(frame)}
 function stop(){if(!running&&!sim)return;running=false;cancelAnimationFrame(raf);$('ist').textContent='กดรันเพื่อเริ่มเชื่อมต่อ';flushSer();sim=null;beep(0);$('run').textContent='รัน';for(const c of comps){c.down=false;reset(c)}}
-function reset(c){const u=c.el||{};c.ver=0;at(u.glow,'opacity',0);if(c.type==='led')at(u.on,'opacity',0);if(['rgb','rgbm','rgbs','bi','flash'].includes(c.type))at(u.on,'fill','#dfe5f2');if(c.type==='cup')at(u.on,'opacity',0);if(c.type==='laser')at(u.b,'opacity',0);if(c.type==='abuz')at(u.s,'opacity',0);if(u.l&&['irtx','pulse','psu'].includes(c.type))at(u.l,'fill','#4b1717');if(c.type==='buck'||c.type==='meter'||c.type==='lprobe')u.tx.textContent='';if(c.type==='lprobe'){at(u.l,'fill','#4b1717')}if(c.type==='lclk')at(u.l,'fill','#20304f');if(c.type==='led8')for(let i=1;i<9;i++){at(u['n'+i],'fill','#4b1717');at(u['g'+i],'opacity',0)}if(c.type==='hexd')for(const k of'abcdefg')at(u['s'+k],'stroke','#3a2530');if(isB(c))at(u.led,'fill','#20304f');if(c.type==='r4w'){c.mx=null;for(let i=0;i<96;i++)at(u['m'+i],'fill','#1f3a3d')}if(c.type==='track'){c.bot=null;if(u.tx)u.tx.textContent=''}if(c.type==='lamp'){at(u.on,'opacity',0)}if(c.type==='relay')at(u.l,'fill','#4b1717');if(c.type==='motor'&&u.mv)u.mv.textContent='';if(c.type==='tm1637'&&u.tx)u.tx.textContent='';if(c.type==='neopixel')for(let i=0;i<8;i++){at(u['n'+i],'fill','#cfd5e2');at(u['g'+i],'opacity',0)}if(c.type==='seg7')for(const k of SEG)at(u['s'+k],k==='dp'?'fill':'stroke','#3a2530');if(c.type==='oled')u.i?.removeAttribute('href');if(c.type==='lcd'){at(u.bg,'fill','#4a5a2a');u.r0.textContent=u.r1.textContent=''}if(c.type==='buzzer'){at(u.s,'opacity',0);u.f.textContent=''}if(c.type==='hcsr04')at(u.w,'opacity',0);if(c.el)still(c)}
+function reset(c){if(c.subs)c.subs.forEach(reset);const u=c.el||{};c.ver=0;stOff(c,u);at(u.glow,'opacity',0);if(c.type==='led')at(u.on,'opacity',0);if(['rgb','rgbm','rgbs','bi','flash'].includes(c.type))at(u.on,'fill','#dfe5f2');if(c.type==='cup')at(u.on,'opacity',0);if(c.type==='laser')at(u.b,'opacity',0);if(c.type==='abuz')at(u.s,'opacity',0);if(u.l&&['irtx','pulse','psu'].includes(c.type))at(u.l,'fill','#4b1717');if(c.type==='buck'||c.type==='meter'||c.type==='lprobe')u.tx.textContent='';if(c.type==='lprobe'){at(u.l,'fill','#4b1717')}if(c.type==='lclk')at(u.l,'fill','#20304f');if(c.type==='led8')for(let i=1;i<9;i++){at(u['n'+i],'fill',c.host?LC8[i-1][1]:'#4b1717');at(u['g'+i],'opacity',0)}if(c.type==='hexd')for(const k of'abcdefg')at(u['s'+k],'stroke','#3a2530');if(isB(c))at(u.led,'fill','#20304f');if(c.type==='r4w'){c.mx=null;for(let i=0;i<96;i++)at(u['m'+i],'fill','#1f3a3d')}if(c.type==='track'){c.bot=null;if(u.tx)u.tx.textContent=''}if(c.type==='lamp'){at(u.on,'opacity',0)}if(c.type==='relay')at(u.l,'fill','#4b1717');if(c.type==='motor'&&u.mv)u.mv.textContent='';if(c.type==='tm1637'&&u.tx)u.tx.textContent='';if(c.type==='neopixel')for(let i=0;i<8;i++){at(u['n'+i],'fill','#cfd5e2');at(u['g'+i],'opacity',0)}if(c.type==='seg7')for(const k of SEG)at(u['s'+k],k==='dp'?'fill':'stroke','#3a2530');if(c.type==='oled')u.i?.removeAttribute('href');if(c.type==='lcd'){at(u.bg,'fill','#4a5a2a');u.r0.textContent=u.r1.textContent=''}if(c.type==='buzzer'){at(u.s,'opacity',0);u.f.textContent=''}if(c.type==='hcsr04')at(u.w,'opacity',0);if(c.el)still(c)}
 function beep(f){if(!actx)return;try{if(!osc){if(!f)return;osc=actx.createOscillator();gain=actx.createGain();osc.type='square';gain.gain.value=0;osc.connect(gain).connect(actx.destination);osc.start()}if(f)osc.frequency.setValueAtTime(f,actx.currentTime);gain.gain.setTargetAtTime(f&&sound?.04:0,actx.currentTime,.004)}catch{}}
 /* จอออสซิลโลสโคป: แนวนอน 10 ช่อง แนวตั้ง 8 ช่อง */
 const tfm=u=>u>=1e6?u/1e6+' s':u>=1e3?u/1e3+' ms':u+' µs',hfm=f=>f?f>=1000?(f/1000).toFixed(2)+' kHz':f.toFixed(f<10?2:f<100?1:0)+' Hz':'';
@@ -3556,7 +4219,8 @@ const lum=i=>Math.min(1,Math.sqrt(Math.max(0,i)/.008));
 const oc=document.createElement('canvas');oc.width=128;oc.height=64;const ox=oc.getContext('2d');
 function frame(now){if(!running)return;const dt=Math.min(60,now-last);last=now;let ok;try{ok=sim.step(dt*1000,14)}catch(e){fail(e);return}
  if(!sim.dg&&sim.t>1.2e6){sim.dg=1;sim.diag()}$('clock').textContent=(sim.t/1e6).toFixed(1)+' s';let bf=0;
- for(const c of comps){const u=c.el,s=sim.comps.find(x=>x.id===c.id);switch(c.type){
+ for(const c of U_()){const u=c.el,s=sim.comps.find(x=>x.id===c.id);if(c.host&&!s)continue;switch(c.type){
+  case'max7219':case'bcd2':case'rs485':case'mbth':stLive(c,s,u);break;
   case'led':{const l=lum(sim.led[c.id]?.avg);at(u.glow,'opacity',l*.8);at(u.on,'opacity',l);break}
   case'rgb':{const v=['R','G','B'].map(k=>lum(sim.led[c.id+k]?.avg)),m=Math.max(...v);at(u.glow,'opacity',m*.8);const k=m?`rgb(${v.map(x=>Math.round(x/m*255))})`:'#dfe5f2';at(u.glow,'fill',k);at(u.on,'fill',k);break}
   case'rgbm':case'rgbs':case'bi':{const v=['R','G','B'].map(k=>lum(sim.led[c.id+k]?.avg||0)),m=Math.max(...v);at(u.glow,'opacity',m*.8);const k=m?`rgb(${v.map(x=>Math.round(x/m*255))})`:'#dfe5f2';at(u.glow,'fill',k);at(u.on,'fill',k);break}
@@ -3568,15 +4232,15 @@ function frame(now){if(!running)return;const dt=Math.min(60,now-last);last=now;l
   case'pulse':at(u.l,'fill',sim.pow[c.id]&&c.p.m&&sim.t/6e7*c.p.bpm%1<.25?'#ff3b30':'#4b1717');break;
   case'psu':at(u.l,'fill',c.p.on?'#2ecc50':'#20304f');break;
   case'lprobe':{const N=sim.nt(c,'IN'),f=sim.cnt[N]<2||sim.float(N)&&sim.V[N]<.01,o=sim.V[N]>2.5;at(u.l,'fill',o?'#ff3b30':'#4b1717');at(u.glow,'opacity',o?.7:0);u.tx.textContent=f&&!o&&sim.cnt[N]<2?'':o?1:0;break}
-  case'led8':for(let i=1;i<9;i++){const l=lum(sim.led[c.id+'~'+i]?.avg);at(u['n'+i],'fill',l>.05?`rgb(${75+l*180|0},${23+l*36|0},${23+l*25|0})`:'#4b1717');at(u['g'+i],'opacity',l*.7)}break;
+  case'led8':for(let i=1;i<9;i++){const l=lum(sim.led[c.id+'~'+i]?.avg);if(c.host){const k=LC8[i-1];at(u['n'+i],'fill',l>.05?`rgb(${k[0].map(v=>v*(.45+l*.55)|0)})`:k[1])}else at(u['n'+i],'fill',l>.05?`rgb(${75+l*180|0},${23+l*36|0},${23+l*25|0})`:'#4b1717');at(u['g'+i],'opacity',l*.7)}break;
   case'lclk':at(u.l,'fill',sim.V[sim.nt(c,'Y')]>2.5?'#4aa8ff':'#20304f');break;
   case'hexd':{const n=['A','B','C','D'].reduce((a,k,i)=>a+(sim.V[sim.nt(c,k)]>2.5?1<<i:0),0);for(const k of'abcdefg')at(u['s'+k],'stroke',H7[n].includes(k)?'#ff4338':'#3a2530');break}
   case'meter':{const v=s.rd,m=c.p.m;u.tx.textContent=v===undefined?'':m==='r'?v===Infinity?'OL':Number.isNaN(v)?'ERR':v>=1e6?(v/1e6).toFixed(2)+' MΩ':v>=1e3?(v/1e3).toFixed(2)+' kΩ':v.toFixed(v<10?1:0)+' Ω':m==='b'?v.toFixed(2)+' A':m==='a'?Math.abs(v)>9999?'OL':v.toFixed(Math.abs(v)<100?2:0)+' mA':(Math.abs(v)<5e-4?0:v).toFixed(2)+' V';break}
   case'scope':drawScope(c,s,u);break;
   case'buck':u.tx.textContent=(s.vo||0).toFixed(1)+' V';break;
-  case'esp32':case'nano':case'uno':case'mega':case'nodemcu':case'leonardo':case'r4m':case'r4w':case'pico':{if(c.type==='r4w'&&sim.mtx!==c.mx){c.mx=sim.mtx;for(let i=0;i<96;i++)at(u['m'+i],'fill',c.mx?.[i]?'#ff5a4a':'#1f3a3d')}const p=sim.P[sim.B.led];const iv=!!sim.B.ledInv;at(u.led,'fill',p&&((p.mode==='out'&&!!p.val!==iv)||(p.mode==='pwm'&&(iv?p.duty<.98:p.duty>.02)))?'#4aa8ff':'#20304f');break}
+  case'esp32':case'nano':case'stlab':case'stlabn':case'uno':case'mega':case'nodemcu':case'leonardo':case'r4m':case'r4w':case'pico':{if(c.type==='r4w'&&sim.mtx!==c.mx){c.mx=sim.mtx;for(let i=0;i<96;i++)at(u['m'+i],'fill',c.mx?.[i]?'#ff5a4a':'#1f3a3d')}const p=sim.P[sim.B.led];const iv=!!sim.B.ledInv;at(u.led,'fill',p&&((p.mode==='out'&&!!p.val!==iv)||(p.mode==='pwm'&&(iv?p.duty<.98:p.duty>.02)))?'#4aa8ff':'#20304f');break}
   case'lamp':{const l=Math.min(1,Math.abs(sim.mot[c.id]||0)/7);at(u.on,'opacity',l<.1?0:l);at(u.glow,'opacity',l<.1?0:l*.8);break}
-  case'stepper':c.ang=s.ang||0;still(c);u.a.textContent=c.ang?Math.round(c.ang)+'°':'';break;
+  case'stepper':stLive(c,s,u);c.ang=s.ang||0;still(c);u.a.textContent=c.ang?Math.round(c.ang)+'°':'';break;
   case'encoder':c.pos=s.pos||0;still(c);break;
   case'irrx':at(u.l,'fill',sim.irAt&&sim.t-sim.irAt<2e5?'#ff3b30':'#4b1717');break;
   case'track':if(s.bot){c.bot=s.bot;still(c);const q=trackSense(s);for(const i of[0,1,2])at(u['s'+i],'fill',q[i]&&sim.pow[c.id]?'#ff3b30':'#7b859c');const lp=Math.floor(Math.abs(s.bot.turn||0)/6.283);if(lp>(s.bot.lp||0)){s.bot.lp=lp;s.bot.lt=sim.t-(s.bot.l0||0);s.bot.l0=sim.t}u.tx.textContent=s.bot.lost?'หลุดเส้นแล้ว กดหยุดแล้วรันใหม่':lp?`ครบ ${lp} รอบ รอบล่าสุด ${(s.bot.lt/1e6).toFixed(1)} วินาที`:''}break;
@@ -3586,7 +4250,7 @@ function frame(now){if(!running)return;const dt=Math.min(60,now-last);last=now;l
   case'motor':{const v=sim.mot[c.id]||0;c.rot=((c.rot||0)+(Math.abs(v)>.8?v*dt*.16:0))%360;at(u.sp,'transform',`rotate(${c.rot} 40 28)`);u.mv.textContent=Math.abs(v)>.8?v.toFixed(1)+' V':'';break}
   case'relay':{const h=sim.logic(s,'IN',.5);at(u.l,'fill',sim.pow[c.id]&&h!==null&&!!h===(c.p.trig==='H')?'#ff3b30':'#4b1717');break}
   case'servo':{const p=sim.drive(c,'SIG');if(p?.mode==='pwm'&&p.duty&&sim.pow[c.id]){const us=p.duty*1e6/p.freq;if(us>300&&us<2700){const t=Math.max(0,Math.min(180,(us-500)/1900*180));c.ang=(c.ang??90)+Math.max(-dt*.5,Math.min(dt*.5,t-(c.ang??90)));still(c);u.a.textContent=Math.round(c.ang)+'°'}}break}
-  case'buzzer':{const p=sim.drive(c,'+');let f=0;if(p&&sim.V[sim.nt(c,'+')]-sim.V[sim.nt(c,'−')]>.02)f=p.mode==='pwm'?(p.duty>0&&p.duty<1?p.freq:0):p.val?2300:0;else if(!p){const pw=Object.values(sim.P).find(p=>p.mode==='pwm'&&p.duty>0&&p.duty<1),v=sim.V[sim.nt(c,'+')]-sim.V[sim.nt(c,'−')];f=s.per&&s.per<5e4&&sim.t-s.up<s.per*3+3e4?1e6/s.per:v>1.2?2300:pw&&v>.3?pw.freq:0}if(f<30||f>18000)f=0;bf=bf||f;at(u.s,'opacity',f?1:0);u.f.textContent=f?Math.round(f)+' Hz':'';break}
+  case'buzzer':{const p=sim.drive(c,'+');let f=0;if(p&&sim.V[sim.nt(c,'+')]-sim.V[sim.nt(c,'−')]>.02)f=p.mode==='pwm'?(p.duty>0&&p.duty<1?p.freq:0):p.val?2300:0;else if(!p){const pw=Object.values(sim.P).find(p=>p.mode==='pwm'&&p.duty>0&&p.duty<1),v=sim.V[sim.nt(c,'+')]-sim.V[sim.nt(c,'−')];f=s.per&&s.per<5e4&&sim.t-s.up<s.per*3+3e4?1e6/s.per:v>1.2?2300:pw&&v>.3?pw.freq:0}if(f<30||f>18000||c.vc&&!(sim.V[sim.net[c.host+'.'+c.vc]]>2.5))f=0;bf=bf||f;at(u.s,'opacity',f?1:0);u.f.textContent=f?Math.round(f)+' Hz':'';break}
   case'oled':if(!sim.pow[c.id])u.i.removeAttribute('href');else if(s.fb&&s.ver!==c.ver){c.ver=s.ver;const im=ox.createImageData(128,64);for(let i=0;i<8192;i++){const on=(s.fb[i]||0)^(s.inv?1:0),j=i*4;im.data[j]=on?120:5;im.data[j+1]=on?220:7;im.data[j+2]=on?255:13;im.data[j+3]=255}ox.putImageData(im,0,0);at(u.i,'href',oc.toDataURL())}break;
   case'lcd':{const l=s.lcd,p=sim.pow[c.id];at(u.bg,'fill',p&&l?.bl?'#1f4fe0':'#26345e');for(const r of[0,1])u['r'+r].textContent=p&&l?l.t.slice(r*l.w,r*l.w+16).join('').padEnd(16).replace(/ /g,'\u00a0'):'';break}
   case'hcsr04':at(u.w,'opacity',sim.pow[c.id]&&sim.t%4e5<2e5?.9:0);break;case'pir':still(c);break;default:if(ACT.has(c.type)||PWT.has(c.type)||def(c).cat==='ฟาร์ม'||c.type==='drv4')still2(c,s,dt)}}
@@ -3668,7 +4332,7 @@ $('cat').addEventListener('wheel',e=>{const c=$('cat');if(c.scrollWidth>c.client
 /* ขนาดตัวอักษรของโค้ดและ Serial */
 const cfs=(d)=>{const v=Math.max(11,Math.min(30,Math.round(parseFloat(getComputedStyle($('ed')).fontSize))+d));document.documentElement.style.setProperty('--cf',v+'px');ls('cf',v)};{const v=ls('cf');if(v>=11&&v<=30)document.documentElement.style.setProperty('--cf',v+'px')}
 $('fzo').onclick=()=>cfs(-2);$('fzi').onclick=()=>cfs(2);$('ed').addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();cfs(e.deltaY<0?1:-1)},{passive:false});
-$('emp').onclick=e=>{const k=e.target.dataset.e;if(k==='l')$('lesb').click();if(k==='o')$('savb').click();if(k==='b')swapBoard('esp32')};
+$('emp').onclick=e=>{const k=e.target.dataset.e;if(k==='l')$('lesb').click();if(k==='o')$('savb').click();if(k==='t'){setCat('ชุดทดลอง');swapBoard('stlab')}if(k==='b')swapBoard('esp32')};
 
 $('svg').onclick=()=>{const cs=getComputedStyle(document.documentElement);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const c of comps){x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x+def(c).w);y1=Math.max(y1,c.y+def(c).h)}for(const w of wires)for(const[x,y]of w.m||[]){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}const s=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${x0-40} ${y0-50} ${x1-x0+80} ${y1-y0+110}"><style>:root{--ink:#111a33;--gnd:#1b2233}text{font:600 9px sans-serif}.wire{fill:none;stroke-width:3.4;stroke-linecap:round}.wh{display:none}.pin{fill:#e2b84a;stroke:#6d5414}.ph{fill:none}</style><rect x="${x0-40}" y="${y0-50}" width="100%" height="100%" fill="#fff"/>${$('gc').innerHTML}${$('gw').innerHTML}${$('gp').innerHTML}</svg>`;$('ds').close();saveFile('ben2-circuit.svg',s.replace(/&nbsp;/g,' '),'image/svg+xml')};
 $('cpc').onclick=()=>copy($('src').value,curPy?'คัดลอกโค้ดแล้ว บันทึกเป็น main.py บน Raspberry Pi แล้วรันด้วย python3 main.py':'คัดลอกโค้ดแล้ว วางใน Arduino IDE ได้เลย');$('cpp').onclick=()=>copy(txt(),'คัดลอกรหัสโครงงานแล้ว');
@@ -3850,6 +4514,7 @@ $('mqg').onchange=e=>{const v=e.target.value.toLowerCase().replace(/[^a-z0-9]/g,
 
 /* ===== ลงบอร์ดจริงผ่านโปรแกรม BEN2 Link ในเครื่อง (127.0.0.1) ===== */
 const RB={esp32:'ESP32 DevKit',uno:'Arduino Uno R3',nano:'Arduino Nano',mega:'Arduino Mega 2560',leonardo:'Arduino Leonardo'},RL='http://127.0.0.1:8790',RS={st:null,busy:false,ac:null,log:'',auto:true};
+const rType=t=>({stlab:'esp32',stlabn:'nano'})[t]||t;
 const rFetch=(p,b={},o={})=>fetch(RL+'/api/'+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b),...(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)?{}:{targetAddressSpace:'loopback'}),...o});
 const rSay=(t,k='')=>{$('rm').textContent=t;$('rm').className='rm '+k},rLog=t=>{const e=$('rl'),b=e.scrollHeight-e.scrollTop-e.clientHeight<40;RS.log=(RS.log+t).slice(-40000);e.textContent=RS.log;if(b)e.scrollTop=1e9};
 const rWifi=()=>/BEN2-Lab|ben2iot2/.test($('src').value)&&$('rb').value==='esp32',cstr=s=>s.replace(/[\\"]/g,'\\$&').replace(/[\r\n]/g,'');
@@ -3861,7 +4526,7 @@ async function rStatus(first){if(RS.busy)return;if(location.hostname&&/claude|an
   if(!RS.st.ready||!RS.st.cores.length)rSay('ติดตั้งชุดเครื่องมือยังไม่ครบ ให้ครูเปิด BEN2-Setup.exe อีกครั้ง','bad');else if(!P.length)rSay('ยังไม่พบบอร์ด เสียบสาย USB แบบส่งข้อมูลได้ แล้วกดหาบอร์ดใหม่ ถ้ายังไม่ขึ้น ต้องลงไดรเวอร์ CH340 หรือ CP210x','bad');else if(!P.some(p=>p.usb))rSay('ยังไม่พบบอร์ดที่เสียบ USB พอร์ตที่เห็นเป็นของตัวเครื่อง ตรวจสายหรือไดรเวอร์ แล้วกดหาบอร์ดใหม่','bad');else if(first||$('rm').className.includes('bad'))rSay('พร้อมอัปโหลด')}
  catch(e){let d='';try{for(const n of['loopback-network','local-network-access'])if((await navigator.permissions.query({name:n})).state==='denied')d=1}catch{}$('r1').hidden=true;$('r0').hidden=false;$('r0t').textContent=e.message==='origin'?'โปรแกรมในเครื่องไม่รู้จักที่อยู่เว็บนี้ ให้ครูเพิ่ม '+location.origin+' ในไฟล์ link.json':d?'เบราว์เซอร์ปิดสิทธิ์ไว้ กดไอคอนหน้าที่อยู่เว็บ แล้วอนุญาตให้เข้าถึงอุปกรณ์หรือแอปในเครื่องนี้':'ไม่พบโปรแกรม BEN2 Link ในเครื่องนี้ เปิดจากไอคอน BEN2 Maker Lab บนหน้าจอ ถ้ายังไม่มี ให้ครูติดตั้งจากไฟล์ BEN2-Setup.exe (ใช้ได้กับ Windows)'}}
 function rForm(){$('rw').hidden=!rWifi()}
-$('rbb').onclick=()=>{const b=comps.find(isB)?.type;stop();$('dr').showModal();$('r1').hidden=true;$('r0').hidden=false;$('rn').hidden=true;if(curPy||!RB[b]){$('rk').hidden=true;$('r0t').textContent=curPy?'โค้ด Python ให้คัดลอกไปบันทึกเป็น main.py แล้วรันบน Raspberry Pi โดยตรง':`ยังอัปโหลดลง ${board().name} จากหน้านี้ไม่ได้ ตอนนี้รองรับ ESP32, Uno, Nano, Mega และ Leonardo ให้ดาวน์โหลดโค้ดไปเปิดใน Arduino IDE`;return}$('rk').hidden=false;$('rb').value=b;rForm();rSay('');RS.log='';$('rl').textContent='';$('r0t').textContent='กำลังติดต่อโปรแกรมในเครื่อง...';rStatus(true)};
+$('rbb').onclick=()=>{const b=rType(comps.find(isB)?.type);stop();$('dr').showModal();$('r1').hidden=true;$('r0').hidden=false;$('rn').hidden=true;if(curPy||!RB[b]){$('rk').hidden=true;$('r0t').textContent=curPy?'โค้ด Python ให้คัดลอกไปบันทึกเป็น main.py แล้วรันบน Raspberry Pi โดยตรง':`ยังอัปโหลดลง ${board().name} จากหน้านี้ไม่ได้ ตอนนี้รองรับ ESP32, Uno, Nano, Mega และ Leonardo ให้ดาวน์โหลดโค้ดไปเปิดใน Arduino IDE`;return}$('rk').hidden=false;$('rb').value=b;rForm();rSay('');RS.log='';$('rl').textContent='';$('r0t').textContent='กำลังติดต่อโปรแกรมในเครื่อง...';rStatus(true)};
 $('rk').onclick=()=>rStatus(true);$('rf').onclick=()=>rStatus(true);$('rb').onchange=rForm;$('rd').onclick=()=>saveFile('sketch.ino',$('src').value);$('rc').onclick=()=>copy($('src').value,'คัดลอกโค้ดแล้ว');
 const rBusy=v=>{RS.busy=v;for(const k of['ru','ro','rf','rb','rt'])$(k).disabled=v};
 function rErr(L){const E=[];for(const l of L){const m=/^(?:.*[\\/])?sketch\.ino:(\d+):(?:\d+:)? (?:fatal )?error: (.*)/.exec(l);if(m&&E.length<6)E.push([+m[1],erT(l.includes('fatal')?'fatal error: '+m[2]:m[2])]);else if(/Sketch too big|text section exceeds/.test(l))E.push([0,erT(l)])}$('rn').hidden=!E.length;$('rn').replaceChildren(...E.map(([n,t])=>{const b=document.createElement('button');b.textContent=(n?`บรรทัด ${n}: `:'')+t;if(n)b.onclick=()=>{$('dr').close();errLine=n;paint();gotoL(n)};return b}));return E.length}
