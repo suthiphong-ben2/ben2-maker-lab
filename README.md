@@ -1,3 +1,5 @@
+<p align="center"><img src="logo-full.svg" width="260" alt="โลโก้ BEN2 Maker Lab"></p>
+
 # BEN2 Maker Lab
 
 ห้องทดลองวงจรและงานสร้างสรรค์ออนไลน์ โรงเรียนเบญจมราชรังสฤษฎิ์ ๒
