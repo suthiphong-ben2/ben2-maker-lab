@@ -3384,7 +3384,7 @@ function clean(o){if(!o||!Array.isArray(o.comps)||!Array.isArray(o.wires))throw 
 const proj=()=>({v:1,name:pname,lesson,comps:comps.map(({id,type,x,y,p})=>({id,type,x,y,p})),wires:wires.map(({a,b})=>({a,b})),dash,code:$('src').value,...(alt?{alt}:{}),...(AC.id.sim?{cid:AC.id.sim}:{})});
 let svT=0;const save=()=>{clearTimeout(svT);svT=setTimeout(()=>{store.set(proj());acTouch('sim')},300)};
 function open(o){stop();const q=clean(o);acBind('sim',/^\w{6,40}$/.test(o.cid)?o.cid:null);comps=q.comps;wires=q.wires;alt=q.alt;curPy=!!board().py;dash=q.dash;topics.clear();pname=q.name;lesson=q.lesson;$('src').value=q.code;sel=null;undoS=[];errLine=0;$('msg').textContent='';clearSer();for(const k in nv)delete nv[k];$('wu').value='/';doc('');paint();render();showLesson();fit();save();pt(LESSONS[lesson]?.tab||(LESSONS[lesson]?.d||lesson===12?'ti':'ts'))}
-const lesProj=i=>({comps:LESSONS[i].c,wires:LESSONS[i].w,code:LESSONS[i].s,name:pname,lesson:i});
+const lesProj=i=>({comps:LESSONS[i].c,wires:LESSONS[i].w,code:LESSONS[i].s,name:'',lesson:i});
 function swap(o,t){acAuto('sim');const old=proj();open(o);toast(t,'ย้อนกลับ',()=>open(old))}
 let toT=0;function toast(t,b,f){const e=$('toast');(document.querySelector('dialog[open]')||document.body).append(e);e.innerHTML='<span></span>';e.firstChild.textContent=t;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=()=>{e.hidden=true;f()};e.append(x)}e.hidden=false;clearTimeout(toT);toT=setTimeout(()=>e.hidden=true,b?7000:3000)}
 function mark(){undoS.push(JSON.stringify([comps.map(({id,type,x,y,p})=>({id,type,x,y,p})),wires]));if(undoS.length>60)undoS.shift()}
