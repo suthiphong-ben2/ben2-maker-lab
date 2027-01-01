@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>นโยบายความเป็นส่วนตัว | BEN2 Maker Lab</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f5f7fc;--ink:#14203d;--mut:#4d5a78;--line:#d3dbee;--head:#0f2f7f;--link:#1746b8}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1428;--ink:#e8edfa;--mut:#a9b5d2;--line:#293760;--head:#0a2260;--link:#9dbcff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "IBM Plex Sans Thai",system-ui,sans-serif}
+header{background:var(--head);color:#fff;border-bottom:4px solid #ffc629}
+header a{display:flex;align-items:center;gap:12px;max-width:760px;margin:auto;padding:14px 20px;color:#fff;text-decoration:none;font-weight:700}
+header img{width:40px;height:40px}
+main{max-width:760px;margin:auto;padding:28px 20px 64px}
+h1{font-size:30px;line-height:1.35;margin:0 0 4px}
+h2{font-size:20px;margin:34px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+.d{color:var(--mut);margin:0 0 18px}
+ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
+a{color:var(--link)}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="logo.svg" alt="">BEN2 Maker Lab</a></header>
+<main>
+<h1>นโยบายความเป็นส่วนตัว</h1>
+<p class="d">โรงเรียนเบญจมราชรังสฤษฎิ์ ๒ | ปรับปรุง 1 มกราคม 2570</p>
+<p>BEN2 Maker Lab เป็นเว็บฝึกต่อวงจร เขียนโปรแกรม และออกแบบชิ้นงานสำหรับการเรียนการสอน เปิดใช้ได้โดยไม่ต้องเข้าสู่ระบบ ส่วนการเข้าสู่ระบบด้วย Google มีไว้เก็บงานและคะแนนตามบัญชี</p>
+
+<h2>ข้อมูลที่เก็บ</h2>
+<ul>
+<li><b>เมื่อเข้าสู่ระบบและบันทึกงาน:</b> ชื่อ อีเมล และรหัสบัญชีที่ Google ส่งมา พร้อมงานที่บันทึก ความคืบหน้าบทเรียน และเวลาที่บันทึก เว็บไม่ได้รับรหัสผ่าน และไม่ได้ขอสิทธิ์เปิดอีเมล ไดรฟ์ หรือรายชื่อติดต่อ</li>
+<li><b>เมื่อขอใช้ Gmail ทั่วไป:</b> อีเมล ชื่อใน Google ห้อง เลขที่ ชื่อ-สกุล เวลาที่ขอ และผลการอนุมัติ</li>
+<li><b>เมื่อส่งงาน:</b> ห้อง เลขที่ ชื่อ-สกุล บทเรียน คะแนน โครงงานที่ส่ง เวลาส่ง และอีเมลถ้าเข้าสู่ระบบอยู่</li>
+<li><b>เมื่อใช้แชทห้องเรียน:</b> ชื่อที่ตั้ง ข้อความ และวงจรที่แนบ</li>
+</ul>
+
+<h2>ใช้ทำอะไร</h2>
+<p>ใช้ยืนยันตัวผู้ใช้ เปิดงานเดิมจากเครื่องอื่น ตรวจงาน ให้คะแนน และติดตามการเรียน เว็บนี้ไม่มีโฆษณา และไม่ส่งข้อมูลนี้ให้ผู้ลงโฆษณา</p>
+
+<h2>เก็บไว้ที่ไหน</h2>
+<ul>
+<li>ข้อมูลข้างต้นเก็บใน Google Sheet ของครูผู้ดูแลระบบ ผู้ที่เห็นคือครูและผู้ที่ครูให้สิทธิ์เปิดชีต</li>
+<li>เบราว์เซอร์เก็บงานล่าสุด การตั้งค่า และสถานะเข้าสู่ระบบไว้ในเครื่องที่ใช้ สถานะเข้าสู่ระบบหมดอายุใน 12 ชั่วโมง หรือ 30 วันถ้าเลือกให้จำไว้ เมื่อใช้เครื่องร่วมกับผู้อื่น ให้กดออกจากระบบทุกครั้ง</li>
+<li>ข้อความแชทที่เก่ากว่า 14 วันจะถูกลบเมื่อครูเปิดห้องแชทใหม่ ส่วนงานและคะแนนอยู่ในชีตจนกว่าเจ้าของงานหรือครูจะลบ</li>
+</ul>
+
+<h2>บริการภายนอก</h2>
+<ul>
+<li>Google ใช้สำหรับการเข้าสู่ระบบ ชีต และแบบอักษร ส่วน GitHub Pages ใช้เปิดหน้าเว็บ</li>
+<li>ถ้าเปิดสวิตช์ MQTT จริง ข้อมูลจะผ่านเซิร์ฟเวอร์สาธารณะที่ผู้อื่นอาจอ่านได้ อย่าส่งชื่อ เบอร์โทร รหัสผ่าน หรือข้อมูลส่วนตัว</li>
+</ul>
+
+<h2>ขอดู แก้ไข หรือลบข้อมูล</h2>
+<p>งานที่บันทึกไว้ลบเองได้ในหน้างานของฉัน ส่วนข้อมูลอื่นให้ติดต่อครูผู้สอน หรืออีเมลผู้ดูแลที่แสดงในหน้าต่างเข้าสู่ระบบของ Google และยกเลิกการเชื่อมต่อบัญชีได้ที่ <a href="https://myaccount.google.com/connections">หน้าการเชื่อมต่อของ Google</a></p>
+</main>
+</body>
+</html>
