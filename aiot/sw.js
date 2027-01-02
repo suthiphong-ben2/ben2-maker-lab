@@ -1,6 +1,6 @@
 /* BEN2 AIoT Lab: เก็บชุด AI และหน้าเว็บไว้ในเครื่อง ไม่ต้องโหลดซ้ำ และเปิดได้ตอนไม่มีเน็ต */
 const SHELL = 'ben2aiot-shell', AIC = 'ben2aiot-ai-v1';
-const A = ['./', 'style.css', 'logo.svg', 'engine.js', 'ai.js', 'blocks.js', 'board.js', 'more.js', 'widgets.js', 'lessons.js', 'quiz.js', 'editor.js', 'acct.js', 'mission.js', 'ready.js', 'start.js', '../config.js', 'models/pack.json'];
+const A = ['./', 'style.css', 'logo.svg', 'engine.js', 'ai.js', 'blocks.js', 'board.js', 'more.js', 'widgets.js', 'icons.js', 'lessons.js', 'quiz.js', 'editor.js', 'acct.js', 'mission.js', 'ready.js', 'home.js', 'start.js', '../config.js', 'models/pack.json'];
 const isAI = u => (u.hostname === 'cdn.jsdelivr.net' && /^\/npm\/(@mediapipe\/|onnxruntime-web@|@?tesseract\.js|jsqr@|@ricky0123\/vad-web@|@vladmandic\/face-api@|hls\.js@|leaflet@|three@)/.test(u.pathname)) || (u.hostname === 'storage.googleapis.com' && u.pathname.startsWith('/mediapipe-models/')) || (u.origin === location.origin && /\/aiot\/models\/(?!pack\.json).+\.(onnx|json)$/.test(u.pathname));
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(SHELL).then(c => Promise.all(A.map(u => c.add(new Request(u, { cache: 'reload' })).catch(() => { }))))) });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));

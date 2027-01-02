@@ -142,7 +142,7 @@ const Board = {
   get near() { return window.__makerlab || (/\/ben2-maker-lab\/aiot\//.test(location.pathname) ? new URL('../', location.href.split('#')[0]).href : location.host === 'suthiphong-ben2.github.io' ? this.site : null) },
   async link() { return this.site + '#p=' + await Link.enc(this.project()) },
   async open(box) {
-    const { list, err } = this.parts(); if (!list.length) throw new Error('ยังไม่มีบล็อกหมวด “บอร์ด ESP32” ในผัง'); if (err.length) throw new Error(err[0]);
+    const { list, err } = this.parts(); if (!list.length) throw new Error('ยังไม่มีบล็อกของบอร์ด ESP32 ในผัง'); if (err.length) throw new Error(err[0]);
     const u = this.near; if (!u) return false; this.close(); this.state = 'load'; this.onState?.();
     /* งานที่นักเรียนทำค้างใน Maker Lab ต้องไม่ถูกทับ: หน้าต่างนี้เก็บงานแยกอีกช่อง */
     const keep = (() => { try { return localStorage.getItem('ben2iot:v1') } catch { return null } })(), back = () => { try { keep === null ? localStorage.removeItem('ben2iot:v1') : localStorage.setItem('ben2iot:v1', keep) } catch { } };

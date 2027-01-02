@@ -36,6 +36,11 @@ with sync_playwright() as p:
     check('Maker Lab ไม่มี error', not m.err, m.err[:2])
 
     g = page(); g.goto(BASE + 'aiot/'); g.wait_for_timeout(1500)
+    check('เปิดครั้งแรกเจอหน้าเริ่มต้น', g.evaluate("UI.mode==='home'&&document.querySelectorAll('#home .hl button').length===LESSONS.length"))
+    check('ทุกบล็อกอยู่ในถาดและมีรูป', g.evaluate("Object.keys(BLOCKS).every(t=>ICONS[t]&&famOf(t))&&FAMS.every(f=>f.top.length===10&&f.top.every(t=>BLOCKS[t]&&famOf(t)===f))"))
+    g.evaluate("UI.blank()"); g.click('#fams [data-f=in]'); g.click('#tiles [data-t=slider]'); g.click('#fams [data-f=show]'); g.click('#tiles [data-t=value]')
+    A, Z = (g.locator(s).first.bounding_box() for s in ('.nd .pt.o i', '.nd .pt[data-s=in] i')); g.mouse.move(A['x'] + 9, A['y'] + 9); g.mouse.down(); g.mouse.move(Z['x'] + 9, Z['y'] + 9, steps=8); g.mouse.up()
+    check('แตะบล็อกจากถาดและลากสายได้', g.evaluate("Flow.nodes.length===2&&Flow.wires.length===1"))
     check('บทเรียนและคำถามครบ', g.evaluate("LESSONS.length===12&&LESSONS.every(l=>l.s.length>2&&l.q.length===3&&l.q.every(q=>q[1].length===4&&q[1][q[2]]&&q[3]))"))
     check('ตัวอย่างโหลดได้ทุกผัง', g.evaluate("""()=>EXAMPLES.every(e=>{UI.load({...structuredClone(e.f),id:uid(8)});return Flow.nodes.length===e.f.nodes.length&&Flow.wires.length===e.f.wires.length})"""))
     lost = g.evaluate('''async()=>{const bad=[];const skip=['camera','screen','level','sound','speech','clap','vad','hook','linein','embed','geo','model3d','halt'];for(const t of Object.keys(BLOCKS)){if(skip.includes(t))continue;UI.load({nodes:[{id:'n1',t,x:0,y:0,p:{}}],wires:[],id:uid(8)});UI.pick(['n1']);if(UI.cards.size!==1)bad.push(t);UI.go('dash');UI.go('flow')}UI.blank();return bad}''')

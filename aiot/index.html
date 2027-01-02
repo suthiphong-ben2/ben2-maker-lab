@@ -6,57 +6,53 @@
 <meta name="claude:search" content="Thai browser-based visual programming lab for AI and IoT: drag blocks, connect wires and run. Camera object, face, hand and pose detection, train-your-own image model, YOLO ONNX, QR, text and Thai licence plate reading, logic, charts, dashboard, MQTT, alerts, twelve auto-checked lessons. Builds an ESP32 circuit and Arduino code and opens it in BEN2 Maker Lab. Blue and yellow school look, in the genre of Node-RED.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="logo.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body data-mode="flow">
 <header>
-  <img src="logo.svg" alt="" width="42" height="42">
-  <h1>BEN2 <em>AIoT Lab</em><small>โรงเรียนเบญจมราชรังสฤษฎิ์ ๒</small></h1>
-  <nav id="modes" aria-label="โหมด"><button data-m="flow" aria-pressed="true">ผังงาน</button><button data-m="dash" aria-pressed="false">แดชบอร์ด</button></nav>
-  <input id="pname" aria-label="ชื่องาน" maxlength="80" autocomplete="off">
+  <a id="b-home" href="../">← Maker Lab</a>
+  <button id="b-start" aria-label="หน้าเริ่มต้น" title="หน้าเริ่มต้น"><img src="logo.svg" alt="" width="40" height="40"></button>
+  <div class="ttl"><input id="pname" aria-label="ชื่องาน" maxlength="80" autocomplete="off"><div class="sub"><h1>BEN2 AIoT Lab</h1><span id="f-st" role="status"></span></div></div>
+  <div class="tabs"><nav id="modes" aria-label="โหมด"><button data-m="flow" aria-pressed="true">ผังงาน</button><button data-m="dash" aria-pressed="false">แดชบอร์ด</button></nav><button id="b-ml" aria-pressed="false">บอร์ดจำลอง</button></div>
+  <nav id="more" aria-label="เมนู"><button id="b-les">บทเรียน</button><button id="b-ex">ตัวอย่าง</button><button id="b-work">งานของฉัน</button><button id="b-acct" hidden>เข้าสู่ระบบ</button></nav>
+  <button id="b-menu" class="ib" aria-label="เมนูเพิ่มเติม" aria-expanded="false"></button>
   <button id="run" class="run">รัน</button>
-  <nav id="more" aria-label="เมนู"><a id="b-home" href="../">← Maker Lab</a>
-  <button id="b-ml">บอร์ดจำลอง</button>
-  <button id="b-les">บทเรียน</button>
-  <button id="b-ex">ตัวอย่าง</button>
-  <button id="b-work">งานของฉัน</button>
-  <button id="b-net">เชื่อมต่อ</button>
-  <button id="b-acct" hidden>เข้าสู่ระบบ</button>
-  <button id="b-thm" class="ib" aria-label="เปลี่ยนจอมืดหรือสว่าง"></button>
-  <button id="b-help" class="ib" aria-label="วิธีใช้">?</button></nav>
+  <div id="menu" hidden><button id="b-net">เชื่อมต่อ<small id="f-net"></small></button><button id="b-rdy">ตรวจความพร้อมของเครื่อง</button><button id="f-log" aria-expanded="false">บันทึกการทำงาน</button><button id="b-thm"></button><button id="b-help">วิธีใช้</button></div>
 </header>
 <main>
-  <aside id="pal" aria-label="บล็อก"><div class="pq"><input id="q" type="search" placeholder="ค้นหาบล็อก" aria-label="ค้นหาบล็อก" autocomplete="off"></div><div id="plist"></div></aside>
   <section id="stage" aria-label="ผังงาน">
     <div id="world"><svg id="wires" aria-hidden="true"></svg><div id="nodes"></div></div>
     <div id="lasso" hidden></div>
-    <div id="empty"><h2>ลากบล็อก ต่อสาย แล้วกดรัน</h2><p>ใช้ AI จากกล้อง อ่านเซนเซอร์ และสั่งบอร์ดใน Maker Lab ได้จากผังเดียว</p><div><button id="e-les" class="pri">เริ่มบทเรียนแรก</button><button id="e-ex">เปิดตัวอย่าง</button><button id="e-rdy">ตรวจความพร้อมของเครื่อง</button></div></div>
-    <div id="tools" role="toolbar" aria-label="เครื่องมือผังงาน"><button id="t-pal">บล็อก</button><button id="t-undo" class="ib" aria-label="เลิกทำ" title="เลิกทำ (Ctrl+Z)"></button><button id="t-redo" class="ib" aria-label="ทำซ้ำคำสั่ง" title="ทำซ้ำคำสั่ง (Ctrl+Y)"></button><button id="t-tidy">จัดเรียง</button><span id="t-sel" hidden><button id="t-dup">ทำสำเนา</button><button id="t-del" class="dan">ลบ</button></span></div>
-    <div id="zoom"><button id="z-in" class="ib" aria-label="ขยาย">+</button><button id="z-out" class="ib" aria-label="ย่อ">−</button><button id="z-fit">พอดีจอ</button></div>
+    <div id="empty"><h2>แตะบล็อกในถาดด้านล่าง</h2><p>ต่อสายจากจุดขวาของบล็อกหนึ่งไปจุดซ้ายของอีกบล็อก แล้วกดรัน</p><div><button id="e-les" class="pri">เริ่มบทเรียนแรก</button><button id="e-ex">เปิดตัวอย่าง</button></div></div>
+    <div id="tools" role="toolbar" aria-label="เครื่องมือผังงาน"><button id="t-undo" class="ib" aria-label="เลิกทำ" title="เลิกทำ (Ctrl+Z)"></button><button id="t-redo" class="ib" aria-label="ทำซ้ำคำสั่ง" title="ทำซ้ำคำสั่ง (Ctrl+Y)"></button><button id="t-tidy">จัดเรียง</button><span id="t-sel" hidden><button id="t-dup">ทำสำเนา</button><button id="t-del" class="dan">ลบ</button></span></div>
+    <div id="zoom"><button id="z-out" class="ib" aria-label="ย่อ">−</button><button id="z-fit">พอดีจอ</button><button id="z-in" class="ib" aria-label="ขยาย">+</button></div>
     <div id="lesson" hidden></div>
   </section>
   <aside id="side" aria-label="ตั้งค่าบล็อก" hidden></aside>
+  <section id="pal" aria-label="ถาดบล็อก"><div class="ph"><div id="fams" role="group" aria-label="หมวดบล็อก"></div><input id="q" type="search" aria-label="ค้นหาบล็อก" autocomplete="off"><button id="t-pal">ซ่อนถาด</button></div><div id="tiles"></div><div id="plist" hidden></div></section>
   <section id="ml" aria-label="BEN2 Maker Lab" hidden><div class="mlh"><b>บอร์ดใน Maker Lab</b><span id="mls"></span><button id="ml-re">สร้างวงจรใหม่</button><button id="ml-x">ปิด</button></div><div id="mlf"></div></section>
   <section id="dash" aria-label="แดชบอร์ด" hidden></section>
+  <section id="home" aria-label="หน้าเริ่มต้น" hidden></section>
 </main>
-<footer><button id="f-log" aria-expanded="false">บันทึก</button><span id="f-st" role="status"></span><span id="f-net"></span></footer>
 <section id="logs" aria-label="บันทึกการทำงาน" hidden></section>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
 <script src="../config.js"></script>
-<script src="engine.js"></script>
-<script src="ai.js"></script>
-<script src="blocks.js"></script>
-<script src="board.js"></script>
-<script src="more.js"></script>
-<script src="widgets.js"></script>
-<script src="lessons.js"></script>
-<script src="editor.js"></script>
-<script src="acct.js"></script>
-<script src="quiz.js"></script>
-<script src="mission.js"></script>
-<script src="ready.js"></script>
-<script src="start.js"></script>
+<script src="engine.js?v=3"></script>
+<script src="ai.js?v=3"></script>
+<script src="blocks.js?v=3"></script>
+<script src="board.js?v=3"></script>
+<script src="more.js?v=3"></script>
+<script src="widgets.js?v=3"></script>
+<script src="icons.js?v=3"></script>
+<script src="lessons.js?v=3"></script>
+<script src="editor.js?v=3"></script>
+<script src="acct.js?v=3"></script>
+<script src="quiz.js?v=3"></script>
+<script src="mission.js?v=3"></script>
+<script src="ready.js?v=3"></script>
+<script src="home.js?v=3"></script>
+<script src="start.js?v=3"></script>
 </body>
 </html>

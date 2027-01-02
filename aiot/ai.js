@@ -38,7 +38,7 @@ const Img = {
   crop(s, x, y, w, h) { x = clamp(Math.round(x), 0, s.width - 1); y = clamp(Math.round(y), 0, s.height - 1); w = clamp(Math.round(w), 1, s.width - x); h = clamp(Math.round(h), 1, s.height - y); const c = this.make(w, h); this.g(c).drawImage(s, x, y, w, h, 0, 0, w, h); return c },
   px(s, f) { const c = this.copy(s), g = this.g(c), d = g.getImageData(0, 0, c.width, c.height); f(d.data, c.width, c.height); g.putImageData(d, 0, 0); return c },
   label(g, t, x, y, col, k) {
-    g.font = `600 ${Math.round(15 * k)}px "IBM Plex Sans Thai",sans-serif`; const w = g.measureText(t).width + 10 * k, H = 22 * k; y = y < H ? y + H : y;
+    g.font = `600 ${Math.round(15 * k)}px "Anuphan",sans-serif`; const w = g.measureText(t).width + 10 * k, H = 22 * k; y = y < H ? y + H : y;
     g.fillStyle = col; g.fillRect(x, y - H, w, H); g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(t, x + 5 * k, y - H / 2 + k);
   },
   draw(src, det, names = true) {
