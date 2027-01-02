@@ -1,0 +1,55 @@
+/* BEN2 AIoT Lab · ตรวจความพร้อมของเครื่อง และชุด AI สำหรับใช้พร้อมกันทั้งห้อง */
+'use strict';
+
+const Pack = {
+  name: 'ben2aiot-ai-v1', busy: false,
+  sets: [
+    { id: 'cam', t: 'AI กล้องหลัก', d: 'วัตถุ ใบหน้า สีหน้า มือ ท่าทาง เทรนเอง และ QR', mb: 42, def: true, u: () => [LIB.vision + '/vision_bundle.mjs', LIB.vision + '/wasm/vision_wasm_internal.js', LIB.vision + '/wasm/vision_wasm_internal.wasm', ...['object', 'face', 'mesh', 'hand', 'pose', 'embed'].map(k => MPM + MODELS[k][0]), LIB.jsqr] },
+    { id: 'plate', t: 'ป้ายทะเบียนและ YOLO', d: 'หาป้าย อ่านตัวอักษรไทย และตัวรันโมเดล .onnx', mb: 58, u: () => [LIB.ort + 'ort.min.js', LIB.ort + 'ort-wasm-simd-threaded.mjs', LIB.ort + 'ort-wasm-simd-threaded.wasm', LIB.ort + 'ort-wasm-simd-threaded.jsep.mjs', LIB.ort + 'ort-wasm-simd-threaded.jsep.wasm', ...Object.values(PLATE).map(f => new URL(f, location.href).href)] },
+    { id: 'ocr', t: 'อ่านข้อความทั่วไป', d: 'ตัวอ่านข้อความไทยและอังกฤษ', mb: 11, u: () => [LIB.tess, CDN + 'tesseract.js@v7.0.0/dist/worker.min.js', ...['simd', 'relaxedsimd'].map(k => CDN + `tesseract.js-core@v7.0.0/tesseract-core-${k}-lstm.wasm.js`), ...['tha', 'eng'].map(k => CDN + `@tesseract.js-data/${k}/4.0.0_best_int/${k}.traineddata.gz`)] },
+    { id: 'snd', t: 'AI เสียง', d: 'แยกชนิดเสียง', mb: 27, u: () => [LIB.audio + '/audio_bundle.mjs', LIB.audio + '/wasm/audio_wasm_internal.js', LIB.audio + '/wasm/audio_wasm_internal.wasm', MPM + MODELS.sound[0]] }
+  ],
+  get ok() { return 'caches' in window && 'serviceWorker' in navigator && !ONCLAUDE },
+  async have(s) { const c = await caches.open(this.name); for (const u of s.u()) if (!await c.match(u)) return false; return true },
+  async get(ids, tell) {
+    const c = await caches.open(this.name), L = this.sets.filter(s => ids.includes(s.id)).flatMap(s => s.u()); let n = 0, k = 0;
+    for (const u of L) { k++; if (await c.match(u)) continue; const r = await fetch(u, { mode: 'cors', credentials: 'omit' }); if (!r.ok) throw new Error('โหลดไม่สำเร็จ: ' + u.split('/').pop()); const rd = r.body.getReader(), P = []; for (; ;) { const { value, done } = await rd.read(); if (done) break; P.push(value); n += value.length; tell(`โหลดไฟล์ ${k}/${L.length} · ${(n / 1048576).toFixed(1)} MB`) } await c.put(u, new Response(new Blob(P), { headers: { 'content-type': this.mime(u) } })) }
+  },
+  mime: u => /\.wasm$/.test(u) ? 'application/wasm' : /\.(m?js)$/.test(u) ? 'text/javascript' : /\.json$/.test(u) ? 'application/json' : 'application/octet-stream',
+  key: u => { const me = new URL('./', location.href.split('#')[0].split('?')[0]).href; return u.startsWith(me) ? './' + u.slice(me.length) : u },
+  /* ไฟล์เดียวรวมทุกอย่างที่เครื่องนี้โหลดไว้ วางในเครื่องหรือแชร์ในห้อง แล้วให้เครื่องอื่นเปิดจากไฟล์ */
+  async out() {
+    const c = await caches.open(this.name), H = [], P = []; for (const q of await c.keys()) { const r = await c.match(q), b = await r.blob(), me = new URL('./', location.href.split('#')[0].split('?')[0]).href; H.push({ u: q.url.startsWith(me) ? './' + q.url.slice(me.length) : q.url, t: r.headers.get('content-type') || '', n: b.size }); P.push(b) }
+    if (!H.length) throw new Error('ยังไม่มีชุด AI ในเครื่องนี้ กดโหลดก่อน'); const j = new TextEncoder().encode(JSON.stringify(H)), n = new Uint8Array(4); new DataView(n.buffer).setUint32(0, j.length);
+    return new Blob(['BEN2AI1\n', n, j, ...P]);
+  },
+  async into(f, tell) {
+    const bad = new Error('ไฟล์นี้ไม่ใช่ชุด AI ของ BEN2 AIoT Lab หรือไฟล์ไม่ครบ'); if (await f.slice(0, 8).text() !== 'BEN2AI1\n') throw bad;
+    const n = new DataView(await f.slice(8, 12).arrayBuffer()).getUint32(0); if (n > 1e6) throw bad; const H = JSON.parse(await f.slice(12, 12 + n).text()), c = await caches.open(this.name); let at = 12 + n; if (at + H.reduce((a, x) => a + x.n, 0) !== f.size) throw bad;
+    /* ไฟล์นี้มีโค้ดที่จะรันในเว็บ จึงรับเฉพาะที่ตรงกับลายนิ้วมือต้นฉบับ */
+    const S = await (await fetch('models/pack.json')).json(), okU = new Set(this.sets.flatMap(s => s.u())); let k = 0; for (const x of H) { const u = new URL(x.u, location.href).href, s = f.slice(at, at + x.n); at += x.n; tell(`เปิดไฟล์ ${++k}/${H.length}`); if (!okU.has(u)) continue; const b = await s.arrayBuffer(), d = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(v => v.toString(16).padStart(2, '0')).join(''); if (S[this.key(u)] !== d) throw new Error('ไฟล์ชุด AI ไม่ตรงกับต้นฉบับ อาจเสียหรือถูกแก้ ให้ครูสร้างไฟล์ใหม่'); await c.put(u, new Response(b, { headers: { 'content-type': this.mime(u) } })) }
+  }
+};
+
+const Ready = {
+  tests: [
+    ['browser', 'เบราว์เซอร์', async () => { const v = /(Edg|Chrome)\/(\d+)/.exec(navigator.userAgent); return v && +v[2] >= 113 ? ['ok', `${v[1] === 'Edg' ? 'Edge' : 'Chrome'} ${v[2]}`] : ['warn', 'แนะนำ Chrome หรือ Edge รุ่นใหม่ บางบล็อก เช่น ฟังคำพูดและสาย USB อาจใช้ไม่ได้'] }],
+    ['cam', 'กล้อง', async () => { if (!navigator.mediaDevices?.getUserMedia) return ['bad', 'หน้านี้ใช้กล้องไม่ได้ ต้องเปิดจากเว็บ https']; try { const s = await navigator.mediaDevices.getUserMedia({ video: true }), q = s.getVideoTracks()[0], t = q.getSettings(); s.getTracks().forEach(x => x.stop()); return ['ok', `${q.label.slice(0, 40) || 'พบกล้อง'} ${t.width}×${t.height}`] } catch (e) { return [e.name === 'NotFoundError' ? 'warn' : 'bad', { NotFoundError: 'ไม่พบกล้อง ใช้บล็อก “รูปภาพ” หรือ “ไฟล์วิดีโอ” แทนได้', NotAllowedError: 'ยังไม่ได้อนุญาตกล้อง กดรูปกล้องที่ช่องที่อยู่เว็บ', NotReadableError: 'กล้องถูกโปรแกรมอื่นใช้อยู่' }[e.name] || 'เปิดกล้องไม่ได้'] } }],
+    ['gpu', 'การ์ดจอ', async () => { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return ['warn', 'ไม่มี WebGL2 AI จะช้าลง']; const x = g.getExtension('WEBGL_debug_renderer_info'), n = x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ''; return /swiftshader|basic render|llvmpipe/i.test(n) ? ['warn', 'ใช้ตัวประมวลผลแทนการ์ดจอ AI จะช้าลง'] : ['ok', n.replace(/^ANGLE \((.*)\)$/, '$1').slice(0, 70) || 'ใช้ได้'] }],
+    ['ai', 'ความเร็ว AI', async say => { const c = { p: { model: 'object' }, say, st: {} }, m = Img.copy(Sample.scene(), 480, 320); await AI.objects(c, m); await AI.objects(c, m); const t = performance.now(); let n = 0; while (performance.now() - t < 1500 && n < 30) { await AI.objects(c, m); n++; await sleep(0) } const f = n / (performance.now() - t) * 1000; return [f >= 8 ? 'ok' : f >= 3 ? 'warn' : 'bad', `หาวัตถุได้ ${f.toFixed(1)} ภาพ/วินาที${f >= 8 ? '' : f >= 3 ? ' ใช้ได้แต่ไม่ลื่น ตั้งกล้องที่ 5 ภาพ/วินาที' : ' ช้ามาก ให้ใช้รูปภาพแทนกล้อง'}`] }],
+    ['pack', 'ชุด AI ในเครื่อง', async () => { if (!Pack.ok) return ['warn', 'หน้านี้เก็บชุด AI ไม่ได้']; const H = []; for (const s of Pack.sets) if (await Pack.have(s)) H.push(s.t); return H.length ? ['ok', H.join(', ')] : ['warn', 'ยังไม่มี จะโหลดจากอินเทอร์เน็ตเมื่อใช้ครั้งแรก'] }],
+    ['store', 'พื้นที่เก็บงาน', async () => { if (!LS.set('ben2aiot:t', 1)) return ['bad', 'เบราว์เซอร์ไม่ให้เก็บงาน']; LS.del('ben2aiot:t'); const e = await navigator.storage?.estimate?.(); return ['ok', e?.quota ? `ว่าง ${Math.round((e.quota - e.usage) / 1048576).toLocaleString()} MB` : 'ใช้ได้'] }],
+    ['api', 'ระบบส่งงาน', async () => { if (!Acct.api) return ['warn', 'ใช้ได้เมื่อเปิดจากเว็บโรงเรียน']; try { await Acct.call({ a: 'task_room', room: Acct.rooms[0] || '' }); return ['ok', 'ติดต่อได้'] } catch (e) { return e.net ? ['bad', 'ติดต่อไม่ได้ ตรวจอินเทอร์เน็ต'] : ['ok', 'ติดต่อได้'] } }],
+    ['mqtt', 'broker สำหรับบอร์ดจริง', async () => { for (const [k, u] of Object.entries(BROKERS)) if (await new Promise(r => { let w; const t = setTimeout(() => { r(false); w?.close() }, 5000); try { w = new WebSocket(u, 'mqtt') } catch { r(false); return } w.onopen = () => { clearTimeout(t); w.close(); r(true) }; w.onerror = () => { clearTimeout(t); r(false) } })) return ['ok', `ต่อ ${k} ได้`]; return ['warn', 'ต่อไม่ได้ เน็ตอาจปิดพอร์ต ใช้สาย USB หรือบอร์ดจำลองแทน'] }]
+  ],
+  show() {
+    const T = h('div', { class: 'rd' }), m = h('p', { role: 'status' }), R = {}, row = (id, n) => T.append(h('div', { 'data-r': id }, h('b', {}, n), h('span', {}, 'รอตรวจ')));
+    for (const [id, n] of this.tests) row(id, n); const put = (id, k, t) => { const e = T.querySelector(`[data-r=${id}]`); e.dataset.k = k; e.lastChild.textContent = t; R[id] = [k, t] };
+    const go = h('button', { class: 'pri', onclick: async () => { go.disabled = true; for (const [id, , f] of this.tests) { put(id, 'run', 'กำลังตรวจ...'); try { put(id, ...await f(t => put(id, 'run', t))) } catch (e) { put(id, 'bad', e.message) } } go.disabled = false; go.textContent = 'ตรวจอีกครั้ง'; const b = Object.values(R).filter(x => x[0] === 'bad').length, w = Object.values(R).filter(x => x[0] === 'warn').length; m.textContent = b ? `มี ${b} ข้อที่ต้องแก้` : w ? `ใช้เรียนได้ มี ${w} ข้อที่ควรรู้` : 'พร้อมใช้งานทุกอย่าง' } }, 'เริ่มตรวจ');
+    const st = h('p', { role: 'status' }), S = h('div', {}), run = async (f, done) => { if (Pack.busy) return; Pack.busy = true; S.querySelectorAll('button').forEach(b => b.disabled = true); try { await f(t => st.textContent = t); st.textContent = done } catch (e) { st.textContent = /quota/i.test(e.name + e.message) ? 'พื้นที่ในเครื่องไม่พอ' : e.message === 'Failed to fetch' ? 'โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ต' : e.message } Pack.busy = false; draw() };
+    const draw = async () => { const C = []; for (const s of Pack.sets) { const has = await Pack.have(s), i = h('input', { type: 'checkbox', value: s.id, disabled: has }); i.checked = has || !!s.def; C.push(h('label', { class: 'fd ck' }, h('span', {}, h('b', {}, s.t), ` ราว ${s.mb} MB${has ? ' · มีในเครื่องแล้ว' : ''}`, h('br'), h('small', {}, s.d)), i)) } const f = h('input', { type: 'file', accept: '.ben2ai', hidden: true, onchange: e => { const x = e.target.files[0]; if (x) run(t => Pack.into(x, t), 'เปิดชุด AI จากไฟล์แล้ว ใช้ได้โดยไม่ต้องโหลดจากเน็ต') } }); S.replaceChildren(...C, h('div', { class: 'row' }, h('button', { class: 'pri', onclick: () => f.click() }, 'เปิดจากไฟล์ .ben2ai'), h('button', { onclick: () => { const ids = [...S.querySelectorAll('input[type=checkbox]:checked')].map(x => x.value); run(t => Pack.get(ids, t), 'โหลดครบแล้ว') } }, 'โหลดจากอินเทอร์เน็ต'), h('button', { onclick: () => run(async t => { t('กำลังรวมไฟล์...'); UI.download('ชุด-AI-BEN2.ben2ai', await Pack.out()) }, 'บันทึกไฟล์แล้ว นำไปวางในเครื่องอื่นหรือโฟลเดอร์แชร์') }, 'บันทึกเป็นไฟล์สำหรับทั้งห้อง'), f)) };
+    Dlg.show('ตรวจความพร้อมของเครื่อง', h('div', { class: 'row' }, go, h('button', { onclick: () => UI.copy(this.tests.map(([id, n]) => `${n}: ${R[id]?.[1] || 'ยังไม่ได้ตรวจ'}`).join('\n'), 'คัดลอกผลแล้ว') }, 'คัดลอกผล')), m, T, h('h3', {}, 'ชุด AI สำหรับใช้พร้อมกันทั้งห้อง'), Pack.ok ? h('div', {}, h('p', {}, 'เครื่องที่ล้างข้อมูลเมื่อปิดเบราว์เซอร์ต้องโหลด AI ใหม่ทุกครั้ง ให้ครูบันทึกเป็นไฟล์หนึ่งครั้ง วางไว้ในเครื่องหรือโฟลเดอร์แชร์ แล้วนักเรียนกด “เปิดจากไฟล์” ตอนต้นคาบ'), S, st) : h('p', {}, 'ใช้ได้เมื่อเปิดจากเว็บโรงเรียน'));
+    if (Pack.ok) draw();
+  }
+};
+if (Pack.ok) navigator.serviceWorker.register('sw.js').catch(() => { });

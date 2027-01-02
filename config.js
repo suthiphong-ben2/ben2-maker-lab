@@ -12,15 +12,20 @@ window.BEN2_CONFIG = {
 (function () {
   if (/\/aiot\//.test(location.pathname) || /claude|anthropic/.test(location.hostname)) return;
   var api = window.BEN2_CONFIG.api, real = window.fetch, hash = location.hash;   // Maker Lab ล้าง hash ทันทีที่อ่านเสร็จ จึงจำไว้ก่อน
-  /* ชีตและบัญชีใช้ร่วมกัน: บทที่ 81-92 และงานชื่อขึ้นต้น “AIoT · ” เป็นของ AIoT Lab จึงไม่แสดงใน Maker Lab */
+  /* ชีตและบัญชีใช้ร่วมกัน: บทที่ 81-92 งานและโจทย์ที่ชื่อขึ้นต้น “AIoT · ” เป็นของ AIoT Lab จึงไม่แสดงใน Maker Lab */
   window.fetch = function (u, o) {
     var p = real.apply(window, arguments), a = '';
     if (u !== api || !o || typeof o.body !== 'string') return p;
     try { a = JSON.parse(o.body).a; } catch (e) {}
-    if (a !== 'list' && a !== 'my_list') return p;
-    return p.then(function (r) { return r.json(); }).then(function (j) {
-      if (j.rows) j.rows = j.rows.filter(function (x) { return !(x.lesson > 80 && x.lesson < 93); });
-      if (j.works) j.works = j.works.filter(function (x) { return String(x.name).indexOf('AIoT · ') !== 0; });
+    if (a !== 'list' && a !== 'my_list' && a !== 'task_list' && a !== 'task_room') return p;
+    var mine = function (s) { return String(s).indexOf('AIoT · ') === 0; }, key = JSON.parse(o.body).key;
+    /* คะแนนของโจทย์ AIoT ไม่มีชื่อโจทย์ในแถว จึงต้องขอรายชื่อโจทย์มาเทียบ */
+    var ids = a !== 'list' ? Promise.resolve({}) : real.call(window, api, { method: 'POST', body: JSON.stringify({ a: 'task_list', key: key }) }).then(function (r) { return r.json(); }).then(function (j) { var m = {}; (j.tasks || []).forEach(function (t) { if (mine(t.t)) m[t.id] = 1; }); return m; }).catch(function () { return {}; });
+    return Promise.all([p.then(function (r) { return r.json(); }), ids]).then(function (v) {
+      var j = v[0], m = v[1];
+      if (j.rows) j.rows = j.rows.filter(function (x) { return x.task ? !m[x.task] : !(x.lesson > 80 && x.lesson < 93); });
+      if (j.works) j.works = j.works.filter(function (x) { return !mine(x.name); });
+      if (j.tasks) j.tasks = j.tasks.filter(function (x) { return !mine(x.t); });
       return new Response(JSON.stringify(j));
     });
   };

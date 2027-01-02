@@ -2,6 +2,10 @@
    ไลบรารี: MediaPipe Tasks (Apache-2.0), ONNX Runtime Web (MIT), Tesseract.js (Apache-2.0), jsQR (Apache-2.0) */
 'use strict';
 
+/* MediaPipe ส่งสถิติการใช้งาน (ไม่มีภาพหรือเสียง) ไปที่ Google ผู้ใช้เว็บนี้เป็นนักเรียน จึงปิดไว้ */
+{ const real = window.fetch; window.fetch = (u, o) => /^https:\/\/odml\.pa\.googleapis\.com\//.test(String(u?.url || u)) ? Promise.resolve(new Response(null, { status: 200 })) : real.call(window, u, o) }
+
+const PLATE = { find: 'models/plate-v9t256.onnx', read: 'models/thai-rec-v5.onnx', dict: 'models/thai-rec-v5.json' };
 const CDN = 'https://cdn.jsdelivr.net/npm/', MPM = 'https://storage.googleapis.com/mediapipe-models/';
 const LIB = {
   vision: CDN + '@mediapipe/tasks-vision@1.5.0', audio: CDN + '@mediapipe/tasks-audio@1.5.0',
@@ -77,6 +81,8 @@ const AI = {
     return f();
   },
   get(c, key, cls, model, opt, name) { return this.need(c, 'task:' + key, name, MODELS[model][1], () => this.task(key, cls, model, opt)) },
+  /* ตัวรันแบบใช้การ์ดจอ แยกจากตัวปกติ เพราะสองแบบตั้งค่าร่วมกันไม่ได้ */
+  async ortGpu() { return this.once('ortgpu', async () => { if (!await navigator.gpu?.requestAdapter()) throw new Error('เครื่องนี้ใช้การ์ดจอกับ YOLO ไม่ได้ เลือก “ตัวประมวลผลหลัก” แทน'); const keep = window.ort; await this.script(LIB.ort + 'ort.webgpu.min.js'); const g = window.ort; window.ort = keep; g.env.wasm.wasmPaths = LIB.ort; g.env.logLevel = 'error'; return g }) },
   async ort() { await this.script(LIB.ort + 'ort.min.js'); ort.env.wasm.wasmPaths = LIB.ort; ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = true; /* คำนวณนอกหน้าจอหลัก หน้าเว็บจึงไม่ค้าง */ ort.env.logLevel = 'error'; return ort },
   tess() { return this.once('tess', async () => { await this.script(LIB.tess); return Tesseract.createWorker(['tha', 'eng']) }) },
 
@@ -139,11 +145,41 @@ const AI = {
     const i = sum.indexOf(Math.max(...sum)); return { i, score: sum[i] / t, near: K[0][0], all: sum.map(x => x / t) };
   },
 
+  /* ---- ป้ายทะเบียนไทย: หาป้าย (YOLOv9-t 256) แล้วอ่านทีละบรรทัด (PP-OCRv5 ภาษาไทย) ---- */
+  plateKit(c) {
+    return this.need(c, 'plate', 'ชุดอ่านป้ายทะเบียน', 16, () => this.once('plate', async () => {
+      const o = await this.ort(), buf = async u => { const r = await fetch(new URL(u, location.href)); if (!r.ok) throw new Error('load ' + u); return r.arrayBuffer() }, S = b => o.InferenceSession.create(b, { executionProviders: ['wasm'] });
+      const [a, b, d] = await Promise.all([buf(PLATE.find), buf(PLATE.read), fetch(new URL(PLATE.dict, location.href)).then(r => r.json())]); return { o, find: await S(a), read: await S(b), ch: ['', ...d, ' '] };
+    }));
+  },
+  /* รูปที่ครอปมาแค่ป้ายจนเต็มกรอบ โมเดลจะหาไม่เจอ จึงเติมขอบแล้วหาอีกรอบ เฉพาะรูปที่สัดส่วนเป็นแผ่นป้าย (ภาพกล้องไม่เข้าเงื่อนไข) */
+  async findPlates(c, im, conf = .3) {
+    const d = await this.scanPlates(c, im, conf), r = im.width / im.height; if (d.items.length || r < 1.9 || r > 3) return d;
+    const W = im.width * 2, H = im.height * 2, k = document.createElement('canvas'); k.width = W; k.height = H; const g = k.getContext('2d'); g.fillStyle = '#556'; g.fillRect(0, 0, W, H); g.drawImage(im, W / 4, H / 4); const e = await this.scanPlates(c, k, conf);
+    return { ...d, items: e.items.map(b => { const x = clamp(b.x - W / 4, 0, im.width), y = clamp(b.y - H / 4, 0, im.height); return { ...b, x, y, w: clamp(b.x + b.w - W / 4, 0, im.width) - x, h: clamp(b.y + b.h - H / 4, 0, im.height) - y } }).filter(b => b.w > 20 && b.h > 10) };
+  },
+  async scanPlates(c, im, conf) {
+    const K = await this.plateKit(c), N = 256, k = Math.min(N / im.width, N / im.height), w = Math.round(im.width * k), H = Math.round(im.height * k), ox = (N - w) >> 1, oy = (N - H) >> 1, cv = Img.make(N, N), g = Img.g(cv); g.fillStyle = '#727272'; g.fillRect(0, 0, N, N); g.drawImage(im, ox, oy, w, H);
+    const d = g.getImageData(0, 0, N, N).data, f = new Float32Array(3 * N * N), n = N * N; for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) f[q * n + i] = d[i * 4 + q] / 255;
+    const r = (await K.find.run({ images: new K.o.Tensor('float32', f, [1, 3, N, N]) })).output0, L = []; for (let i = 0; i < r.dims[0]; i++) { const v = r.data.slice(i * 7, i * 7 + 7); if (v[6] >= conf) L.push({ label: 'plate', th: 'ป้าย', score: v[6], x: (v[1] - ox) / k, y: (v[2] - oy) / k, w: (v[3] - v[1]) / k, h: (v[4] - v[2]) / k }) }
+    return { w: im.width, h: im.height, items: L.sort((a, b) => b.w * b.h - a.w * a.h) };
+  },
+  /* only = ยอมรับเฉพาะตัวอักษรที่มีบนป้ายไทย กันการอ่าน ท เป็น n */
+  async readLine(c, im, only) {
+    const K = await this.plateKit(c), w = clamp(Math.round(im.width * 48 / im.height), 32, 960), m = Img.copy(im, w, 48), d = Img.g(m).getImageData(0, 0, w, 48).data, n = w * 48, f = new Float32Array(3 * n); for (let i = 0; i < n; i++) for (let q = 0; q < 3; q++) f[q * n + i] = d[i * 4 + 2 - q] / 127.5 - 1;
+    const r = Object.values(await K.read.run({ x: new K.o.Tensor('float32', f, [1, 3, 48, w]) }))[0], [, T, C] = r.dims; const ok = only && (K.only ??= K.ch.map((x, j) => !j || /^[ก-ฮ0-9๐-๙]$/.test(x))); let s = '', last = 0, p = 0, k = 0; for (let t = 0; t < T; t++) { let b = 0, v = -1e9; for (let j = 0; j < C; j++) { if (ok && !ok[j]) continue; const x = r.data[t * C + j]; if (x > v) { v = x; b = j } } if (b && b !== last) { s += K.ch[b]; p += v; k++ } last = b } return { text: s, conf: k ? p / k : 0 };
+  },
+  async readThai(c, im) {
+    const w = im.width, h_ = im.height, cut = (a, b) => Img.crop(im, 0, h_ * a, w, h_ * (b - a)), moto = h_ / w > .68, A = await this.readLine(c, moto ? cut(0, .42) : cut(0, .66), this.strict !== false), B_ = await this.readLine(c, moto ? cut(.36, .64) : cut(.6, 1)), D = moto ? await this.readLine(c, cut(.56, 1), this.strict !== false) : null;
+    const t = (A.text + (D ? ' ' + D.text : '')).replace(/[๐-๙]/g, x => x.charCodeAt(0) - 3664).replace(/[^ก-ฮ0-9]/g, ''), m = /^(\d?[ก-ฮ]{2,3})(\d{1,4})$/.exec(t), q = B_.text.replace(/[^ก-ฮะ-์]/g, ''); let pv = '', best = .5; for (const p of PROV) { const d = this.lev(q, p) / Math.max(q.length, p.length, 1); if (d < best) { best = d; pv = p } }
+    return { no: m ? m[1] + ' ' + m[2] : '', pv, raw: `${A.text}${D ? ' / ' + D.text : ''} | ${B_.text}`, conf: Math.round(Math.min(A.conf, D ? D.conf : 1) * 100) };
+  },
+
   /* ---- โมเดล YOLO ของตัวเอง (ไฟล์ .onnx) ---- */
-  async yolo(c, im, file, names, conf, iou) {
-    const key = 'yolo:' + file, S = await this.need(c, key, 'โมเดล ' + file, 0, () => this.once(key, async () => {
+  async yolo(c, im, file, names, conf, iou, gpu) {
+    const key = 'yolo:' + file + (gpu ? ':gpu' : ''), S = await this.need(c, key, 'โมเดล ' + file, 0, () => this.once(key, async () => {
       const b = await DB.get('onnx:' + file); if (!b) throw new Error('ยังไม่มีไฟล์โมเดลในเครื่องนี้ กด “เลือกไฟล์ .onnx”');
-      const o = await this.ort(), s = await o.InferenceSession.create(b, { executionProviders: ['wasm'] });
+      const o = await (gpu ? this.ortGpu() : this.ort()), s = await o.InferenceSession.create(b, { executionProviders: [gpu ? 'webgpu' : 'wasm'] });
       const meta = s.inputMetadata?.[0]?.shape || s.inputMetadata?.[s.inputNames[0]]?.shape || []; return { o, s, size: Number(meta[2]) || 640, half: (s.inputMetadata?.[0]?.type || '') === 'float16' };
     }));
     const N = S.size, k = Math.min(N / im.width, N / im.height), ox = (N - im.width * k) / 2, oy = (N - im.height * k) / 2, cv = Img.make(N, N), g = Img.g(cv);
@@ -169,23 +205,12 @@ const AI = {
   /* ---- อ่านข้อความ / ป้ายทะเบียน / QR ---- */
   async ocr(c, im, mode) {
     const W = await this.need(c, 'tess', 'ตัวอ่านข้อความไทย-อังกฤษ', 12, () => this.tess()); c.say('กำลังอ่าน...', 'wait');
-    const k = clamp((mode === 'plate' || mode === 'top' ? 900 : mode === 'line' ? 1000 : 1400) / im.width, .5, 4); let s = Img.copy(im, im.width * k, im.height * k);
+    const k = clamp((mode === 'line' ? 1000 : 1400) / im.width, .5, 4); let s = Img.copy(im, im.width * k, im.height * k);
     if (mode !== 'raw') s = Img.px(s, (d, w, h) => { const H = new Uint32Array(256); for (let i = 0; i < d.length; i += 4) { const y = d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114 | 0; d[i] = y; H[y]++ } let lo = 0, hi = 255, a = 0; const n = w * h; while (a < n * .03) a += H[lo++]; a = 0; while (a < n * .1) a += H[hi--]; const z = 255 / Math.max(20, hi - lo); for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = clamp((d[i] - lo) * z, 0, 255) });
-    await W.setParameters({ tessedit_pageseg_mode: mode === 'line' || mode === 'top' ? '7' : mode === 'plate' ? '6' : '3' });
+    await W.setParameters({ tessedit_pageseg_mode: mode === 'line' ? '7' : '3' });
     const r = (await W.recognize(s)).data; return { text: r.text.trim(), conf: Math.round(r.confidence) };
   },
-  /* ป้ายไทยมีสองบรรทัด: เลขทะเบียนอยู่บน จังหวัดอยู่ล่าง อ่านแยกกันแม่นกว่า */
-  async readPlate(c, im) {
-    const w = im.width, h = im.height, part = (y0, y1) => Img.crop(im, w * .04, h * y0, w * .92, h * (y1 - y0));
-    if (w / h > 3.2) { const r = await this.ocr(c, im, 'plate'); return this.plate(r.text) }
-    const a = await this.ocr(c, part(.05, .62), 'top'), b = await this.ocr(c, part(.58, .95), 'line'); return { ...this.plate(a.text + '\n' + b.text), raw: a.text + ' | ' + b.text };
-  },
   lev(a, b) { let p = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const q = [i]; for (let j = 1; j <= b.length; j++)q[j] = Math.min(p[j] + 1, q[j - 1] + 1, p[j - 1] + (a[i - 1] !== b[j - 1])); p = q } return p[b.length] },
-  plate(t) {
-    const L = t.replace(/[๐-๙]/g, x => x.charCodeAt(0) - 3664).split(/\n/).map(s => s.trim().replace(/^[ไใlI|!](?=[ก-ฮ]{2}\s*\d)/, '1').replace(/[^ก-ฮ0-9ะ-์]/g, '')).filter(Boolean); let no = '', pv = '', best = .5;
-    for (const s of L) { const m = s.match(/(\d?[ก-ฮ]{1,3})[^0-9]{0,2}(\d{1,4})/); if (m && !no) no = m[1] + ' ' + m[2]; for (const p of PROV) { const d = this.lev(s, p) / Math.max(s.length, p.length); if (d < best) { best = d; pv = p } } }
-    return { no, pv };
-  },
   async qr(im) { await this.script(LIB.jsqr); const s = im.width > 800 ? Img.fit(im, im.width, im.height, 800) : im, d = Img.g(s).getImageData(0, 0, s.width, s.height), r = jsQR(d.data, s.width, s.height); if (!r) return null; const k = im.width / s.width, L = r.location, P = [L.topLeftCorner, L.topRightCorner, L.bottomRightCorner, L.bottomLeftCorner].map(p => [p.x * k, p.y * k]); return { text: r.data, pts: P } },
 
   /* ---- เสียง ---- */
