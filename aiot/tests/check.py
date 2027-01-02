@@ -49,5 +49,6 @@ with sync_playwright() as p:
         try: g.wait_for_function("K.got('bin',s=>s.v!==undefined)&&K.n('bout').some(n=>n.s.msg==='เปิด')", timeout=45000); ok = True
         except Exception: ok = False
         check('ค่าเซนเซอร์เข้าผัง และผังสั่งอุปกรณ์ได้', ok, g.evaluate("Flow.nodes.map(n=>n.s.msg)"))
+    g.click('#b-home'); g.wait_for_timeout(2500); check('มีปุ่มกลับหน้า Maker Lab', g.url.split('#')[0] == BASE and g.evaluate("!!document.getElementById('mq1')"), g.url)
     check('AIoT Lab ไม่มี error', not g.err, g.err[:3]); b.close()
 print('\nผ่านทุกข้อ' if not bad else f'\nมี {len(bad)} ข้อที่ต้องแก้ก่อนขึ้นเว็บ'); sys.exit(bool(bad))
