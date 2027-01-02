@@ -77,7 +77,7 @@ dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding
 <div id="sp2" class="spl h" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="ปรับความสูงช่องผลลัพธ์" title="ลากเพื่อปรับขนาด ดับเบิลคลิกเพื่อคืนค่าเดิม"></div><div id="out"><div class="bar"><b>ผลลัพธ์</b><button id="ts" aria-pressed="true">Serial</button><button id="tp" aria-pressed="false">กราฟ</button><button id="ti" aria-pressed="false">IoT</button><button id="tw" aria-pressed="false">เว็บ</button><button id="tb" aria-pressed="false">Bluetooth</button><button id="tu" aria-pressed="false">USB</button><button id="clr">ล้าง</button></div><div id="msg" role="status"></div><pre id="ser" tabindex="0"></pre><svg id="plt" hidden></svg><div id="iot" hidden><div id="ist"></div><div id="mqb"><div class="mqt"><button id="mq0" aria-pressed="true">จำลองในหน้านี้</button><button id="mq1" aria-pressed="false">MQTT จริง</button></div><details id="mqx" hidden open><summary id="mqs" role="status"></summary><div class="mqf"><label>broker<select id="mqh"></select></label><label>รหัสกลุ่ม<input id="mqg" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button id="mqa" class="pri">ใส่รหัสกลุ่มในโค้ด</button></div><p id="mqw"></p><p>broker สาธารณะ คนอื่นอ่านและส่งข้อความได้ ห้ามส่งชื่อ รหัสผ่าน หรือข้อมูลส่วนตัว และห้ามใช้สั่งอุปกรณ์ไฟบ้าน</p></details></div><div id="ws"></div><div id="tps"></div><form id="iaf"><input id="itp" placeholder="หัวข้อ เช่น ben2/room1/light" aria-label="หัวข้อ MQTT" autocomplete="off"><input id="imsg" placeholder="ข้อความ" aria-label="ข้อความ MQTT" autocomplete="off"><button>ส่ง</button><button type="button" data-w="sw">+ สวิตช์</button><button type="button" data-w="sl">+ แถบเลื่อน</button></form></div><div id="web" hidden><form id="wf"><span>http://192.168.1.50</span><input id="wu" value="/" aria-label="ที่อยู่หน้าเว็บของบอร์ด" autocomplete="off"><button>เปิด</button></form><iframe id="wi" sandbox="allow-scripts" title="หน้าเว็บจากบอร์ด"></iframe></div><div id="bt" hidden><pre id="bl"></pre><form id="bf"><input id="bi" placeholder="ส่งจากมือถือไปบอร์ด" aria-label="ส่งข้อความ Bluetooth" autocomplete="off"><button>ส่ง</button></form></div><div id="usb" hidden><div id="uk"></div><div id="us"><pre id="ux" aria-label="ข้อความที่พิมพ์"></pre><i id="um" aria-hidden="true"></i></div></div><form id="sf"><input id="si" placeholder="ส่งข้อความเข้า Serial" aria-label="ส่งข้อความเข้า Serial" autocomplete="off"><button>ส่ง</button></form></div>
 </section></main>
 <section id="mk" hidden aria-label="โหมดงานช่าง"></section>
-<dialog id="dl"><h2>บทเรียน<button data-x>ปิด</button></h2><div class="sg" id="llt" role="group" aria-label="กลุ่มบทเรียน"><button data-g="a">บทเรียน 54 บท</button><button data-g="e">ใบงาน ว30282</button><button data-g="s">ใบงาน ST-LAB</button><button data-g="t">งานที่ครูสั่ง</button></div><div id="llq" hidden><label>ห้อง <select id="llr"></select></label></div><div id="ll"></div></dialog>
+<dialog id="dl"><h2>บทเรียน<button data-x>ปิด</button></h2><div class="sg" id="llt" role="group" aria-label="กลุ่มบทเรียน"><button data-g="a">บทเรียน 54 บท</button><button data-g="m">ใบงาน ว30294</button><button data-g="e">ใบงาน ว30282</button><button data-g="s">ใบงาน ST-LAB</button><button data-g="t">งานที่ครูสั่ง</button></div><div id="llq" hidden><label>ห้อง <select id="llr"></select></label></div><div id="ll"></div></dialog>
 <dialog id="ds"><h2>บันทึกและเปิดโครงงาน<button data-x>ปิด</button></h2><div class="pad">
 <label>ชื่อโครงงาน / ชื่อ-เลขที่<input type="text" id="pn" maxlength="80"></label>
 <div class="row"><button id="cpp">คัดลอกรหัสโครงงาน</button><button id="dlf">ดาวน์โหลดไฟล์</button><button id="cpl">คัดลอกลิงก์ส่งงาน</button><button id="svg">ดาวน์โหลดภาพวงจร (SVG)</button></div>
@@ -99,8 +99,9 @@ dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);padding
 <details><summary>สำหรับครู</summary><label>รหัสครู<input id="ctk" type="password" autocomplete="off"></label><label>ชื่อที่แสดง<input id="ctn" maxlength="40" placeholder="ครูนิว"></label><label>ชื่อห้องใหม่<input id="ctt" maxlength="60" placeholder="ม.4/1 หุ่นยนต์"></label><div class="row"><button id="cto" type="button">สร้างห้อง</button><button id="ctb" type="button">ดูห้องทั้งหมด</button></div><p id="ct" role="status"></p><div id="ctl"></div></details></div>
 <div id="ch1" hidden><div class="chr"><span><b id="cht"></b><small id="chc"></small></span><button id="chq">ออก</button></div><div id="chtb" class="row" hidden><button id="chp">พักแชท</button></div><div id="chl" role="log" aria-live="polite"></div><p id="chs" class="mt"></p><p id="che" role="status"></p><form id="chf"><input id="chi" maxlength="400" placeholder="พิมพ์ข้อความ" aria-label="ข้อความ" autocomplete="off"><button id="chgo" class="pri">ส่ง</button></form><button id="cha" type="button">แนบวงจรของฉัน</button></div></aside>
 <dialog id="dg"><h2><span id="gt"></span><button data-x>ปิด</button></h2><div class="pad" id="gb"></div></dialog>
-<dialog id="dt"><h2><span>หน้าครู</span><button data-x>ปิด</button></h2><div class="pad"><div class="row" style="align-items:end"><label>ห้อง<select id="tr"></select></label><label>รหัสครู<input id="tk" type="password" autocomplete="off"></label><button id="tl" class="pri">ดูคะแนน</button><button id="tre" disabled>ตรวจซ้ำทั้งห้อง</button><button id="tcp" disabled>คัดลอกตาราง</button></div><p id="tm" role="status"></p><div class="sg" id="tgs" role="group" aria-label="กลุ่มคะแนน"><button data-g="a" aria-pressed="true">บทเรียน</button><button data-g="e" aria-pressed="false">ว30282</button><button data-g="s" aria-pressed="false">ST-LAB</button><button data-g="t" aria-pressed="false">งานที่ครูสั่ง</button></div><div class="scroll" id="tt"></div><section id="tsk"><div class="row"><h3>ภารกิจของครู</h3><button id="tnew" class="pri">สร้างภารกิจ</button></div><div id="tsl"><p>ใส่รหัสครูแล้วกดดูคะแนน จะเห็นภารกิจที่สร้างไว้</p></div></section><details id="gu" hidden><summary id="gus">คำขอใช้ Gmail</summary><div id="gul"></div><form id="guf" class="row"><input id="gue" type="email" placeholder="เพิ่ม Gmail ที่อนุญาต" aria-label="อีเมล" autocomplete="off"><button>อนุญาต</button></form></details></div></dialog>
+<dialog id="dt"><h2><span>หน้าครู</span><button data-x>ปิด</button></h2><div class="pad"><div class="row" style="align-items:end"><label>ห้อง<select id="tr"></select></label><label>รหัสครู<input id="tk" type="password" autocomplete="off"></label><button id="tl" class="pri">ดูคะแนน</button><button id="tre" disabled>ตรวจซ้ำทั้งห้อง</button><button id="tcp" disabled>คัดลอกตาราง</button></div><p id="tm" role="status"></p><div class="sg" id="tgs" role="group" aria-label="กลุ่มคะแนน"><button data-g="a" aria-pressed="true">บทเรียน</button><button data-g="m" aria-pressed="false">ว30294</button><button data-g="e" aria-pressed="false">ว30282</button><button data-g="s" aria-pressed="false">ST-LAB</button><button data-g="t" aria-pressed="false">งานที่ครูสั่ง</button></div><div class="scroll" id="tt"></div><section id="tsk"><div class="row"><h3>ภารกิจของครู</h3><button id="tnew" class="pri">สร้างภารกิจ</button></div><div id="tsl"><p>ใส่รหัสครูแล้วกดดูคะแนน จะเห็นภารกิจที่สร้างไว้</p></div></section><details id="gu" hidden><summary id="gus">คำขอใช้ Gmail</summary><div id="gul"></div><form id="guf" class="row"><input id="gue" type="email" placeholder="เพิ่ม Gmail ที่อนุญาต" aria-label="อีเมล" autocomplete="off"><button>อนุญาต</button></form></details></div></dialog>
 <style>:root{--stop:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10H7z' fill='%23000'/%3E%3C/svg%3E");--dn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");--mag:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='6' stroke='%237885a8'/%3E%3Cpath d='M16 16l4 4' stroke='%237885a8'/%3E%3C/svg%3E")}.i-sim{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h5l3 10h8M4 17h4M16 7h4'/%3E%3C/svg%3E")}.i-cad{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'/%3E%3C/svg%3E")}.i-pcb{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h16v16H4zM8 8v4l4 4h4M16 8h-4'/%3E%3C/svg%3E")}.i-cam{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v9M9 3h6M12 16v.01M8.5 19.5l-2 1.5M15.5 19.5l2 1.5M4 15h3M17 15h3'/%3E%3C/svg%3E")}.i-run{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 5l11 7-11 7z' fill='%23000'/%3E%3C/svg%3E")}.i-vw{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v14H4zM12 5v14'/%3E%3C/svg%3E")}.i-les{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5c3-1 6-.5 8 1 2-1.500 5-2 8-1v13c-3-1-6-.5-8 1-2-1.500-5-2-8-1zM12 6v13'/%3E%3C/svg%3E")}.i-sav{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z'/%3E%3C/svg%3E")}.i-chb{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H10l-5 4v-4H4z'/%3E%3C/svg%3E")}.i-und{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7L4 12l5 5M4 12h10a5 5 0 0 1 5 5v1'/%3E%3C/svg%3E")}.i-zo{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E")}.i-zi{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E")}.i-zf{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M9 9h6v6H9z'/%3E%3C/svg%3E")}.i-fl{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6'/%3E%3C/svg%3E")}
+#nc{width:100%;height:min(52vh,460px);font:14px/1.5 'IBM Plex Mono',monospace;tab-size:2;white-space:pre;overflow:auto;resize:vertical;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px}#ncm.bd{color:var(--red)}
 /* ===== หน้าตา: โต๊ะช่าง แผ่นรองตัดสีอ่อน กรอบกรมท่า เหลืองใช้กับปุ่มรันและของที่กำลังทำงานเท่านั้น ===== */
 :root{--navy:#0d1f66;--night:#081240;--bg:light-dark(#ffffff,#111b3d);--ink:light-dark(#101935,#e9eeff);--mute:light-dark(#56617f,#a5b2d6);--line:light-dark(#dbe2f1,#2a3765);--soft:light-dark(#eef1fa,#0d1634);--blue:light-dark(#0d1f66,#0a1444);--link:light-dark(#1f46c9,#9dbbff);--y:#ffc917;--mat:light-dark(#f7f9fe,#0b1330);--g1:light-dark(#e6ebf7,#141f47);--g2:light-dark(#cfd9ef,#202e63);--tile:light-dark(#f3f6fd,#172251);--sh:0 1px 2px light-dark(#0d1f661f,#0006),0 6px 20px light-dark(#0d1f661a,#0006)}
 button{border-radius:9px}button,.ic::before{transition:background-color .12s,border-color .12s}
@@ -165,6 +166,8 @@ dialog{border-radius:16px;box-shadow:0 20px 60px #0008}dialog h2{background:var(
 .ow input{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 10px;font-size:16px;box-sizing:border-box}
 
 #ll .lu{grid-column:1/-1;margin:14px 0 2px;padding:0 12px;font-size:17px;color:var(--link)}
+
+#ll.ws button{grid-template-columns:3.3em 1fr}#ll.ws small{color:var(--link);font-size:13px}
 </style>
 <dialog id="dm"><h2><span id="bdh">สร้างภารกิจ</span><button data-x>ปิด</button></h2><div class="pad">
 <p>ต่อวงจรและเขียนโค้ดเฉลยไว้ในหน้าหลักก่อน แล้วกำหนดว่าจะตรวจอะไร นักเรียนจะเห็นเฉพาะจุดเริ่มที่เลือกไว้ ไม่เห็นเฉลย ปิดหน้าต่างไปแก้วงจรแล้วกลับมาได้ ข้อมูลที่กรอกไม่หาย</p>
@@ -256,12 +259,13 @@ function lex(src){
       let lv=0,args=[[]];a++;for(;a<toks.length;a++){const x=toks[a];if(x.k==='op'&&'([{'.includes(x.v)){if(lv++)args.at(-1).push(x);continue}if(x.k==='op'&&')]}'.includes(x.v)){if(!--lv)break;args.at(-1).push(x);continue}if(x.v===','&&x.k==='op'&&lv===1){args.push([]);continue}args.at(-1).push(x)}
       const body=[];for(const x of d.body){const p=x.k==='id'?d.params.indexOf(x.v):-1;if(p>=0)body.push(...(args[p]||[]));else body.push({...x,line:t.line})}
       out.push(...expand(body,depth+1,b2))}return out}
+  const gap=T.find(t=>t.k==='id'&&/^_{3,}$/.test(t.v));if(gap)throw new CErr('ยังเติมช่องว่าง ______ ไม่ครบ ให้แทนที่ด้วยค่าที่ถูกต้อง',gap.line);
   const R=expand(T,0,new Set());R.push({k:'eof',v:'จบไฟล์',line});return{toks:R,incs}
 }
 /* ---------- แยกโครงสร้าง ---------- */
-const HEADERS={'Wire.h':1,'Arduino.h':1,'DHT.h':1,'ESP32Servo.h':1,'Adafruit_GFX.h':1,'Adafruit_SSD1306.h':1,'LiquidCrystal_I2C.h':1,'Adafruit_MPU6050.h':1,'Adafruit_Sensor.h':1,'SPI.h':1,'math.h':1,'string.h':1,'stdio.h':1,'stdint.h':1,'stdlib.h':1,'WiFi.h':1,'PubSubClient.h':1,'Servo.h':1,'Keypad.h':1,'Adafruit_NeoPixel.h':1,'TM1637Display.h':1,'OneWire.h':1,'DallasTemperature.h':1,'WebServer.h':1,'ESP8266WiFi.h':1,'ESP8266WebServer.h':1,'BluetoothSerial.h':1,'Preferences.h':1,'EEPROM.h':1,'IRremote.h':1,'IRremote.hpp':1,'RTClib.h':1,'Stepper.h':1,'Adafruit_BMP280.h':1,'HX711.h':1,'WiFiS3.h':1,'Arduino_LED_Matrix.h':1,'Keyboard.h':1,'Mouse.h':1,'SD.h':1,'FS.h':1,'virtuabotixRTC.h':1,'BH1750.h':1,'LedControl.h':1,'ModbusMaster.h':1,'HardwareSerial.h':1};
+const HEADERS={'Wire.h':1,'Arduino.h':1,'DHT.h':1,'ESP32Servo.h':1,'Adafruit_GFX.h':1,'Adafruit_SSD1306.h':1,'LiquidCrystal_I2C.h':1,'Adafruit_MPU6050.h':1,'Adafruit_Sensor.h':1,'SPI.h':1,'math.h':1,'string.h':1,'stdio.h':1,'stdint.h':1,'stdlib.h':1,'WiFi.h':1,'PubSubClient.h':1,'Servo.h':1,'Keypad.h':1,'Adafruit_NeoPixel.h':1,'TM1637Display.h':1,'OneWire.h':1,'DallasTemperature.h':1,'WebServer.h':1,'ESP8266WiFi.h':1,'ESP8266WebServer.h':1,'BluetoothSerial.h':1,'Preferences.h':1,'EEPROM.h':1,'IRremote.h':1,'IRremote.hpp':1,'RTClib.h':1,'Stepper.h':1,'Adafruit_BMP280.h':1,'HX711.h':1,'WiFiS3.h':1,'Arduino_LED_Matrix.h':1,'Keyboard.h':1,'Mouse.h':1,'SD.h':1,'FS.h':1,'virtuabotixRTC.h':1,'BH1750.h':1,'LedControl.h':1,'ModbusMaster.h':1,'HardwareSerial.h':1,'SoftwareSerial.h':1,'ThreeWire.h':1,'RtcDS1302.h':1,'esp_sleep.h':1};
 const ESPH={'WiFi.h':'esp32','WebServer.h':'esp32','BluetoothSerial.h':'esp32','Preferences.h':'esp32','ESP32Servo.h':'esp32','ESP8266WiFi.h':'e8','ESP8266WebServer.h':'e8'};
-const NEEDS={LedControl:['LedControl.h'],ModbusMaster:['ModbusMaster.h'],BH1750:['BH1750.h'],SDClass:['SD.h'],File:['SD.h'],SPIClass:['SPI.h'],IRsendClass:['IRremote.h','IRremote.hpp'],virtuabotixRTC:['virtuabotixRTC.h'],TwoWire:['Wire.h','Adafruit_SSD1306.h','LiquidCrystal_I2C.h','Adafruit_MPU6050.h','RTClib.h','Adafruit_BMP280.h'],WebServer:['WebServer.h'],ESP8266WebServer:['ESP8266WebServer.h'],BluetoothSerial:['BluetoothSerial.h'],Preferences:['Preferences.h'],EEPROMClass:['EEPROM.h'],IRrecvClass:['IRremote.h','IRremote.hpp'],RTC_DS3231:['RTClib.h'],DateTime:['RTClib.h'],Stepper:['Stepper.h'],Adafruit_BMP280:['Adafruit_BMP280.h'],HX711:['HX711.h'],DHT:['DHT.h'],Servo:['ESP32Servo.h','Servo.h'],Keypad:['Keypad.h'],Adafruit_NeoPixel:['Adafruit_NeoPixel.h'],TM1637Display:['TM1637Display.h'],OneWire:['OneWire.h'],DallasTemperature:['DallasTemperature.h'],LiquidCrystal_I2C:['LiquidCrystal_I2C.h'],Adafruit_SSD1306:['Adafruit_SSD1306.h'],Adafruit_MPU6050:['Adafruit_MPU6050.h'],KeyboardClass:['Keyboard.h'],MouseClass:['Mouse.h'],ArduinoLEDMatrix:['Arduino_LED_Matrix.h'],WiFiClass:['WiFiS3.h','WiFi.h','ESP8266WiFi.h'],WiFiClient:['WiFiS3.h','WiFi.h','ESP8266WiFi.h'],PubSubClient:['PubSubClient.h']};
+const NEEDS={SoftwareSerial:['SoftwareSerial.h'],ThreeWire:['ThreeWire.h'],RtcDS1302:['RtcDS1302.h'],RtcDateTime:['RtcDS1302.h'],LedControl:['LedControl.h'],ModbusMaster:['ModbusMaster.h'],BH1750:['BH1750.h'],SDClass:['SD.h'],File:['SD.h'],SPIClass:['SPI.h'],IRsendClass:['IRremote.h','IRremote.hpp'],virtuabotixRTC:['virtuabotixRTC.h'],TwoWire:['Wire.h','Adafruit_SSD1306.h','LiquidCrystal_I2C.h','Adafruit_MPU6050.h','RTClib.h','Adafruit_BMP280.h'],WebServer:['WebServer.h'],ESP8266WebServer:['ESP8266WebServer.h'],BluetoothSerial:['BluetoothSerial.h'],Preferences:['Preferences.h'],EEPROMClass:['EEPROM.h'],IRrecvClass:['IRremote.h','IRremote.hpp'],RTC_DS3231:['RTClib.h'],DateTime:['RTClib.h'],Stepper:['Stepper.h'],Adafruit_BMP280:['Adafruit_BMP280.h'],HX711:['HX711.h'],DHT:['DHT.h'],Servo:['ESP32Servo.h','Servo.h'],Keypad:['Keypad.h'],Adafruit_NeoPixel:['Adafruit_NeoPixel.h'],TM1637Display:['TM1637Display.h'],OneWire:['OneWire.h'],DallasTemperature:['DallasTemperature.h'],LiquidCrystal_I2C:['LiquidCrystal_I2C.h'],Adafruit_SSD1306:['Adafruit_SSD1306.h'],Adafruit_MPU6050:['Adafruit_MPU6050.h'],KeyboardClass:['Keyboard.h'],MouseClass:['Mouse.h'],ArduinoLEDMatrix:['Arduino_LED_Matrix.h'],WiFiClass:['WiFiS3.h','WiFi.h','ESP8266WiFi.h'],WiFiClient:['WiFiS3.h','WiFi.h','ESP8266WiFi.h'],PubSubClient:['PubSubClient.h']};
 const KW=new Set(['if','else','for','while','do','switch','case','default','break','continue','return','struct','enum','const','static','class','template','typedef','namespace','goto','try','catch','new','delete','sizeof','volatile','unsigned','signed','using']);
 function parse(src){
   const {toks,incs}=lex(src);let p=0;const structs={},enums={},enumT=new Set();
@@ -274,11 +278,11 @@ function parse(src){
     if(pk().k==='eof'&&v==='}')throw new CErr('ปีกกา { } ไม่ครบคู่ ขาด } ปิดท้าย',pr.line);
     throw new CErr(`ตรงนี้ควรเป็น “${v}” แต่พบ “${show(pk())}”`,pk().line)}
   function id(what='ชื่อ'){const t=pk();if(t.k!=='id'||KW.has(t.v))throw new CErr(`ตรงนี้ต้องเป็น${what} แต่พบ “${show(t)}”`,t.line);return nx().v}
-  const isT=(o=0)=>{const t=pk(o);return t.k==='id'&&(/^(const|static|volatile|unsigned|signed|struct|enum|constexpr|inline)$/.test(t.v)||BASET.hasOwnProperty(t.v)||structs.hasOwnProperty(t.v)||BSTRUCT.hasOwnProperty(t.v)||enumT.has(t.v)||CLASSES.hasOwnProperty(t.v)||t.v==='hw_timer_t')};
-  function type(){let st=false,cn=false,un=false,b=null;const l=pk().line;
+  const isT=(o=0)=>{const t=pk(o);return t.k==='id'&&(/^(const|static|volatile|unsigned|signed|struct|enum|constexpr|inline|RTC_DATA_ATTR)$/.test(t.v)||BASET.hasOwnProperty(t.v)||structs.hasOwnProperty(t.v)||BSTRUCT.hasOwnProperty(t.v)||enumT.has(t.v)||CLASSES.hasOwnProperty(t.v)||t.v==='hw_timer_t')};
+  function type(){let rt=false,st=false,cn=false,un=false,b=null;const l=pk().line;
     for(;;){const t=pk();if(t.k!=='id')break;
       if(/^(const|constexpr)$/.test(t.v)){cn=true;nx()}else if(t.v==='static'){st=true;nx()}else if(/^(volatile|inline|signed|struct|enum)$/.test(t.v)){nx();if(t.v==='signed'&&!b)b='i32'}
-      else if(t.v==='IRAM_ATTR'||t.v==='ICACHE_RAM_ATTR')nx();
+      else if(t.v==='IRAM_ATTR'||t.v==='ICACHE_RAM_ATTR')nx();else if(t.v==='RTC_DATA_ATTR'){rt=true;nx()}
       else if(t.v==='unsigned'){un=true;nx();b=b||'?'}
       else if(t.v==='int'&&b!==null&&b!=='?')nx();
       else if((b===null||((b==='i32'||b==='?')&&/^(int|long|short|char|double)$/.test(t.v)))&&isT()){
@@ -291,7 +295,7 @@ function parse(src){
     let ptr=0;while(acc('*')){ptr++;while(acc('const'));}
     if(ptr){b=b==='char'?'cstr':b==='hw_timer_t'||CLASSES[b]?b:'P:'+b}
     while(is('IRAM_ATTR'))nx();
-    return{t:b,st,cn}}
+    if(b==='RtcDS1302'&&acc('<')){id();ex('>')}return{t:b,st,cn,rt}}
   /* นิพจน์ */
   const PREC={'||':1,'&&':2,'|':3,'^':4,'&':5,'==':6,'!=':6,'<':7,'>':7,'<=':7,'>=':7,'<<':8,'>>':8,'+':9,'-':9,'*':10,'/':10,'%':10};
   function expr(){let e=assign();while(is(',')&&!expr.noComma){nx();e={k:'comma',a:e,b:assign(),line:pk().line}}return e}
@@ -318,14 +322,14 @@ function parse(src){
       if((BASET[t.v]||t.v==='unsigned')&&is('(')){nx();const a=args();return{k:'cast',t:t.v==='unsigned'?'u32':bt(t.v),a:a[0]||{k:'str',v:'',line:t.line},x:a[1],line:t.line}}
       if(KW.has(t.v))throw new CErr(t.v==='new'||t.v==='delete'?'ตัวจำลองยังไม่รองรับ '+t.v:`คำว่า “${t.v}” วางผิดตำแหน่ง`,t.line);
       return{k:'id',v:t.v,line:t.line}}
-    if(t.v==='[')throw new CErr('ตัวจำลองยังไม่รองรับ lambda [ ]{ } ให้แยกเป็นฟังก์ชันแทน',t.line);
+    if(t.v==='['){while(is('&')||is('=')||is(',')||is('this'))nx();if(!is(']'))throw new CErr('ฟังก์ชันในบรรทัดใช้ได้แบบ [](){ ... } และใช้ตัวแปรส่วนกลางเท่านั้น',t.line);nx();const ps=[];if(acc('(')){if(!is(')'))do{const pt=type(),rf=!!acc('&');ps.push({n:id(),t:pt.t,rf,df:null})}while(acc(','));ex(')')}let ret='void';if(is('-')&&is('>',1)){nx();nx();ret=type().t}else if(acc('->'))ret=type().t;if(!is('{'))ex('{');const n='ฟังก์ชันบรรทัด '+t.line+' ตัวที่ '+Object.keys(funcs).length;funcs[n]={n,ret,ps,line:t.line,lam:1};funcs[n].body=stmt();return{k:'id',v:n,line:t.line}}
     throw new CErr(t.k==='eof'?'โค้ดจบก่อนที่คำสั่งจะสมบูรณ์':`พบ “${show(t)}” ผิดตำแหน่ง`,t.line)}
   function init(){const l=ex('{').line,v=[];while(!is('}')){v.push(is('{')?init():assign());if(!acc(','))break}ex('}');return{k:'init',v,line:l}}
   function declr(ty,first){const out=[];let name=first,line=pk().line;for(;;){line=toks[p-1].line;let t=ty.t,dims=[],iv=null,ctor=null;
       while(acc('[')){dims.push(is(']')?null:expr());ex(']')}
       while(is('PROGMEM'))nx();
       if(acc('='))iv=is('{')?init():assign();else if(is('{'))iv=init();else if(is('(')&&!dims.length){nx();ctor=args()}
-      out.push({k:'var',n:name,t,dims,iv,ctor,st:ty.st,cn:ty.cn,line});if(!acc(','))break;
+      out.push({k:'var',n:name,t,dims,iv,ctor,st:ty.st,cn:ty.cn,rt:ty.rt,line});if(!acc(','))break;
       while(acc('*'));name=id('ชื่อตัวแปร')}
     return out}
   function structDef(){const l=nx().line,n=id('ชื่อ struct');structs[n]=structs[n]||{fields:[]};ex('{');while(!is('}')){if(!isT())throw new CErr('ภายใน struct ใช้ได้เฉพาะการประกาศตัวแปร',pk().line);const ty=type();structs[n].fields.push(...declr(ty,id('ชื่อตัวแปร')));if(is('{'))throw new CErr('ตัวจำลองยังไม่รองรับฟังก์ชันใน struct',pk().line);ex(';')}ex('}');return{n,l}}
@@ -367,7 +371,7 @@ function parse(src){
 }
 /* ---------- แปลเป็นคำสั่งของเครื่องเสมือน ---------- */
 function compile(src,board){TB=board||BOARDS.esp32;
-  const ast=parse(src),code=[],lines=[],G=new Map();let gN=0,cur=null,line=1,scopes=[],loops=[];
+  const ast=parse(src),code=[],lines=[],G=new Map();const rtc=[];let gN=0,cur=null,line=1,scopes=[],loops=[];
   const emit=f=>{code.push(f);lines.push(line);return code.length-1};
   const err=(m,l)=>{throw new CErr(m,l||line)};
   const structOf=t=>ast.structs[t]||BSTRUCT[t];
@@ -416,6 +420,7 @@ function compile(src,board){TB=board||BOARDS.esp32;
       if(/^(==|!=|<|>|<=|>=)$/.test(op)){if(NUMT.has(a)||NUMT.has(b))err('เปรียบเทียบข้อความกับตัวเลขไม่ได้',l);const f={'==':(x,y)=>x===y,'!=':(x,y)=>x!==y,'<':(x,y)=>x<y,'>':(x,y)=>x>y,'<=':(x,y)=>x<=y,'>=':(x,y)=>x>=y}[op];emit(m=>{const y=toStr(m.S.pop(),b),x=toStr(m.S.pop(),a);m.S.push(f(x,y)?1:0)});return'bool'}
       err(`ใช้ ${op} กับข้อความไม่ได้`,l)}
     if(a==='cstr'||b==='cstr')err(`ต่อข้อความด้วย ${op} โดยตรงไม่ได้ ให้ครอบด้วย String("...") ก่อน`,l);
+    if(a==='RtcDateTime'&&b===a&&/^(==|!=|<|>|<=|>=)$/.test(op)){const f={'==':(x,y)=>x===y,'!=':(x,y)=>x!==y,'<':(x,y)=>x<y,'>':(x,y)=>x>y,'<=':(x,y)=>x<=y,'>=':(x,y)=>x>=y}[op];emit(m=>{const y=Math.floor(m.S.pop().ms/1e3),x=Math.floor(m.S.pop().ms/1e3);m.S.push(+f(x,y))});return'bool'}
     if(a==='null'||b==='null'){emit(m=>{const y=m.S.pop()||null,x=m.S.pop()||null;m.S.push(+(op==='=='?x===y:x!==y))});return'bool'}
     if(!NUMT.has(a)||!NUMT.has(b)){if(a==='void'||b==='void')err('ฟังก์ชันนี้ไม่ได้คืนค่า จึงนำไปคำนวณไม่ได้',l);err(`ใช้ ${op} กับ ${tn(NUMT.has(a)?b:a)} ไม่ได้`,l)}
     const t=/^(<<|>>)$/.test(op)?(a==='u32'?'u32':a==='i64'?'i64':SI(a,a)):a==='f'||b==='f'?'f':a==='i64'||b==='i64'?'i64':a==='u32'||b==='u32'?'u32':SI(a,b);
@@ -508,7 +513,7 @@ function compile(src,board){TB=board||BOARDS.esp32;
     if(iv){if(t==='auto'){t=ex(iv)}else exS(iv,t)}else{const z=zero(t);emit(m=>{m.S.push(z())})}
     bind(d,t,global,d.cn&&iv?cval(iv):undefined)}
   function bind(d,t,global,cv){const v={t,cn:d.cn};if(cv!==undefined&&cv!==null)v.cv=NUMT.has(t)?WRAP[t](cv):cv;
-    if(global){if(G.has(d.n))err(`ประกาศตัวแปร “${d.n}” ซ้ำ`,d.line);v.g=true;v.s=gN++;G.set(d.n,v);const s=v.s;emit(m=>{m.G[s]=m.S.pop()})}
+    if(global){if(G.has(d.n))err(`ประกาศตัวแปร “${d.n}” ซ้ำ`,d.line);v.g=true;v.s=gN++;G.set(d.n,v);const s=v.s;if(d.rt){rtc.push([d.n,s]);emit(m=>{const x=m.S.pop(),k=m.hw.rtcM;m.G[s]=k&&d.n in k?k[d.n]:x})}else emit(m=>{m.G[s]=m.S.pop()})}
     else{const sc=scopes.at(-1);if(sc.has(d.n))err(`ประกาศตัวแปร “${d.n}” ซ้ำในบล็อกเดียวกัน`,d.line);v.s=cur.nl++;sc.set(d.n,v);const s=v.s;emit(m=>{m.L[s]=m.S.pop()})}}
   function st(s){line=s.line||line;switch(s.k){
     case'blk':scopes.push(new Map());s.b.forEach(st);scopes.pop();return;
@@ -534,7 +539,7 @@ function compile(src,board){TB=board||BOARDS.esp32;
   cs('setup');const lp=code.length;cs('loop');emit(m=>{m.pc=lp;m.t+=1});
   for(const u of Object.values(F)){cur=u;u.nl=0;u.pc=code.length;const sc=new Map();scopes=[sc];loops=[];u.ps.forEach(p=>sc.set(p.n,{t:p.t,s:u.nl++,rf:p.rf&&!CLASSES[p.t]}));
     scopes.push(new Map());u.ast.body.b.forEach(st);scopes.pop();const lastRet=u.ast.body.b.at(-1)?.k==='return';if(!lastRet){push(0);emit(RET)}}
-  return{code,lines,F,incs:ast.incs}
+  return{code,lines,F,incs:ast.incs,rtc}
 }
 /* ---------- เครื่องเสมือน (เวลาเป็นไมโครวินาที) ---------- */
 class VM{
@@ -585,7 +590,7 @@ const BUILTIN={
  dacWrite:V(2,2,(m,a)=>m.hw.dac(a[0],a[1]),'void',1),tone:V(2,3,(m,a)=>{const h=m.hw;h.attach(a[0],a[1],10);h.pwm(a[0],a[1],.5);const p=h.pin(a[0]);if(p)p.end=a[2]?m.t+a[2]*1000:0},'void',1),noTone:V(1,1,(m,a)=>{const p=m.hw.pin(a[0]);if(p&&p.mode==='pwm')m.hw.pwm(a[0],p.freq,0)},'void',1),
  pulseIn:V(2,3,(m,a)=>{const r=m.hw.pulse(a[0],a[1],a[2]??1e6);m.wait=m.t+r.t;return r.v},'u32',1),
  delay:V(1,1,(m,a)=>{if(m.inISR){m.hw.warn('isrd','ห้ามใช้ delay() ในฟังก์ชันอินเตอร์รัปต์ บอร์ดจริงจะค้างหรือรีเซ็ต');return}const d=Math.trunc(a[0]);if(d>0)m.wait=m.t+(d>>>0)*1000},'void',1),delayMicroseconds:V(1,1,(m,a)=>{if(a[0]>0)m.wait=m.t+Math.trunc(a[0])},'void',1),
- millis:V(0,0,m=>Math.floor(m.t/1000)>>>0,'u32'),micros:V(0,0,m=>Math.floor(m.t)>>>0,'u32'),yield:V(0,0,()=>0),noInterrupts:V(0,0,()=>0),interrupts:V(0,0,()=>0),
+ millis:V(0,0,m=>Math.floor((m.t-(m.b0||0))/1000)>>>0,'u32'),micros:V(0,0,m=>Math.floor(m.t-(m.b0||0))>>>0,'u32'),yield:V(0,0,()=>0),noInterrupts:V(0,0,()=>0),interrupts:V(0,0,()=>0),
  portENTER_CRITICAL:V(1,1,()=>0),portEXIT_CRITICAL:V(1,1,()=>0),portENTER_CRITICAL_ISR:V(1,1,()=>0),portEXIT_CRITICAL_ISR:V(1,1,()=>0),
  map:V(5,5,(m,a)=>{const[x,b,c,d,e]=a.map(Math.trunc);if(c===b)throw new CErr('map() ช่วงค่าเข้าต่ำสุดกับสูงสุดเท่ากัน ทำให้หารด้วยศูนย์');return Math.trunc((x-b)*(e-d)/(c-b))+d|0},'i32',1),
  constrain:V(3,3,(m,a)=>Math.min(Math.max(a[0],a[1]),a[2]),same,1),min:V(2,2,(m,a)=>Math.min(a[0],a[1]),same,1),max:V(2,2,(m,a)=>Math.max(a[0],a[1]),same,1),abs:V(1,1,(m,a)=>Math.abs(a[0]),same,1),sq:V(1,1,(m,a)=>a[0]*a[0],same,1),
@@ -624,12 +629,12 @@ const G_=(min,max,f,ret='void')=>({min,max,ret,fn:(m,o,a,t)=>f(o,a,m,t)});
 const cs=(...ix)=>ts=>{for(const i of ix)if(ts[i]==='str')throw new CErr(`ค่าตัวที่ ${i+1} ต้องเป็นข้อความแบบ char* ให้เติม .c_str() ต่อท้าย String`);return'bool'};
 const rxo=(m,o)=>o.u?m.hw.uRx(o):o.bt?m.hw.brx:m.hw.rx,sero=(m,o)=>x=>{if(o.u)return m.hw.uTx(o,bytes(x));if(!o.bt)return m.hw.ser(x);if(!m.hw.btName)m.hw.warn('btb','ต้องเรียก SerialBT.begin("ชื่อ") ก่อน');else m.hw.cb.bt?.(x)};
 const SERM={begin:G_(1,6,(o,a,m)=>{if(o.u){o.baud=a[0];o.rp=a[2]>0?a[2]:16;o.tp=a[3]>0?a[3]:17;o.rx=[];o.rq=[];o.tb=[];return}m.hw.serOn=true;m.hw.baud=a[0]}),end:G_(0,0,()=>0),flush:G_(0,0,()=>0),setTimeout:G_(1,1,()=>0),available:G_(0,0,(o,a,m)=>rxo(m,o).length,'i32'),peek:G_(0,0,(o,a,m)=>rxo(m,o)[0]??-1,'i32'),read:G_(0,0,(o,a,m)=>rxo(m,o).length?rxo(m,o).shift():-1,'i32'),
-   readString:G_(0,0,(o,a,m)=>deco(rxo(m,o).splice(0)),'str'),readStringUntil:G_(1,1,(o,a,m)=>{const r=rxo(m,o),i=r.indexOf(a[0]&255);const s=deco(r.splice(0,i<0?r.length:i));if(i>=0)r.shift();return s},'str'),
+   readString:G_(0,0,(o,a,m)=>{const r=rxo(m,o);if(o.u){r.push(...o.rq.splice(0).map(x=>x.b));if(!m.inISR)m.wait=m.t+1e6}return deco(r.splice(0))},'str'),readStringUntil:G_(1,1,(o,a,m)=>{const r=rxo(m,o);if(o.u&&!r.includes(a[0]&255)){const j=o.rq.findIndex(x=>x.b===(a[0]&255)),q=o.rq.splice(0,j<0?o.rq.length:j+1);r.push(...q.map(x=>x.b));if(!m.inISR)m.wait=j<0?m.t+1e6:Math.max(m.t,q.at(-1).at)}const i=r.indexOf(a[0]&255);const s=deco(r.splice(0,i<0?r.length:i));if(i>=0)r.shift();return s},'str'),
    parseInt:G_(0,0,(o,a,m)=>{const r=rxo(m,o),x=/^[^\d-]*(-?\d+)/.exec(deco(r));if(!x){r.length=0;return 0}r.splice(0,x[0].length);return parseInt(x[1])|0},'i32'),parseFloat:G_(0,0,(o,a,m)=>{const r=rxo(m,o),x=/^[^\d-]*(-?\d+\.?\d*)/.exec(deco(r));if(!x){r.length=0;return 0}r.splice(0,x[0].length);return parseFloat(x[1])},'f'),
    write:G_(1,2,(o,a,m,t)=>{if(o.u){const b=typeof a[0]==='number'?[a[0]&255]:Array.isArray(a[0])?a[0].slice(0,a[1]??a[0].length).map(x=>x&255):bytes(toStr(a[0],t[0])).slice(0,a[1]);m.hw.uTx(o,b);return b.length}sero(m,o)(typeof a[0]==='number'?String.fromCharCode(a[0]&255):toStr(a[0],t[0]));return 1},'i32'),...PRINT((m,o,s)=>{m.t+=2;sero(m,o)(s)})};
 const CLASSES={hw_timer_t:{m:{}},
  WiFiClient:{min:0,make:()=>({}),m:{}},
- WiFiClass:{m:{begin:G_(1,2,(o,a,m,t)=>{const s=toStr(a[0],t[0]),p=a.length>1?toStr(a[1],t[1]):'';o.ssid=s;if(s===SIMWIFI.ssid&&p===SIMWIFI.pass)o.at=m.t+1.4e6;else{o.at=Infinity;m.hw.warn('wf',`ในตัวจำลองมี WiFi เดียว ชื่อ ${SIMWIFI.ssid} รหัส ${SIMWIFI.pass} (ไม่ควรใส่รหัส WiFi จริงในงานที่ส่ง)`)}return 6},'u8'),status:G_(0,0,(o,a,m)=>m.hw.online()?3:6,'u8'),isConnected:G_(0,0,(o,a,m)=>+m.hw.online(),'bool'),mode:G_(1,1,()=>1,'bool'),disconnect:G_(0,2,o=>{o.at=undefined;return 1},'bool'),reconnect:G_(0,0,(o,a,m)=>{if(o.ssid===SIMWIFI.ssid)o.at=m.t+1.4e6;return 1},'bool'),setSleep:G_(1,1,()=>1,'bool'),localIP:G_(0,0,(o,a,m)=>m.hw.online()?'192.168.1.50':'0.0.0.0','str'),SSID:G_(0,0,(o,a,m)=>m.hw.online()?o.ssid:'','str'),RSSI:G_(0,0,(o,a,m)=>m.hw.online()?-55-Math.floor(Math.random()*6):0,'i32'),macAddress:G_(0,0,()=>'24:6F:28:BE:20:02','str')}},
+ WiFiClass:{m:{softAP:G_(1,5,(o,a,m,t)=>{const s=toStr(a[0],t[0]),p=a.length>1?toStr(a[1],t[1]):'';if(p&&p.length<8){m.hw.warn('apw','รหัสผ่านของ WiFi.softAP() ต้องยาว 8 ตัวขึ้นไป บอร์ดจึงยังไม่ปล่อย Wi-Fi');return 0}o.ssid=s;o.pass=p;o.ap=1;o.at=m.t+1e5;return 1},'bool'),softAPIP:G_(0,0,o=>o.ap?'192.168.4.1':'0.0.0.0','str'),softAPgetStationNum:G_(0,0,o=>o.ap?1:0,'u8'),begin:G_(1,2,(o,a,m,t)=>{const s=toStr(a[0],t[0]),p=a.length>1?toStr(a[1],t[1]):'';o.ssid=s;if(s===SIMWIFI.ssid&&p===SIMWIFI.pass)o.at=m.t+1.4e6;else{o.at=Infinity;m.hw.warn('wf',`ในตัวจำลองมี WiFi เดียว ชื่อ ${SIMWIFI.ssid} รหัส ${SIMWIFI.pass} (ไม่ควรใส่รหัส WiFi จริงในงานที่ส่ง)`)}return 6},'u8'),status:G_(0,0,(o,a,m)=>m.hw.online()?3:6,'u8'),isConnected:G_(0,0,(o,a,m)=>+m.hw.online(),'bool'),mode:G_(1,1,()=>1,'bool'),disconnect:G_(0,2,o=>{o.at=undefined;return 1},'bool'),reconnect:G_(0,0,(o,a,m)=>{if(o.ssid===SIMWIFI.ssid)o.at=m.t+1.4e6;return 1},'bool'),setSleep:G_(1,1,()=>1,'bool'),localIP:G_(0,0,(o,a,m)=>m.hw.online()?'192.168.1.50':'0.0.0.0','str'),SSID:G_(0,0,(o,a,m)=>m.hw.online()?o.ssid:'','str'),RSSI:G_(0,0,(o,a,m)=>m.hw.online()?-55-Math.floor(Math.random()*6):0,'i32'),macAddress:G_(0,0,()=>'24:6F:28:BE:20:02','str')}},
  PubSubClient:{min:0,max:3,make:()=>({subs:[],q:[],st:-1}),m:{setClient:G_(1,1,()=>0),setServer:G_(2,2,(o,a,m,t)=>{o.host=toStr(a[0],t[0])}),setCallback:G_(1,1,(o,a)=>{if(!a[0]?.ps)throw new CErr('setCallback() ต้องใส่ชื่อฟังก์ชัน ไม่มีวงเล็บ');if(a[0].ps.length!==3)throw new CErr('ฟังก์ชัน callback ต้องรับ 3 ค่า: char* topic, byte* payload, unsigned int length');o.cb=a[0]}),setBufferSize:G_(1,1,()=>1,'bool'),setKeepAlive:G_(1,1,()=>0),
    connect:G_(1,7,(o,a,m)=>{const h=m.hw;if(!h.online()){o.st=-2;h.warn('mqw','ต่อ MQTT ไม่ได้ เพราะ WiFi ยังไม่เชื่อมต่อ');return 0}if(!o.host){o.st=-2;h.warn('mqs','ต้องเรียก client.setServer("ชื่อโบรกเกอร์", 1883) ก่อน connect()');return 0}if(h.cb.net&&!h.cb.net.connect(o.host)){o.st=-2;if(!m.inISR)m.wait=m.t+300000;return 0}o.st=0;o.on=true;o.subs=[];o.q=[];o.lp=m.t;h.mq=o;if(!m.inISR)m.wait=m.t+150000;return 1},cs(0)),
    connected:G_(0,0,(o,a,m)=>+m.hw.mqOn(o),'bool'),disconnect:G_(0,0,o=>{o.on=false;o.st=-1}),state:G_(0,0,(o,a,m)=>{m.hw.mqOn(o);return o.st},'i32'),
@@ -697,7 +702,7 @@ Object.assign(CLASSES,{WebServer:WEB,ESP8266WebServer:WEB,Preferences:{min:0,mak
  IRsendClass:{m:{begin:G_(0,3,(o,a)=>{o.pin=a[0]??3}),enableIROut:G_(1,1,()=>0),sendNEC:G_(3,3,(o,a,m)=>{const h=m.hw;if(o.pin===undefined){h.warn('ist','ต้องเรียก IrSender.begin(ขา) ก่อน');return}const c=h.comps.find(c=>c.type==='irtx'&&h.linked(o.pin,c,'S'));if(!c){h.warn('ist2',`ไม่พบตัวส่งอินฟราเรดที่ขา ${o.pin} ตรวจสาย S`);return}c.tx=m.t;if(h.has2('irrx')){h.irq.push({k:a[1]&255,a:a[0]&255});h.irAt=m.t}if(!m.inISR)m.wait=m.t+67500})}},
  SPIClass:{m:{begin:G_(0,4,(o,a)=>{if(a.length>2)Object.assign(o,{sck:a[0],miso:a[1],mosi:a[2]})}),end:G_(0,0,()=>0),setClockDivider:G_(1,1,()=>0)}},
  SDClass:{m:(()=>{const key=(o,h,s)=>{const esp=!(h.B.avr||h.B.r4||h.B.pico||h.B.e8);if(esp&&s[0]!=='/'){h.warn('sdp','บน ESP32 ชื่อไฟล์ต้องขึ้นต้นด้วย / เช่น "/log.csv"');return null}s=s.replace(/^\//,'').toUpperCase();if(!esp&&s.split('/').some(x=>!/^[^.]{1,8}(\.[^.]{0,3})?$/.test(x))){h.warn('sdn',`ชื่อไฟล์ ${s} ยาวเกินไป ไลบรารี SD ใช้ชื่อได้ไม่เกิน 8 ตัวอักษร นามสกุลไม่เกิน 3 ตัว`);return null}return'$'+s},ok=(o,h)=>{if(!o.on){h.warn('sdb','ต้องเรียก SD.begin(ขา CS) ให้สำเร็จก่อนใช้ไฟล์');return false}return h.powered(o.on)};
-   return{begin:G_(0,4,(o,a,m)=>{const h=m.hw,S=h.B.spi,cs=a[0]??S?.[3];o.on=null;m.t+=20000;if(!S){h.warn('sdl',`${h.B.name} ไม่มีขา SPI ที่หัวต่อดิจิทัล (อยู่ที่หัว ICSP) ให้ใช้บอร์ดอื่นกับ SD Card`);return 0}const X=h.objs.SPI,P={MOSI:X.mosi??S[0],MISO:X.miso??S[1],SCK:X.sck??S[2],CS:cs},c=h.comps.find(c=>c.type==='sdcard');if(!c){h.warn('sd0','ยังไม่มีโมดูล SD Card ในวงจร');return 0}const bad=Object.keys(P).filter(k=>!h.linked(P[k],c,k));if(bad.length){h.warn('sd1','เปิด SD Card ไม่ได้ ต้องต่อ '+bad.map(k=>`${k} กับขา ${P[k]}`).join(', '));return 0}if(!h.powered(c)){h.warn('sd2',`โมดูล SD Card ไม่มีไฟเลี้ยง ต่อ VCC กับ ${h.B.v5} และ GND`);return 0}o.on=c;return 1},'bool'),
+   return{begin:G_(0,4,(o,a,m)=>{const h=m.hw,S=h.B.spi,cs=a[0]??S?.[3];o.on=null;m.t+=20000;if(!S){h.warn('sdl',`${h.B.name} ไม่มีขา SPI ที่หัวต่อดิจิทัล (อยู่ที่หัว ICSP) ให้ใช้บอร์ดอื่นกับ SD Card`);return 0}const X=h.objs.SPI,P={MOSI:X.mosi??S[0],MISO:X.miso??S[1],SCK:X.sck??S[2],CS:cs},c=h.comps.find(c=>c.type==='sdcard');if(!c){h.warn('sd0','ยังไม่มีโมดูล SD Card ในวงจร');return 0}const bad=Object.keys(P).filter(k=>!h.linked(P[k],c,k));if(bad.length){h.warn('sd1','เปิด SD Card ไม่ได้ ต้องต่อ '+bad.map(k=>`${k} กับขา ${P[k]}`).join(', '));return 0}if(!h.powered(c)){h.warn('sd2',`โมดูล SD Card ไม่มีไฟเลี้ยง ต่อ VCC กับ ${h.B.v5} และ GND`);return 0}o.on=c;if(!(h.B.avr||h.B.r4||h.B.pico||h.B.e8))h.spiOn=new Set([P.MOSI,P.SCK,P.MISO]);return 1},'bool'),end:G_(0,0,o=>{o.on=null}),
    open:G_(1,3,(o,a,m,t)=>{const h=m.hw,bad={bad:1,d:'',p:0};if(!ok(o,h))return bad;const n=toStr(a[0],t[0]),k=key(o,h,n);if(!k)return bad;m.t+=4000;let md=a.length<2?'r':typeof a[1]==='number'?['','r','w','a'][a[1]]||'r':toStr(a[1],t[1])[0];if(md==='w'&&(h.B.avr||h.B.r4||h.B.pico))md='a';if(md==='r'){const d=h.nv[k];return d===undefined?bad:{n,k,d:bytes(d),p:0,md}}if(md==='w')h.nv[k]='';else h.nv[k]??='';return{n,k,d:[],p:0,md,o:''}},'File'),
    exists:G_(1,1,(o,a,m,t)=>{if(!ok(o,m.hw))return 0;const k=key(o,m.hw,toStr(a[0],t[0]));return+(k!==null&&m.hw.nv[k]!==undefined)},'bool'),remove:G_(1,1,(o,a,m,t)=>{if(!ok(o,m.hw))return 0;const k=key(o,m.hw,toStr(a[0],t[0])),r=+(k in m.hw.nv);delete m.hw.nv[k];return r},'bool'),mkdir:G_(1,1,(o,a,m)=>+ok(o,m.hw),'bool')}})()},
  File:{min:0,make:()=>({bad:1,d:'',p:0}),m:(()=>{const fl=(o,m)=>{if(o.o){m.hw.nv[o.k]=((m.hw.nv[o.k]??'')+o.o).slice(-200000);o.o='';m.t+=5000;m.hw.cb.sd?.()}},put=(m,o,s)=>{if(o.bad){m.hw.warn('fb','เขียนไฟล์ไม่ได้ เพราะเปิดไฟล์ไม่สำเร็จ ให้ตรวจด้วย if (file) ก่อน');return}if(o.md==='r'){m.hw.warn('fr','เปิดไฟล์ไว้อ่านอย่างเดียว ถ้าจะเขียนให้ใช้ FILE_WRITE');return}o.o+=s;if(o.o.length>512)fl(o,m)};
@@ -823,7 +828,7 @@ class Sim{
  load(src){this.vm=!this.esp&&noBoard(this.comps)?NullVM():this.B.py?new PyVM(compilePy(src,this.B),this):new VM(compile(src,this.B),this)}
  get t(){return this.at??(this.vm?this.vm.t:0)}
  warn(k,s){if(!this.warned.has(k)){this.warned.add(k);this.cb.warn?.(s)}}
- ser(s){if(!this.serOn){this.warn('sb','ยังไม่ได้เรียก Serial.begin(115200) ใน setup() ข้อความจึงไม่แสดง');return}this.cb.serial?.(s)}
+ ser(s){s=s.replace(/\r/g,'');if(!this.serOn){this.warn('sb','ยังไม่ได้เรียก Serial.begin(115200) ใน setup() ข้อความจึงไม่แสดง');return}this.cb.serial?.(s)}
  reply(o,code,type,body){const x=o.cur;if(!x)return;o.cur=null;this.cb.http?.({id:x.id,code,type,body,hd:x.hd||{}})}
  request(q){if(!this.web||!this.online())return false;this.web.q.push({me:1,args:{},...q});return true}
  online(){if(this.B.py)return true;const w=this.objs.WiFi;return w.at!==undefined&&this.t>=w.at}
@@ -852,7 +857,7 @@ class Sim{
  coils(){for(const c of this.comps)if(c.type==='stepper'&&!c.mv&&this.pow[c.id]){let b=0;for(let i=0;i<4;i++)if(this.logic(c,'IN'+(i+1),.5))b|=8>>i;const p=[8,12,4,6,2,3,1,9].indexOf(b);if(p>=0){if(c.co!==undefined){let d=(p-c.co+8)%8;if(d>4)d-=8;if(Math.abs(d)<3)c.ang=(c.ang||0)+d*360/4096}c.co=p}}}
  touch(){if(this.dyn.length&&!this.inAdv&&this.vm)this.adv(this.vm.t);if(this.t-this.stT>500&&this.has2('stepper'))this.coils();this.stT=this.t;if(this.dirty&&this.t-this.lastT>2)this.solve();this.accum();this.dirty=true}
  accum(){const dt=this.t-this.lastT;if(dt>0){if(this.taps.length)this.tap(dt);for(const k in this.led)this.led[k].q+=this.led[k].i*dt;this.accT=(this.accT||0)+dt;this.lastT=this.t}}
- pinMode(g,m){const p=this.pin(g);if(!p)return;if(m===3&&this.B.inonly.has(g)){this.warn('io'+g,`GPIO ${g} เป็นขาอินพุตอย่างเดียว ใช้เป็น OUTPUT ไม่ได้`);return}if((m===5||m===9)&&this.B.inonly.has(g))this.warn('pu'+g,`GPIO ${g} ไม่มีตัวต้านทาน pull-up/pull-down ภายใน ต้องต่อภายนอกเอง`);this.touch();p.set=true;p.mode=m===3?'out':m===5&&!this.B.inonly.has(g)?'up':m===9&&!this.B.inonly.has(g)?'down':'in';this.edges()}
+ pinMode(g,m){const p=this.pin(g);if(!p)return;this.spiOn?.delete(g);if(m===3&&this.B.inonly.has(g)){this.warn('io'+g,`GPIO ${g} เป็นขาอินพุตอย่างเดียว ใช้เป็น OUTPUT ไม่ได้`);return}if((m===5||m===9)&&this.B.inonly.has(g))this.warn('pu'+g,`GPIO ${g} ไม่มีตัวต้านทาน pull-up/pull-down ภายใน ต้องต่อภายนอกเอง`);this.touch();p.set=true;p.mode=m===3?'out':m===5&&!this.B.inonly.has(g)?'up':m===9&&!this.B.inonly.has(g)?'down':'in';this.edges()}
  dWrite(g,v){const p=this.pin(g);if(!p)return;this.act[this.pinNet[g]]=this.t;if(p.mode==='pwm')return;if(p.mode!=='out'){this.warn('pm'+g,`สั่ง digitalWrite(${g}) แต่ยังไม่ได้ตั้ง pinMode(${g}, OUTPUT)`);p.val=v;return}if(p.val===v)return;this.touch();p.val=v;if(v&&this.mx.length)this.mxClk(g);if(v)p.rise=this.t;else p.pulse={t:this.t,w:this.t-(p.rise||0)};if(this.digs.length)this.solve();this.edges()}
  attach(g,f,r){const p=this.pin(g);if(!p)return 0;if(this.B.inonly.has(g)){this.warn('io'+g,`GPIO ${g} เป็นขาอินพุตอย่างเดียว ใช้ PWM ไม่ได้`);return 0}if(!(this.B.avr||this.B.r4)&&(f*2**r>80e6||r<1||r>16)){this.warn('lr'+g,`ความถี่ ${f} Hz กับความละเอียด ${r} บิต ใช้ร่วมกันไม่ได้ (ลดความถี่หรือจำนวนบิต)`);return 0}this.touch();p.mode='pwm';p.freq=f;p.res=r;p.duty=0;p.set=true;return 1}
  duty(g,d){const p=this.pin(g);if(!p)return 0;if(p.mode!=='pwm'){this.warn('ld'+g,`ต้องเรียก ledcAttach(${g}, ความถี่, บิต) ก่อน ledcWrite()`);return 0}const mx=2**p.res;if(d>mx||d<0)this.warn('dm'+g,`ค่า ${d} เกินช่วง PWM ${p.res} บิต (0 ถึง ${mx-1})`);this.pwm(g,p.freq,d>=mx-1?1:Math.max(0,d)/mx);return 1}
@@ -917,7 +922,7 @@ class Sim{
     case'keysw':case'tilt':case'mercury':case'reed':case'hit':case'vibsw':case'hallsw':case'photoint':case'cup':{g(N('VCC'),N('GND'),1/5000);out('S',1,10000);const a=c.type==='keysw'?c.down:c.type==='photoint'?on&&!P.m:c.type==='hallsw'?on&&P.m:P.m;if(a)g(N('S'),N('GND'),.05);if(c.type==='cup')leds.push([c.id,N('L'),N('GND'),1.9,1/220]);break}
     case'laser':leds.push([c.id,N('S'),N('GND'),2.2,1/150]);break;case'flash':leds.push([c.id,N('S'),N('GND'),2.4,1/150]);break;
     case'abuz':g(N('S'),N('GND'),1/250);break;case'irtx':g(N('S'),N('GND'),1e-5);break;
-    case'rgbm':case'rgbs':case'bi':for(const[x,v]of c.type==='bi'?[['R',1.8],['G',2.1]]:[['R',1.8],['G',2.8],['B',2.9]])leds.push([c.id+x,N(x),N('GND'),v,c.type==='rgbm'?1/160:.1]);break;
+    case'rgbm':case'rgbs':case'bi':if(P.ca==='A'&&this.esp){const H=T?T.pin(this.esp.id+'.3V3'):this.net[this.esp.id+'.3V3'];for(const[x,v]of[['R',1.8],['G',2.6],['B',2.7]])leds.push([c.id+x,H,N(x),v,1/160]);break}for(const[x,v]of c.type==='bi'?[['R',1.8],['G',2.1]]:[['R',1.8],['G',2.8],['B',2.9]])leds.push([c.id+x,N(x),N('GND'),v,c.type==='rgbm'?1/160:.1]);break;
     case'hall49':g(N('VCC'),N('GND'),1/1000);ao('S',.5+P.m*.0036);break;
     case'hall24':g(N('VCC'),N('GND'),1/1000);ao('AO',.5+P.m*.004);out('DO',Math.abs(P.m)>=40,1000);break;
     case'reedl':g(N('VCC'),N('GND'),1/1000);ao('AO',P.m?.04:.97);out('DO',P.m,1000);break;
@@ -944,7 +949,7 @@ class Sim{
  logic(c,n,t){const N=this.nt(c,n);if(N===0)return 0;if(this.src.some(x=>x[0]===N))return 1;for(const g in this.P){const p=this.P[g];if(!this._ln(+g,c,n))continue;if(p.mode==='out')return p.val;if(p.mode==='pwm')return+(t<p.duty);if(p.mode==='up')return 1}if(this.rail(N))return 1;const dv=this.B===BOARDS.esp32&&!this.esp?5:this.B.v;return this.fx[this.root(N)]&&this.cnt[N]>1?+(this.V[N]>dv*.45):null}
  /* MAX7219: ขยับบิตที่ขอบขึ้นของ CLK และรับคำสั่งที่ขอบขึ้นของ LOAD */
  mxClk(g){for(const c of this.mx){const d=c.gp??=Object.fromEntries(['CLK','DIN','LOAD'].map(n=>[n,Object.keys(this.pinNet).map(Number).find(x=>this.pinNet[x]===this.nt(c,n))]));if(g===d.CLK)c.sh=((c.sh||0)<<1|(this.P[d.DIN]?.val?1:0))&65535;else if(g===d.LOAD&&this.powered(c))mxSet(c,c.sh>>8&15,c.sh&255)}}
- mxOf(o){const c=this.mx.find(c=>this.linked(o.clk,c,'CLK')&&this.linked(o.din,c,'DIN')&&this.linked(o.cs,c,'LOAD'));if(!c||!this.powered(c)){this.warn('mx7','ไม่พบจอ MAX7219 ตรวจสาย DIN, CLK, LOAD และไฟเลี้ยง');return null}return c}
+ mxOf(o){if(this.spiOn&&(this.spiOn.has(o.din)||this.spiOn.has(o.clk))){this.warn('mxs',`หลัง SD.begin() ขา ${o.clk} และ ${o.din} เป็นของ SPI แล้ว LedControl จึงส่งค่าไปที่จอไม่ได้ ใช้การ์ดเสร็จให้เรียก SD.end(); SPI.end(); แล้ว pinMode(${o.clk}, OUTPUT); pinMode(${o.din}, OUTPUT);`);return null}const c=this.mx.find(c=>this.linked(o.clk,c,'CLK')&&this.linked(o.din,c,'DIN')&&this.linked(o.cs,c,'LOAD'));if(!c||!this.powered(c)){this.warn('mx7','ไม่พบจอ MAX7219 ตรวจสาย DIN, CLK, LOAD และไฟเลี้ยง');return null}return c}
  /* พอร์ตอนุกรมที่สองของ ESP32 กับบัส RS485 */
  uRx(o){while(o.rq?.length&&o.rq[0].at<=this.t)o.rx.push(o.rq.shift().b);return o.rx}
  uTx(o,b){if(!o.baud){this.warn('u2b','ยังไม่ได้เรียก Serial2.begin(9600, SERIAL_8N1, ขา RX, ขา TX)');return}const us=1e7/o.baud;if(this.t-(o.tt||0)>6000)o.tb=[];o.tt=this.t;o.tb.push(...b);if(o.tb.length>64)o.tb=o.tb.slice(-64);this.vm.t+=us*b.length*.1;
@@ -1152,7 +1157,7 @@ DEFS.stlab={name:'ST-LAB V2.0 (ESP32)',cat:'ST-LAB V2.0',fix:1,jn:1,w:2460,h:132
  ...row(['SW_1|SW1','SW_2|SW2','SW_3|SW3','SW_4|SW4'],1340,1040,20,0,'u'),...row(['IR_VCC|VCC','IR_OUT|OUT','IR_GND|GND'],1610,1010,20,0,'u'),...row(['RS_RXD|RXD','RS_TXD|TXD'],1860,810,20,0,'u'),
  ...R_(['RS_GND|GND','RS_B−|B−','RS_A+|A+'],1800,1280,40,0,'d',{0:'GND'}),...R_(['V12_OUT|12V','V5_OUT|5V'],1920,1280,40,0,'d',{1:'VIN'}),...row(['RL_2|RELAY2','RL_1|RELAY1'],2200,1020,40,0,'u'),
  ...row(['RL2_NO|NO','RL2_COM|COM','RL2_NC|NC'],2070,1280,40,0,'d'),...row(['RL1_NO|NO','RL1_COM|COM','RL1_NC|NC'],2280,1280,40,0,'d'),...bbPins(490,460)]})(),
- p:{trig:'H',psw:0},opt:{trig:['รีเลย์ทำงานเมื่อ',[['H','HIGH'],['L','LOW']]],psw:['ไฟเข้าบอร์ด',[[0,'USB'],[1,'USB และอะแดปเตอร์ 12V']]]},
+ p:{trig:'H',ca:'C',psw:0},opt:{ca:['LED RGB ติดเมื่อ',[['C','HIGH'],['A','LOW']]],trig:['รีเลย์ทำงานเมื่อ',[['H','HIGH'],['L','LOW']]],psw:['ไฟเข้าบอร์ด',[[0,'USB'],[1,'USB และอะแดปเตอร์ 12V']]]},
  ctl:[['v','หมุน Potentiometer',0,100,1,'%',50],['lux','แสงที่ LDR',0,100,1,'%',70],['t','อุณหภูมิ DHT11',0,50,.5,'°C',28],['h','ความชื้น DHT11',20,90,1,'%',60],['m','สิ่งบังเซนเซอร์อินฟราเรด',0,1,1,'',0]]};
 DEFS.stlabn={...DEFS.stlab,name:'ST-LAB V2.0 (Arduino Nano)',hid:1};
 const isBB=c=>c.type==='breadboard'||c.type==='bb830'||c.type==='stlab'||c.type==='stlabn';
@@ -1164,7 +1169,7 @@ const VG={VCC:'VIN',GND:'GND'},SUBS=[
  {k:'oled',t:'oled',nm:'จอ OLED',p:{ad:0x3C},n:{VCC:'OLED_VCC',GND:'OLED_GND',SCL:'OLED_SCL',SDA:'OLED_SDA'}},{k:'bcd',t:'bcd2',nm:'จอเลข 2 หลัก',n:{...VG,...Object.fromEntries(BCDP.map(k=>[k,'BCD_'+k]))}},
  {k:'max',t:'max7219',nm:'จอเลข 4 หลัก',n:Object.fromEntries(['VCC','DIN','LOAD','CLK','GND'].map(k=>[k,'MAX_'+k]))},{k:'step',t:'stepper',nm:'สเต็ปเปอร์',n:Object.fromEntries(['VCC','IN1','IN2','IN3','IN4','GND'].map(k=>[k,'STEP_'+k]))},
  {k:'dc',t:'l293',nm:'ชุดขับมอเตอร์ DC',n:{VCC:'DC_VCC',ENA:'DC_ENA',IN1:'DC_IN1',IN2:'DC_IN2',GND:'DC_GND',O1:'MOT_+',O2:'MOT_−'}},{k:'servo',t:'servo',nm:'เซอร์โว',n:{SIG:'SERVO_SIG',VCC:'SERVO_VCC',GND:'SERVO_GND'}},
- {k:'rgb',t:'rgbm',nm:'LED RGB',n:{R:'RGB_R',G:'RGB_G',B:'RGB_B',GND:'GND'}},{k:'buz',t:'buzzer',nm:'บัซเซอร์',vc:'BUZ_VCC',n:{'+':'BUZ_IN','−':'BUZ_GND'}},{k:'dht',t:'dht',nm:'DHT11',c:['t','h'],p:{model:11},n:{VCC:'DHT_VCC',DATA:'DHT_DATA',GND:'DHT_GND'}},
+ {k:'rgb',t:'rgbm',nm:'LED RGB',c:['ca'],n:{R:'RGB_R',G:'RGB_G',B:'RGB_B',GND:'GND'}},{k:'buz',t:'buzzer',nm:'บัซเซอร์',vc:'BUZ_VCC',n:{'+':'BUZ_IN','−':'BUZ_GND'}},{k:'dht',t:'dht',nm:'DHT11',c:['t','h'],p:{model:11},n:{VCC:'DHT_VCC',DATA:'DHT_DATA',GND:'DHT_GND'}},
  {k:'led',t:'led8',nm:'LED 8 ดวง',n:{...Object.fromEntries([1,2,3,4,5,6,7,8].map(i=>[i,'LED_'+i])),GND:'GND'}},...[1,2,3,4].flatMap(i=>[{k:'sw'+i,t:'button',nm:'SW'+i,n:{1:'SW_'+i,2:'GND'}},{k:'rp'+i,t:'resistor',p:{r:10000},n:{1:'SW_'+i,2:'3V3'}}]),
  {k:'ir',t:'photoint',nm:'เซนเซอร์อินฟราเรด',c:['m'],n:{S:'IR_OUT',VCC:'IR_VCC',GND:'IR_GND'}},{k:'rs',t:'rs485',nm:'RS485',n:{...VG,RXD:'RS_RXD',TXD:'RS_TXD','A+':'RS_A+','B−':'RS_B−'}},{k:'v12',t:'battery',nm:'ไฟ 12V',p:{v:12},on:p=>p.psw,n:{'+':'V12_OUT','−':'GND'}},
  ...[1,2].map(i=>({k:'rl'+i,t:'relay',nm:'รีเลย์ '+i,c:['trig'],n:{...VG,IN:'RL_'+i,COM:`RL${i}_COM`,NO:`RL${i}_NO`,NC:`RL${i}_NC`}}))];
@@ -1198,6 +1203,62 @@ Object.assign(Sim.prototype,{
  /* สายบัสที่คำสั่งไลบรารีใช้ส่งข้อมูลโดยไม่เปลี่ยนสถานะขาให้เห็น */
  busNet(n){this.bn??=new Set(this.comps.flatMap(c=>DEFS[c.type].pins.filter(p=>/^(SDA|SCL|DIN|DI|CLK|LOAD|DATA|DO|CS|MOSI|MISO|SCK|RXD|TXD|TX|RX|DIO|TRIG|ECHO)$/.test(p.n)).map(p=>this.nt(c,p.n))));return this.bn.has(n)}
 });
+/* ===== บอร์ดที่สอง: Arduino Nano ที่มีโค้ดของตัวเอง คุยกับบอร์ดหลักผ่าน UART =====
+   ในบอร์ดที่สองมีตัวจำลองอีกชุดเดินเวลาไปพร้อมกัน เสียบ USB ของตัวเองแล้ว จึงต้องต่อ GND ร่วมกับบอร์ดหลักเอง */
+const NANO2=`#include <SoftwareSerial.h>
+SoftwareSerial link(2, 3);   // RX = D2, TX = D3
+int n = 0;
+
+void setup() {
+  link.begin(9600);
+}
+
+void loop() {
+  link.println("HELLO " + String(n++));
+  delay(1000);
+}
+`;
+DEFS.nano2={name:'Arduino Nano (บอร์ดที่สอง)',cat:'บอร์ด',w:130,h:200,pins:[...row(['D8','D9','D10','D11','GND2|GND'],0,50,0,20,'l'),...row(['D2','D3','D4','D5','GND'],130,50,0,20,'r')],p:{code:NANO2},ctl:[['a0','ลูกบิดที่ A0 ของ Nano',0,100,1,'%',50]]};
+/* สร้างคลื่นของสายส่งที่ความเร็ว bt แล้วอ่านใหม่ที่ความเร็ว br: ความเร็วไม่เท่ากันจึงได้ตัวอักษรแปลก ๆ แบบของจริง */
+function reSamp(B,bt,br){if(bt===br)return[...B];const L=[];for(const x of B)L.push(0,...[0,1,2,3,4,5,6,7].map(i=>x>>i&1),1);const at=t=>{const i=Math.floor(t*bt);return i<0||i>=L.length?1:L[i]},end=L.length/bt,out=[],st=1/(bt*4);for(let t=0;t<end;){if(at(t)){t+=st;continue}let v=0;for(let i=0;i<8;i++)v|=at(t+(1.5+i)/br)<<i;out.push(v);t+=9.5/br;while(t<end&&!at(t))t+=st}return out}
+Object.assign(CLASSES,{
+ SoftwareSerial:{min:2,max:3,make:(a,m)=>{const o={u:2,soft:1,rp:a[0],tp:a[1],rx:[],rq:[],tb:[]};(m.hw.softs??=[]).push(o);return o},m:{...SERM,listen:G_(0,0,()=>1,'bool'),isListening:G_(0,0,()=>1,'bool'),overflow:G_(0,0,()=>0,'bool'),begin:G_(1,1,(o,a,m)=>{if(!m.hw.B.avr)throw new CErr('SoftwareSerial ใช้กับ Nano หรือ Uno บน ESP32 ให้ใช้ Serial2');o.baud=a[0];o.rx=[];o.rq=[];m.hw.pinMode(o.rp,5);m.hw.pinMode(o.tp,3);m.hw.dWrite(o.tp,1)})}},
+ ThreeWire:{min:3,make:a=>({dat:a[0],clk:a[1],rst:a[2]}),m:{}},
+ RtcDateTime:{min:0,max:6,make:(a,m)=>({ms:dtOf(m,a)}),m:Object.fromEntries([['Year',d=>d.getUTCFullYear()],['Month',d=>d.getUTCMonth()+1],['Day',d=>d.getUTCDate()],['Hour',d=>d.getUTCHours()],['Minute',d=>d.getUTCMinutes()],['Second',d=>d.getUTCSeconds()],['DayOfWeek',d=>d.getUTCDay()]].map(([k,f])=>[k,G_(0,0,o=>f(new Date(o.ms)),k==='Year'?'u16':'u8')]).concat([['IsValid',G_(0,0,()=>1,'bool')],['TotalSeconds',G_(0,0,o=>Math.floor((o.ms-Date.UTC(2000,0,1))/1000),'u32')]]))},
+ RtcDS1302:{min:1,make:a=>({w:a[0]}),m:(()=>{const f=(o,m)=>{const h=m.hw,w=o.w,c=h.comps.find(c=>c.type==='ds1302'&&h.linked(w.clk,c,'CLK')&&h.linked(w.dat,c,'DAT')&&h.linked(w.rst,c,'RST'));if(!c||!h.powered(c)){h.warn('d13','ไม่พบนาฬิกา DS1302 ตรวจสาย DAT, CLK, RST (ลำดับเดียวกับในวงเล็บของ ThreeWire) และไฟเลี้ยง');return null}m.t+=300;return c},now=(o,m)=>f(o,m)?(m.hw.off1302??Date.UTC(2000,0,1))+m.t/1e3:Date.UTC(2000,0,1);
+  return{Begin:G_(0,0,(o,a,m)=>{f(o,m)}),GetDateTime:G_(0,0,(o,a,m)=>({ms:now(o,m)}),'RtcDateTime'),SetDateTime:G_(1,1,(o,a,m)=>{if(f(o,m))m.hw.off1302=a[0].ms-m.t/1e3}),IsDateTimeValid:G_(0,0,(o,a,m)=>+(m.hw.off1302!==undefined),'bool'),GetIsRunning:G_(0,0,()=>1,'bool'),SetIsRunning:G_(1,1,()=>0),GetIsWriteProtected:G_(0,0,()=>0,'bool'),SetIsWriteProtected:G_(1,1,()=>0)}})()}
+});
+CLASSES.Adafruit_SSD1306.m.printf??=PRINT((m,o,s)=>CLASSES.Adafruit_SSD1306.m.print.fn(m,o,[s],['str'])).printf;
+CONSTS.ESP_SLEEP_WAKEUP_TIMER=4;CONSTS.ESP_SLEEP_WAKEUP_EXT0=2;CONSTS.ESP_SLEEP_WAKEUP_UNDEFINED=0;for(const g of[0,2,4,12,13,14,15,25,26,27,32,33,34,35,36,39])CONSTS['GPIO_NUM_'+g]??=g;
+/* ===== Deep Sleep ของ ESP32: หลับแล้วทุกขาลอย ตื่นมาเริ่มที่ setup() ใหม่ เหลือเฉพาะตัวแปร RTC_DATA_ATTR ===== */
+const e32=(m,n)=>{if(m.hw.B.avr||m.hw.B.r4||m.hw.B.pico||m.hw.B.e8)throw new CErr(n+'() ใช้ได้เฉพาะ ESP32')};
+Object.assign(BUILTIN,{
+ esp_sleep_enable_timer_wakeup:V(1,1,(m,a)=>{e32(m,'esp_sleep_enable_timer_wakeup');m.hw.wkT=a[0];return 0},'i32',1),
+ esp_sleep_enable_ext0_wakeup:V(2,2,(m,a)=>{e32(m,'esp_sleep_enable_ext0_wakeup');m.hw.wkP=[a[0],a[1]?1:0];return 0},'i32',1),
+ esp_sleep_get_wakeup_cause:V(0,0,m=>m.hw.wkC||0,'i32'),
+ esp_deep_sleep_start:V(0,0,m=>{e32(m,'esp_deep_sleep_start');const h=m.hw;if(h.wkT===undefined&&!h.wkP)h.warn('dsw','สั่งหลับโดยไม่ได้ตั้งเวลาตื่น บอร์ดจะหลับไปจนกว่าจะกดปุ่ม EN ให้เรียก esp_sleep_enable_timer_wakeup() ก่อน');h.zz=h.wkT===undefined?Infinity:m.t+h.wkT;h.zp=h.wkP;h.slept=m.t;h.rtcM=Object.fromEntries((m.prog.rtc||[]).map(([n,s])=>[n,m.G[s]]));m.timers=[];m.sched();m.q=[];m.wait=Infinity;
+  h.touch();h.P={};h.ints={};h.mq=null;h.web=null;h.serOn=false;h.objs.WiFi={};h.objs.Serial2={u:2,rx:[],rq:[],tb:[]};h.objs.SD={};h.objs.Wire={on:false,sda:h.B.sda,scl:h.B.scl};h.dirty=true},'void'),
+ esp_deep_sleep:V(1,1,(m,a)=>{m.hw.wkT=a[0];BUILTIN.esp_deep_sleep_start.fn(m,[])},'void',1),
+ esp_light_sleep_start:V(0,0,m=>{e32(m,'esp_light_sleep_start');m.wait=m.t+(m.hw.wkT??1e6);m.hw.wkC=4;return 0},'i32')
+});
+{const ln=SERM.println.fn;SERM.println.fn=(m,o,a,t)=>{if(!o.u)return ln(m,o,a,t);const s=ptxt(a,t);m.t+=2;m.hw.uTx(o,bytes(s+'\r\n'));return s.length+2};CLASSES.SoftwareSerial.m.println=SERM.println}
+{const L=Sim.prototype.load,S=Sim.prototype.step,F=Sim.prototype.phys,D=MD.dc,U=Sim.prototype.uTx,bg=SERM.begin.fn;
+ Sim.prototype.load=function(src){L.call(this,src);for(const c of this.comps)if(c.type==='nano2'){const h=this,nm=e=>{if(!(e instanceof CErr))throw e;const x=new CErr(`โค้ดฝั่ง Nano${e.line?' บรรทัด '+e.line:''}: ${e.message}`);x.nano=e.line||1;throw x};let ln='';
+   try{c.sub=new Sim([{id:'n',type:'nano',x:0,y:0,p:{}},{id:'p',type:'pot',x:200,y:0,p:{get v(){return c.p.a0??50}}}],[{a:'p.OUT',b:'n.A0'},{a:'p.VCC',b:'n.5V'},{a:'p.GND',b:'n.GND'}],{epoch:this.epoch,nv:{},warn:s=>h.warn('n2'+c.id+s,'ฝั่ง Nano: '+s),serial:s=>{const q=(ln+s).split('\n');ln=q.pop().slice(-500);if(h.serOn)for(const x of q)h.cb.serial?.('[Nano] '+x+'\n')},uart:(o,b)=>h.fromNano(c,o,b)});c.sub.load(String(c.p.code??NANO2));c.sub.vm.cost=1}catch(e){nm(e)}c.nm_=nm}TB=this.B};
+ /* ขา RX ของบอร์ดหลักต้องได้แรงดันของสถานะว่าง (HIGH) และไม่เกินที่บอร์ดรับได้ */
+ const gnd=(h,c)=>h.nt(c,'GND')===0||h.nt(c,'GND2')===0;
+ Sim.prototype.fromNano=function(c,o,b){const u=this.objs.Serial2;if(!u.baud||this.zz)return;const pn='D'+o.tp;if(!DEFS.nano2.pins.some(p=>p.n===pn)){this.warn('n2p',`Nano ส่งออกที่ขา ${pn} ซึ่งไม่มีจุดต่อในตัวจำลองนี้ ใช้ D2-D5 หรือ D8-D11`);return}
+  if(!gnd(this,c)){this.warn('n2g','ยังไม่ได้ต่อ GND ของ Nano กับ GND ของ ESP32 ทั้งสองบอร์ดจึงอ่านสัญญาณของกันไม่ได้');return}if(!this.linked(u.rp,c,pn)){if(this.linked(u.tp,c,pn))this.warn('n2x',`ต่อ TX ชนกับ TX: ขาส่งของ Nano (${pn}) ต้องไปที่ขารับของ ESP32 (ขา ${u.rp})`);else this.warn('n2r',`Nano ส่งข้อความแล้ว แต่ ESP32 ไม่ได้รับ ตรวจสายจาก ${pn} ไปขารับ ${u.rp}`);return}
+  if(this.dirty)this.solve();if(this.V[this.pinNet[u.rp]]<1.65){this.warn('n2v','แรงดันที่ขารับของ ESP32 ต่ำเกินไป ตรวจค่าตัวต้านทานแบ่งแรงดัน (1 kΩ ต่อจาก Nano และ 2 kΩ ลง GND)');return}
+  const us=1e7/u.baud;let t=Math.max(c.sub.t,u.rq.at(-1)?.at||0);for(const x of reSamp(b,o.baud,u.baud))u.rq.push({at:t+=us,b:x});if(o.baud!==u.baud)this.warn('n2b',`ความเร็วไม่เท่ากัน: Nano ส่งที่ ${o.baud} แต่ ESP32 รับที่ ${u.baud} ข้อความจึงเพี้ยน`)};
+ Sim.prototype.uTx=function(o,b){if(o.soft){if(!o.baud){this.warn('ssb','ยังไม่ได้เรียก begin(9600) ของ SoftwareSerial');return}this.vm.t+=1e7/o.baud*b.length;this.cb.uart?.(o,b);return}
+  const N=this.comps.filter(c=>c.sub);if(!N.length)return U.call(this,o,b);if(!o.baud){this.warn('u2b','ยังไม่ได้เรียก Serial2.begin(9600, SERIAL_8N1, ขา RX, ขา TX)');return}const us=1e7/o.baud;o.tt=this.t;this.vm.t+=us*b.length*.1;
+  for(const c of N){if(!gnd(this,c)){this.warn('n2g','ยังไม่ได้ต่อ GND ของ Nano กับ GND ของ ESP32 ทั้งสองบอร์ดจึงอ่านสัญญาณของกันไม่ได้');continue}let ok=false;for(const s of c.sub.softs||[])if(s.baud&&this.linked(o.tp,c,'D'+s.rp)){ok=true;let t=Math.max(this.t,s.rq.at(-1)?.at||0);const u2=1e7/s.baud;for(const x of reSamp(b,o.baud,s.baud))s.rq.push({at:t+=u2,b:x});if(o.baud!==s.baud)this.warn('n2b',`ความเร็วไม่เท่ากัน: ESP32 ส่งที่ ${o.baud} แต่ Nano รับที่ ${s.baud} ข้อความจึงเพี้ยน`)}
+   if(!ok)this.warn('n2t',`ESP32 ส่งข้อความแล้ว แต่ Nano ไม่ได้รับ ตรวจสายจากขาส่ง ${o.tp} ไปขารับของ Nano (D${c.sub.softs?.[0]?.rp??2})`)}};
+ SERM.begin.fn=(m,o,a,t)=>{const r=bg(m,o,a,t),h=m.hw;if(o.u&&!o.soft&&h.comps.some(c=>c.type==='nano2')){const p=h.pin(o.rp),q=h.pin(o.tp);h.touch();if(p){p.mode='in';p.set=true}if(q){q.mode='out';q.val=1;q.set=true}}return r};
+ Sim.prototype.phys=function(dt){for(const c of this.comps)if(c.sub){const d=this.t-c.sub.t;if(d>0)try{c.sub.step(d,8)}catch(e){c.nm_(e)}}return F.call(this,dt)};
+ Sim.prototype.step=function(us,ms){const r=S.call(this,us,ms);if(this.zz!==undefined){const p=this.zp;let w=this.vm.t>=this.zz?4:0;if(!w&&p){if(this.dirty)this.solve();const n=this.pinNet[p[0]];if(n!==undefined&&!this.float(n)&&+(this.V[n]>1.65)===p[1])w=2}if(w){const o=this.vm,v=new VM(o.prog,this);v.t=v.b0=this.vm.t;v.cost=o.cost;this.vm=v;this.wkC=w;this.zz=this.zp=undefined;this.wkT=this.wkP=undefined;this.woke=(this.woke||0)+1}}return r};
+ MD.dc=function(c,N,g,s,out,leds,A,n){if(c.type==='nano2'){if(gnd(this,c))for(const o of c.sub?.softs||[]){if(o.baud&&DEFS.nano2.pins.some(p=>p.n==='D'+o.tp))s(N('D'+o.tp),5,1/25)}return}return D.call(this,c,N,g,s,out,leds,A,n)}}
 
 /* ===== ส่วนที่ 2ค: ไฟฟ้ากระแสสลับ 220/380V และฟาร์มจำลอง ===== */
 /* คำนวณแบบเฟสเซอร์: แยกส่วนจริงกับส่วนจินตภาพ แล้วแก้สมการโครงข่ายเดียวกันสองครั้ง */
@@ -1646,6 +1707,7 @@ class PyVM extends VM{constructor(p,hw){super(p,hw);this.L=this.GV=Object.create
  run(target,ms){const t0=performance.now();for(;;){try{return super.run(target,ms-(performance.now()-t0))}catch(e){if(!(e instanceof PyErr))throw e;if(e.et==='SystemExit'){this.FR=[];this.TRY=[];this.S=[];this.L=this.GV;this.inISR=false;this.wait=0;pyEnd(this);this.pc=this.prog.end;continue}const h=this.TRY.at(-1);if(!h||(this.inISR&&h.fr<=this.FR.findLastIndex(f=>f.isr)))throw e;this.TRY.pop();this.FR.length=h.fr;this.S.length=h.s;this.L=h.L;this.pc=h.pc;this.wait=0;this.exc=e}}}}
 
 /* ===== การทดลองบนบอร์ด ST-LAB V2.0: ใช้เลขขาเดียวกับใบงานของชุดจริง โค้ดเขียนขึ้นเองทั้งหมด ===== */
+let stWire;
 const STLABS=(()=>{const B='esp',D=DEFS.stlab.pins,pin=n=>D.find(p=>p.n===n),COL=['grn','yel','blu','org','pur','sky','pnk','brn'];
  /* เดินสายเป็นแนวฉาก: ออกจากแถวขาบอร์ด วิ่งตามช่องกลาง แล้วเข้าหาโมดูล */
  const wire=L=>{const S=L.split(/\s+/).filter(Boolean).map(x=>x.split('>')),q=S.map(([a,b],i)=>({a,b,i,A:pin(a),Z:pin(b)})),sig=q.filter(w=>w.A&&w.Z&&(w.A.x===600||w.A.x===880||w.A.x===1020||w.A.x===1180)&&w.A.y>=900),lf=w=>w.A.x===600||w.A.x===1020;
@@ -1655,7 +1717,7 @@ const STLABS=(()=>{const B='esp',D=DEFS.stlab.pins,pin=n=>D.find(p=>p.n===n),COL
    else if(/^C[IS]_/.test(w.a)){if(/SDA|SCL|CLK|MISO|MOSI|CS_CS/.test(w.a))o.c=COL[si++%8];const y=(Z.x<100?1060:882)-9*pi;o.m=Z.x<100?[[A.x,y],[-14-9*pi,y],[-14-9*pi,Z.y]]:[[A.x,y],[Z.x,y]];pi++}
    else{const y=(A.x>2000?796:900)-9*pi;o.m=[[A.x,y],...end(pi,y)];pi++}return o})};
  const L=(t,g,w,s,x={})=>({t,g,w:wire(w),s:s.replace(/^\n/,''),...x}),X=(id,type,x,y,p)=>({id,type,x,y,p});
- return[
+ stWire=wire;return[
 L('ไฟบนบอร์ดกะพริบ','ไม่ต้องต่อสาย ใช้ LED บนบอร์ด ESP32 ที่ขา IO2','',`
 const int LED = 2;   // LED บนบอร์ด ESP32
 
@@ -3829,6 +3891,1015 @@ const EWORK=[
 ];
 EWORK.forEach((l,i)=>{const n=EIX[i];LESSONS[n]={t:l.t,k:l.k,g:l.g,c:l.c,w:l.w,s:'',no:'ว30282 ใบงาน '+(i+1),el:l.u};CHECKS[n]={q:l.q,c:l.x}});
 
+/* ===== ใบงานวิชาสมองกลฝังตัว ว30294: 18 ชุด ตรงกับใบงาน 1.2 ถึง 7.3 ของรายวิชา ใช้เลขขาเดียวกับใบความรู้
+   ช่อง 100-117 เลขใน Google Sheet คือ 101-118 ===== */
+const MIX=Array.from({length:18},(_,i)=>100+i);
+Object.assign(Tester.prototype,{
+ sw(n,ms=200){const b=this.sim.comps.find(c=>c.id==='esp_sw'+n||c.id==='b'+n&&c.type==='button');if(!b)throw new Fail(`ยังไม่ได้ต่อสายสวิตช์ SW${n}`);b.down=true;this.sim.input();this.run(ms);b.down=false;this.sim.input();return this.run(250)},
+ /* LED บนบอร์ดขา 2: 0 ถึง 1 */
+ l2(){const p=this.sim.P[2];return!p?0:p.mode==='pwm'?p.duty:p.mode==='out'?p.val:0},
+ k2(){return this.l2()>.02?1:0},
+ dn(n,on=true,ms=60){const b=this.sim.comps.find(c=>c.id==='esp_sw'+n);if(!b)throw new Fail(`ยังไม่ได้ต่อสายสวิตช์ SW${n}`);b.down=on;this.sim.input();return this.run(ms)},
+ /* กดแบบหน้าสัมผัสเด้ง 3 ครั้งภายใน 6 มิลลิวินาที เหมือนสวิตช์จริง */
+ bounce(n,ms=150,gap=200){const b=this.sim.comps.find(c=>c.id==='esp_sw'+n);if(!b)throw new Fail(`ยังไม่ได้ต่อสายสวิตช์ SW${n}`);for(const d of[1,0,1,0,1]){b.down=!!d;this.sim.input();this.sim.step(1200,500)}this.run(ms);b.down=false;this.sim.input();return this.run(gap)},
+ loopSrc(){const s=this.p.code.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g,''),m=/\bvoid\s+loop\s*\([^)]*\)\s*\{/.exec(s);if(!m)return'';let d=1,i=m.index+m[0].length;const a=i;for(;i<s.length&&d;i++)d+=s[i]==='{'?1:s[i]==='}'?-1:0;return s.slice(a,i-1)},
+ nodelay(){no(!/\bdelay\s*\(/.test(this.loopSrc()),'ใบงานนี้ห้ามใช้ delay() ใน loop() ให้ใช้ millis()');return this},
+ dig(i){const c=this.has('max7219');if(!c)throw new Fail('ยังไม่ได้ต่อสายจอเลข 4 หลัก');return mxDig(c,i)},
+ deg(){const s=this.has('servo'),d=s&&this.sim.drive(s,'SIG');return d&&d.mode==='pwm'&&d.duty&&this.sim.pow[s.id]?(d.duty*1e6/d.freq-500)/1900*180:-1},
+ rl(n){const c=this.sim.comps.find(c=>c.id==='esp_rl'+n);if(!c)throw new Fail(`ยังไม่ได้ต่อสายรีเลย์ ${n}`);return this.sim.pow[c.id]&&this.sim.logic(c,'IN',.5)===(c.p.trig==='H'?1:0)},
+ file(n){const k=Object.keys(this.sim.nv).find(k=>k===('$'+n).toUpperCase());return k===undefined?null:this.sim.nv[k]},
+ cmd(s){const t=this.topic('cmd',1);this.sim.broker(t,s,0,'in');return this.run(700)},
+ topic(k,sub){const re=new RegExp(`^ben2/emb/[^/]+/${k}$`);const x=sub?this.sim.mq?.subs.find(t=>re.test(t)):this.mq.find(m=>re.test(m.t)&&m.d!=='in')?.t;if(!x)throw new Fail(sub?'บอร์ดยังไม่ได้ Subscribe หัวข้อ ben2/emb/gXX/cmd':`ยังไม่มีข้อความในหัวข้อ ben2/emb/gXX/${k}`);return x},
+ last(k){const t=this.topic(k);return this.mq.filter(m=>m.t===t&&m.d!=='in').at(-1)}
+});
+/* รันโค้ดเดิมโดยแก้บางส่วน เช่น ใส่งานหนักจำลองใน loop() หรือถอดอุปกรณ์ออก */
+const reT=(T,f)=>{const p=JSON.parse(JSON.stringify(T().p));f(p);return new Tester(p)};
+const gaps=(s,v)=>s.slice(1,-1).map((x,i)=>[x.v,s[i+2].at-x.at]).filter(x=>v===undefined||x[0]===v).map(x=>x[1]);
+const every_=(a,ms,e)=>a.length>1&&a.every(x=>near_(x,ms,e));
+const PWR='R3V3_1 RGND_1 ',MXW='R3V3_9>MAX_VCC RGND_9>MAX_GND 23>MAX_DIN 18>MAX_CLK 5>MAX_LOAD ',BZW='R3V3_3>BUZ_VCC RGND_3>BUZ_GND 5>BUZ_IN ',OLW='CI_3V3>OLED_VCC CI_GND>OLED_GND CI_SCL>OLED_SCL CI_SDA>OLED_SDA ',LCW='CI_GND>LCD_GND CI_3V3>LCD_VCC CI_SCL>LCD_SCL CI_SDA>LCD_SDA ',DHW=p=>`R3V3_5>DHT_VCC RGND_5>DHT_GND ${p}>DHT_DATA `,LDW='L3V3_3>LDR_VCC LGND_3>LDR_GND 34>LDR_OUT ',PTW='L3V3_2>POT_VCC LGND_2>POT_GND 35>POT_OUT ',SVW=p=>`L5V_1>SERVO_VCC LGND_1>SERVO_GND ${p}>SERVO_SIG `,SDW='5V_ ',SOW='L3V3_5>so.VCC LGND_5>so.GND VP>so.AO ';
+const sdW='L5V_6>sd.VCC LGND_6>sd.GND 19>sd.MISO 23>sd.MOSI 18>sd.SCK 4>sd.CS ',RGW='32>RGB_R 12>RGB_G 27>RGB_B ';
+const M_=(id,type,x,p)=>({id,type,x,y:1420,...(p?{p}:{})}),DO_=[262,294,330,349,392,440,494,523];
+const MWORK=[
+{u:1,ws:'1.2',pl:2,t:'ย้ายโค้ดโคมไฟจาก Arduino Nano มา ESP32',k:'GPIO ADC 12 บิต และ PWM ของ ESP32',g:'โค้ดนี้เขียนให้ Nano แก้ให้ทำงานบน ESP32: SW1 ขา 16 ลูกบิดขา 35 LED ขา 2 แล้วเพิ่มร้อยละความสว่างและเสียงเตือนที่ขา 5',
+ w:'16>SW_1 '+PTW+BZW,
+ s:`
+// โค้ดของ Arduino Nano จากวิชาหุ่นยนต์และเซนเซอร์ แก้ให้ทำงานบน ESP32
+#define LED_PIN 9
+#define SW_PIN  2
+#define POT_PIN A0
+#define BUZ_PIN 5
+bool on = false;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(SW_PIN, INPUT_PULLUP);
+}
+
+void loop() {
+  if (digitalRead(SW_PIN) == LOW) {
+    on = !on;
+    delay(250);
+  }
+  int v = analogRead(POT_PIN);
+  int duty = map(v, 0, 1023, 0, 255);
+  analogWrite(LED_PIN, on ? duty : 0);
+
+  // ภารกิจ 2: พิมพ์ร้อยละความสว่าง และให้ Buzzer ดังเมื่อเกิน 90%
+}
+`,
+ q:'สรุป 4 เรื่องที่ต้องแก้เมื่อย้ายโค้ดจาก Nano มา ESP32 (ขา แรงดัน ADC PWM)',
+ x:[[3,'กด SW1 แล้วไฟขา 2 ติด กดอีกครั้งดับ',T=>{const t=T().set('pot','v',60).run(400);no(t.l2()<.02,'เริ่มต้นไฟควรดับ');t.sw(1,120).run(300);no(t.l2()>.2,'กด SW1 แล้วไฟที่ขา 2 ยังไม่ติด');t.sw(1,120).run(300);no(t.l2()<.02,'กดครั้งที่สองแล้วไฟยังไม่ดับ')}],
+  [3,'หมุนครึ่งทางได้ความสว่างราว 50% หมุนสุดได้เต็มที่',T=>{const t=T().run(300).sw(1,120),f=v=>t.set('pot','v',v).run(500).l2(),a=f(50),b=f(100);no(near_(a,.5,.04),`หมุนครึ่งทางได้ ${Math.round(a*100)}% ADC ของ ESP32 อ่านได้ 0 ถึง 4095`);no(b>.96,`หมุนสุดได้เพียง ${Math.round(b*100)}%`)}],
+  [2,'พิมพ์ร้อยละความสว่าง 0 ถึง 100 ทาง Serial',T=>{const t=T().run(300).sw(1,120);for(const v of[30,80]){t.set('pot','v',v).run(600);const n=+(t.out.match(/\d+/g)||[]).at(-1);no(near_(n,v,3),`หมุนที่ ${v}% แต่ Serial แสดง ${Number.isNaN(n)?'ไม่มีตัวเลข':n}`)}}],
+  [2,'เปิดอยู่และสว่างเกิน 90% Buzzer ดัง ต่ำกว่านั้นเงียบ',T=>{const t=T().run(300).sw(1,120),f=v=>t.set('pot','v',v).run(500).freq();no(!f(70),'สว่าง 70% ไม่ควรมีเสียง');no(f(97)>0,'สว่าง 97% แล้ว Buzzer ยังไม่ดัง');t.sw(1,120).run(400);no(!t.freq(),'ปิดไฟแล้วเสียงยังดัง')}]],
+ h:['แก้เลขขา 3 บรรทัดแรกตามโจทย์ บน ESP32 ไม่มีชื่อ A0 ให้ใช้เลข 35','ADC ของ ESP32 ละเอียด 12 บิต จึงได้ 0 ถึง 4095 ส่วน PWM ใช้ ledcAttach(ขา, 5000, 8) ใน setup() แล้ว ledcWrite(ขา, ค่า)','ร้อยละ = map(duty, 0, 255, 0, 100) และใช้ ledcWriteTone(5, 2000) เมื่อเกิน 90 กับ ledcWriteTone(5, 0) เมื่อไม่เกิน']},
+{u:2,ws:'2.1',pl:3,t:'ไฟกะพริบหลายจังหวะแบบไม่บล็อก',k:'millis() แทน delay()',g:'LED ขา 2 สลับทุก 1000 ms ไฟ RGB สีแดงขา 32 สลับทุก 300 ms Buzzer ขา 5 ดัง 100 ms ทุก 2 วินาที และ SW1 สลับความเร็ว LED ห้ามใช้ delay() ใน loop()',
+ w:'16>SW_1 '+BZW+RGW,
+ s:`
+unsigned long lastA = 0, lastB = 0, lastBeep = 0;
+unsigned long interval = 1000;
+bool ledA = false, ledB = false, beeping = false;
+int lastBtn = HIGH;
+
+void setup() {
+  pinMode(2, OUTPUT);
+  pinMode(32, OUTPUT);
+  digitalWrite(32, HIGH);        // RGB ดับ (ติดเมื่อ LOW)
+  pinMode(16, INPUT_PULLUP);
+  ledcAttach(5, 2000, 8);
+}
+
+void loop() {
+  unsigned long now = millis();
+
+  // ภารกิจ A: สองจังหวะ
+  if (now - lastA >= interval) {
+    lastA = now; ledA = !ledA; digitalWrite(2, ledA);
+  }
+  if (now - lastB >= 300) {
+    lastB += ______; ledB = !ledB; digitalWrite(32, !ledB);
+  }
+
+  // ภารกิจ B: ดังสั้น ๆ 100 ms ทุก 2 วินาที
+  if (!beeping && now - lastBeep >= ______) {
+    lastBeep = now; beeping = true;
+    ledcWriteTone(5, 2000);
+  }
+  if (beeping && now - lastBeep >= ______) {
+    beeping = false;
+    ledcWriteTone(5, 0);
+  }
+
+  // ภารกิจ C: กด SW1 สลับ 1000 กับ 200 ms
+  int btn = digitalRead(16);
+  if (btn == LOW && lastBtn == HIGH) {
+    interval = (interval == 1000) ? ______ : 1000;
+  }
+  lastBtn = btn;
+}
+`,
+ q:'ถ้าใช้ตัวแปร last ตัวเดียวกันสำหรับไฟ 2 ดวง จะเกิดอะไรขึ้น',
+ x:[[3,'LED ขา 2 สลับทุก 1000 ms และไฟแดงสลับทุก 300 ms พร้อมกัน',T=>{const t=T().nodelay();let s=[],r=[];const push=(a,v)=>{if(a.at(-1)?.v!==v)a.push({v,at:t.ms})};t.run(7000,t=>{push(s,t.k2());push(r,t.rgb().includes('R')?1:0)});no(every_(gaps(s),1000,25),'LED ขา 2 ยังไม่สลับทุก 1000 ms');no(every_(gaps(r),300,20),'ไฟแดงยังไม่สลับทุก 300 ms')}],
+  [3,'Buzzer ดังครั้งละ 100 ms ทุก 2 วินาที',T=>{const t=T().nodelay(),s=[];t.run(9000,t=>{const v=t.freq()?1:0;if(s.at(-1)?.v!==v)s.push({v,at:t.ms})});const a=gaps(s,1),b=s.filter(x=>x.v);no(every_(a,100,25),a.length?`ดังนาน ${a[0]} ms`:'ยังไม่มีเสียงเป็นช่วง');no(b.slice(1).every((x,i)=>near_(x.at-b[i].at,2000,130)),'ระยะห่างของเสียงยังไม่ใช่ 2 วินาที')}],
+  [4,'กด SW1 แล้ว LED เปลี่ยนเป็นทุก 200 ms กดอีกครั้งกลับเป็น 1000 ms',T=>{const t=T().nodelay().run(300),f=ms=>{const s=[];t.run(ms,t=>{const v=t.k2();if(s.at(-1)?.v!==v)s.push({v,at:t.ms})});return gaps(s)};t.sw(1,80);no(every_(f(2000),200,25),'กด SW1 แล้ว LED ยังไม่สลับทุก 200 ms');t.sw(1,80);no(every_(f(6000),1000,25),'กดครั้งที่สองแล้วยังไม่กลับเป็น 1000 ms')}]],
+ h:['หลักคิดเดียวกันทุกงาน: เวลาตอนนี้ − เวลาที่ทำครั้งก่อน ≥ ช่วงที่ต้องการ','lastB += 300 ให้เท่ากับช่วงเวลาในเงื่อนไข จังหวะจึงไม่สะสมความคลาดเคลื่อน','เสียง: เริ่มดังเมื่อครบ 2000 ms และหยุดเมื่อดังมาแล้ว 100 ms']},
+{u:2,ws:'2.2',pl:4,t:'ปุ่มกดด้วยการขัดจังหวะ และ Rotary Encoder',k:'attachInterrupt() volatile และการกันสวิตช์เด้ง',g:'SW1 นับให้แม่นแม้หน้าสัมผัสเด้ง พร้อมเสียงยืนยัน SW2 เป็นปุ่มฉุกเฉินหยุดไฟทันที และหมุน Encoder (CLK 26 DT 14) ปรับความเร็วไฟครั้งละ 50 ms',
+ c:[M_('en','encoder',700)],w:'16>SW_1 17>SW_2 '+BZW+'26>en.CLK 14>en.DT 13>en.SW L3V3_1>en.VCC LGND_1>en.GND',
+ s:`
+volatile int count = 0;
+volatile unsigned long lastPress = 0, lastStop = 0;
+volatile bool beep = false, paused = false;
+volatile int interval = 500;
+unsigned long lastBlink = 0, beepAt = 0;
+int shown = -1, shownI = -1;
+bool sounding = false;
+
+// ภารกิจ A: นับเมื่อห่างจากครั้งก่อนนานพอ (กันสวิตช์เด้ง)
+void IRAM_ATTR onPress() {
+  unsigned long now = millis();
+  if (now - lastPress > ______) {
+    count++; lastPress = now; beep = true;
+  }
+}
+
+// ภารกิจ B: กดครั้งหนึ่งหยุด กดอีกครั้งทำต่อ
+void IRAM_ATTR onStop() {
+  if (millis() - lastStop > 50) {
+    paused = ______;
+    lastStop = millis();
+  }
+}
+
+// ภารกิจ C: หมุนตามเข็มช้าลง ทวนเข็มเร็วขึ้น
+void IRAM_ATTR onTurn() {
+  if (digitalRead(14) != digitalRead(26)) interval += 50;
+  else interval -= ______;
+  interval = constrain(interval, 100, 1000);
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(2, OUTPUT);
+  pinMode(16, INPUT_PULLUP);
+  pinMode(17, INPUT_PULLUP);
+  pinMode(26, INPUT);
+  pinMode(14, INPUT);
+  ledcAttach(5, 2000, 8);
+  attachInterrupt(digitalPinToInterrupt(16), onPress, ______);
+  attachInterrupt(digitalPinToInterrupt(17), onStop, FALLING);
+  attachInterrupt(digitalPinToInterrupt(26), onTurn, FALLING);
+}
+
+void loop() {
+  if (beep) { beep = false; sounding = true; beepAt = millis(); ledcWriteTone(5, 2000); }
+  if (sounding && millis() - beepAt >= 80) { sounding = false; ledcWriteTone(5, 0); }
+
+  if (!paused && millis() - lastBlink >= interval) {
+    lastBlink = millis();
+    digitalWrite(2, !digitalRead(2));
+  }
+  if (count != shown) { shown = count; Serial.print("count="); Serial.println(shown); }
+  if (interval != shownI) { shownI = interval; Serial.print("interval="); Serial.println(shownI); }
+}
+`,
+ q:'ทำไมให้ ISR ตั้งค่า beep แล้วไปส่งเสียงใน loop() และตัวแปรใดต้องเป็น volatile',
+ x:[[4,'กด SW1 10 ครั้ง (สวิตช์เด้งทุกครั้ง) นับได้ 10 พอดี และมีเสียงยืนยัน',T=>{const t=T().run(500);let z=0;for(let i=0;i<10;i++){t.bounce(1,30,0);if(t.freq())z++;t.run(210)}const n=+([...t.out.matchAll(/count\s*=\s*(\d+)/g)].at(-1)?.[1]);no(n===10,`กด 10 ครั้ง แต่นับได้ ${Number.isNaN(n)?'ไม่พบ count=':n}`);no(z>=8,'กดแล้วยังไม่มีเสียงยืนยันทุกครั้ง');no(!t.freq(),'เสียงไม่หยุด')}],
+  [3,'กด SW2 แล้วไฟหยุดทันที กดอีกครั้งกะพริบต่อ',T=>{const t=T().run(1200),f=()=>t.seq(2500,t=>t.k2()).length;no(f()>=4,'ก่อนกดปุ่ม ไฟต้องกะพริบ');t.sw(2,80);no(f()===1,'กด SW2 แล้วไฟยังกะพริบอยู่');t.sw(2,80);no(f()>=4,'กด SW2 ครั้งที่สองแล้วไฟไม่กะพริบต่อ')}],
+  [3,'หมุน Encoder ตามเข็ม 4 คลิกช้าลง 200 ms ทวนเข็ม 8 คลิกเร็วขึ้น 400 ms',T=>{const t=T().run(400),e=t.has('encoder'),g=()=>{const m=[...t.out.matchAll(/interval\s*=\s*(\d+)/g)].at(-1);no(m,'ยังไม่พบ interval= ใน Serial');return+m[1]},a=g();const tn=n=>{e.turn=n;t.run(900)};tn(4);const b=g();tn(-8);const c=g();no(Math.abs(b-a)===200,`หมุน 4 คลิก ค่าเปลี่ยนจาก ${a} เป็น ${b}`);no(c-b===-2*(b-a),`หมุนกลับ 8 คลิก ค่าเปลี่ยนจาก ${b} เป็น ${c}`)}]],
+ h:['สวิตช์เด้งกินเวลาไม่กี่มิลลิวินาที เลือกค่าราว 20 ถึง 50 ms น้อยไปนับเกิน มากไปกดเร็วแล้วนับขาด','paused = !paused คือกลับค่าเดิมทุกครั้งที่กด','ปุ่มต่อแบบ INPUT_PULLUP ปกติ HIGH กดแล้วเป็น LOW ขอบที่ต้องจับคือขาลง FALLING และทวนเข็มลดเท่ากับที่เพิ่ม']},
+{u:2,ws:'2.3 ก',pl:5,t:'นาฬิกาจับเวลาด้วยไทเมอร์ฮาร์ดแวร์',k:'timerBegin() timerAlarm() บนชุดบอร์ด 3.x',g:'ไฟขา 2 สลับทุก 250 ms ด้วยไทเมอร์ จับเวลาละเอียด 0.01 วินาที SW1 เริ่มและหยุด SW2 รีเซ็ตได้เฉพาะตอนหยุด พิมพ์เวลาแบบ 3.05 ทาง Serial',
+ w:'16>SW_1 17>SW_2',
+ s:`
+hw_timer_t *blinkT = NULL;
+hw_timer_t *clockT = NULL;
+volatile unsigned long cs = 0;       // หน่วย 0.01 วินาที
+volatile bool running = false;
+volatile unsigned long last1 = 0;
+unsigned long lastShow = 0;
+
+void IRAM_ATTR onBlink() { digitalWrite(2, !digitalRead(2)); }
+void IRAM_ATTR onClock() { if (running) cs++; }
+void IRAM_ATTR onSW1() {
+  if (millis() - last1 > 50) { running = !running; last1 = millis(); }
+}
+void IRAM_ATTR onSW2() { if (______) cs = 0; }
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(2, OUTPUT);
+  pinMode(16, INPUT_PULLUP);
+  pinMode(17, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(16), onSW1, FALLING);
+  attachInterrupt(digitalPinToInterrupt(17), onSW2, FALLING);
+
+  blinkT = timerBegin(1000000);              // นับวินาทีละ 1,000,000 ครั้ง
+  timerAttachInterrupt(blinkT, &onBlink);
+  timerAlarm(blinkT, ______, true, 0);       // ทุก 250 ms
+
+  clockT = timerBegin(1000000);
+  timerAttachInterrupt(clockT, &onClock);
+  timerAlarm(clockT, ______, true, 0);       // ทุก 10 ms
+}
+
+void loop() {
+  if (millis() - lastShow >= 100) {
+    lastShow += 100;
+    Serial.printf("%lu.%02lu\\n", cs / 100, cs % ______);
+  }
+}
+`,
+ q:'งานใดในโปรแกรมนี้ใช้ไทเมอร์ งานใดใช้การขัดจังหวะ งานใดใช้ millis() เพราะอะไร',
+ x:[[3,'ไฟสลับทุก 250 ms แม้ใส่ delay(400) เป็นงานหนักใน loop()',T=>{const t=reT(T,p=>p.code=p.code.replace(/void\s+loop\s*\([^)]*\)\s*\{/,'$& delay(400);')),s=[];t.run(3200,t=>{const v=t.k2();if(s.at(-1)?.v!==v)s.push({v,at:t.ms})});no(every_(gaps(s),250,12),s.length>2?`ไฟสลับทุก ${gaps(s)[0]} ms เมื่อ loop() ทำงานช้า ต้องให้ไทเมอร์สั่งไฟ`:'ไฟยังไม่กะพริบ')}],
+  [4,'กด SW1 จับเวลา 3 วินาที แล้วหยุด ได้ 3.00 และค้างค่าไว้',T=>{const t=T().run(600),g=()=>{const m=[...t.out.matchAll(/(\d+\.\d\d)\b/g)].at(-1);no(m,'ยังไม่พบเวลาแบบ 3.05 ใน Serial');return+m[1]};no(g()===0,'ก่อนกด SW1 เวลาต้องเป็น 0.00');t.dn(1).dn(1,false,2940).dn(1).dn(1,false,200);const a=g();no(near_(a,3,.04),`จับเวลา 3 วินาที แต่แสดง ${a.toFixed(2)}`);t.run(700);no(g()===a,'หยุดแล้วตัวเลขยังเดินอยู่')}],
+  [3,'SW2 รีเซ็ตเมื่อหยุดแล้ว แต่ไม่มีผลขณะกำลังจับเวลา',T=>{const t=T().run(300),g=()=>+[...t.out.matchAll(/(\d+\.\d\d)\b/g)].at(-1)?.[1];t.sw(1,80).run(800).sw(2,80).run(300);no(g()>1,'กด SW2 ระหว่างจับเวลาแล้วค่ากลับเป็นศูนย์');t.sw(1,80).run(200).sw(2,80).run(300);no(g()===0,'หยุดแล้วกด SW2 ค่ายังไม่เป็น 0.00')}]],
+ h:['นับ 1 ครั้งใช้ 1 ไมโครวินาที ดังนั้น 250 ms = 250 × 1000 ครั้ง','10 ms = 10000 ครั้ง และ 1 วินาทีมี 100 หน่วยของ cs เศษหลังจุดจึงเป็น cs % 100','รีเซ็ตได้เฉพาะตอนที่ running เป็น false เขียนว่า !running']},
+{u:2,ws:'2.3 ข',pl:5,t:'เครื่องจับเวลาอบขนม',k:'รวม millis() การขัดจังหวะ และเสียงเตือน',g:'กด SW1 เริ่มนับถอยหลัง 10 วินาที ไฟขา 2 สลับทุก 500 ms เมื่อเหลือน้อยกว่า 3 วินาทีสลับทุก 100 ms ครบเวลาไฟดับและ Buzzer ดัง 3 ครั้ง',
+ w:'16>SW_1 '+BZW,
+ s:`
+bool baking = false;
+unsigned long startAt = 0, lastBlink = 0;
+int lastBtn = HIGH;
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(2, OUTPUT);
+  pinMode(16, INPUT_PULLUP);
+  ledcAttach(5, 2000, 8);
+}
+
+void loop() {
+  int btn = digitalRead(16);
+  if (btn == LOW && lastBtn == HIGH && !baking) {
+    baking = true;
+    startAt = millis();
+  }
+  lastBtn = btn;
+
+  if (baking) {
+    unsigned long used = millis() - startAt;
+    // 1) เลือกช่วงกะพริบตามเวลาที่เหลือ แล้วสลับไฟขา 2 ด้วย millis()
+
+    // 2) ครบ 10 วินาที: ดับไฟ เลิก baking แล้วให้ Buzzer ดัง 3 ครั้ง
+
+  }
+  delay(5);
+}
+`,
+ q:'งานในชีวิตจริงใดต้องใช้ทั้ง millis() การขัดจังหวะ และไทเมอร์พร้อมกัน',
+ x:[[4,'กด SW1 แล้วไฟสลับทุก 500 ms และก่อนกดไฟดับ',T=>{const t=T().run(1500);no(t.seq(1500,t=>t.k2()).every(x=>!x.v),'ยังไม่กด SW1 ไฟควรดับ');t.sw(1,80);const s=[];t.run(5500,t=>{const v=t.k2();if(s.at(-1)?.v!==v)s.push({v,at:t.ms})});no(every_(gaps(s),500,40),'7 วินาทีแรกไฟต้องสลับทุก 500 ms')}],
+  [3,'เหลือน้อยกว่า 3 วินาที ไฟสลับทุก 100 ms',T=>{const t=T().run(300).sw(1,80).run(7200),s=[];t.run(2000,t=>{const v=t.k2();if(s.at(-1)?.v!==v)s.push({v,at:t.ms})});no(every_(gaps(s),100,30),'ช่วง 3 วินาทีสุดท้ายไฟต้องสลับทุก 100 ms')}],
+  [3,'ครบ 10 วินาที Buzzer ดัง 3 ครั้งแล้วเงียบ ไฟดับ',T=>{const t=T().run(300).sw(1,80),f=ms=>{let n=0,p=0;t.run(ms,t=>{const v=t.freq()?1:0;if(v&&!p)n++;p=v});return n};no(f(9300)===0,'ยังไม่ครบเวลาแต่มีเสียงแล้ว');const n=f(5000);no(n===3,`ครบเวลาแล้วดัง ${n} ครั้ง`);no(!t.freq()&&t.seq(1200,t=>t.k2()).every(x=>!x.v),'จบแล้วไฟหรือเสียงยังทำงานอยู่')}]],
+ h:['ช่วงกะพริบ: unsigned long gap = (used > 7000) ? 100 : 500; แล้วใช้ if (millis() - lastBlink >= gap)','ครบเวลาเช็ก if (used >= 10000) สั่ง digitalWrite(2, LOW) และ baking = false','เสียง 3 ครั้ง: for 3 รอบ เปิดเสียง 200 ms ปิด 200 ms ช่วงนี้ใช้ delay() ได้เพราะงานอื่นจบแล้ว']},
+{u:3,ws:'3.1',pl:6,t:'โคมไฟ 3 โหมดด้วยเครื่องสถานะ',k:'enum switch–case และเหตุการณ์เวลา',g:'กด SW1 วน OFF → ON → BLINK → OFF โหมด BLINK สลับไฟทุก 300 ms และดับเองเมื่อครบ 10 วินาที กด SW2 ปิดได้จากทุกสถานะ',
+ w:'16>SW_1 17>SW_2',
+ s:`
+enum State { OFF, ON, ______ };
+State state = ______;
+int last1 = HIGH, last2 = HIGH;
+unsigned long lastBlink = 0, enteredAt = 0;
+
+void go(State s) {
+  state = s;
+  enteredAt = ______;
+}
+
+void setup() {
+  pinMode(2, OUTPUT);
+  pinMode(16, INPUT_PULLUP);
+  pinMode(17, INPUT_PULLUP);
+}
+
+void loop() {
+  int b1 = digitalRead(16), b2 = digitalRead(17);
+  bool pressed = (b1 == LOW && last1 == HIGH);
+  bool off = (b2 == LOW && last2 == HIGH);
+  last1 = b1; last2 = b2;
+
+  switch (state) {
+    case OFF:
+      digitalWrite(2, LOW);
+      if (pressed) go(ON);
+      break;
+    // เขียน case ON และ case BLINK
+
+  }
+  if (off) go(OFF);
+  delay(10);
+}
+`,
+ q:'ถ้าลบ break ใน case OFF จะเกิดอะไรขึ้น ลองแล้วอธิบาย',
+ x:[[4,'กด SW1 วน ดับ → ติดค้าง → กะพริบ → ดับ ครบ 2 รอบ',T=>{const t=T().run(300),f=()=>{const s=t.seq(1500,t=>t.k2());return s.length>=3?'กะพริบ':s[0].v?'ติด':'ดับ'},a=[f()];for(let i=0;i<6;i++){t.sw(1,100);a.push(f())}no(a.join()==='ดับ,ติด,กะพริบ,ดับ,ติด,กะพริบ,ดับ','ลำดับที่พบ: '+a.join(' → '))}],
+  [3,'โหมดกะพริบสลับทุก 300 ms และดับเองเมื่อครบ 10 วินาที',T=>{const t=T().run(300).sw(1,100).sw(1,100),s=[];t.run(8500,t=>{const v=t.k2();if(s.at(-1)?.v!==v)s.push({v,at:t.ms})});no(every_(gaps(s),300,40),'ไฟต้องสลับทุก 300 ms');t.run(1800);no(t.seq(1500,t=>t.k2()).every(x=>!x.v),'ครบ 10 วินาทีแล้วยังไม่ดับเอง')}],
+  [3,'กด SW2 แล้วดับ ทั้งตอนติดค้างและตอนกะพริบ',T=>{const t=T().run(300).sw(1,100);no(t.k2(),'กด SW1 แล้วไฟยังไม่ติด');t.sw(2,100);no(!t.seq(900,t=>t.k2()).some(x=>x.v),'ตอนติดค้าง กด SW2 แล้วไม่ดับ');t.sw(1,100);no(t.k2(),'ปิดแล้วกด SW1 ต้องเริ่มที่ติดค้าง');t.sw(1,100).sw(2,100);no(!t.seq(900,t=>t.k2()).some(x=>x.v),'ตอนกะพริบ กด SW2 แล้วไม่ดับ')}]],
+ h:['วาดแผนภาพก่อน: OFF --SW1--> ON --SW1--> BLINK --SW1 หรือครบ 10 วินาที--> OFF','case ON: digitalWrite(2, HIGH); if (pressed) go(BLINK); break;','enteredAt = millis() ทุกครั้งที่เปลี่ยนสถานะ แล้วใน BLINK เช็ก millis() - enteredAt >= 10000']},
+{u:3,ws:'3.2 ก',pl:7,t:'ไฟจราจรนับถอยหลังและปุ่มคนข้ามถนน',k:'เครื่องสถานะกับเวลา และจอ MAX7219',g:'แดง 10 วินาที → เขียว 8 → เหลือง 3 แสดงเวลาที่เหลือที่หลักที่ 3 และ 4 ของจอ กด SW2 ขณะไฟเขียวให้เหลือ 3 วินาที แดงขา 25 เหลืองขา 26 เขียวขา 14',
+ w:'25>LED_1 26>LED_3 14>LED_6 17>SW_2 '+MXW,
+ s:`
+#include <LedControl.h>
+LedControl lc = LedControl(23, 18, 5, 1);       // DIN CLK CS
+enum Light { RED, GREEN, YELLOW };
+Light state = RED;
+unsigned long enteredAt = 0;
+const unsigned long DUR[] = { 10000, 8000, 3000 };
+const int PIN[] = { 25, 14, 26 };               // แดง เขียว เหลือง
+
+void go(Light s) {
+  state = s;
+  enteredAt = millis();
+  for (int i = 0; i < 3; i++) digitalWrite(PIN[i], i == s);
+}
+
+void setup() {
+  for (int i = 0; i < 3; i++) pinMode(PIN[i], OUTPUT);
+  pinMode(17, INPUT_PULLUP);
+  lc.shutdown(0, false);
+  lc.setIntensity(0, 8);
+  lc.clearDisplay(0);
+  go(RED);
+}
+
+void loop() {
+  unsigned long t = millis() - enteredAt;
+
+  // ปุ่มคนข้ามถนน มีผลเฉพาะไฟเขียวที่เหลือมากกว่า 3 วินาที
+  if (state == ______ && digitalRead(17) == LOW && DUR[GREEN] - t > 3000) {
+    enteredAt = millis() - (DUR[GREEN] - ______);
+    t = millis() - enteredAt;
+  }
+
+  if (t >= DUR[state]) {
+    go(state == RED ? GREEN : state == GREEN ? YELLOW : RED);
+    t = 0;
+  }
+
+  int left = (DUR[state] - t + ______) / 1000;  // ปัดขึ้น
+  lc.setDigit(0, 2, left / 10, false);
+  lc.setDigit(0, 3, left % 10, false);
+}
+`,
+ q:'ทำไมปุ่มคนข้ามถนนจึงควรมีผลเฉพาะตอนไฟเขียว',
+ x:[[3,'ไฟเรียง แดง 10 → เขียว 8 → เหลือง 3 วินาที ติดทีละดวง',T=>{const s=T().seq(44500,t=>t.stn().join());const q=s.filter(x=>x.v).map(x=>x.v);no(q.slice(0,4).join()==='1,6,3,1','ลำดับที่ถูกคือ แดง เขียว เหลือง แดง');const g=(a,ms,n)=>{const i=s.findIndex((x,i)=>i>2&&x.v===a),d=s[i+1]?.at-s[i]?.at;no(near_(d,ms,80),`ไฟ${n}ติดนาน ${(d/1000||0).toFixed(1)} วินาที`)};g('1',10000,'แดง');g('6',8000,'เขียว');g('3',3000,'เหลือง')}],
+  [3,'จอนับถอยหลังตรงกับเวลาที่เหลือ',T=>{const t=T(),n=()=>MXF.indexOf(t.dig(2)&127)*10+MXF.indexOf(t.dig(3)&127);t.run(500);no(n()===10,`เริ่มไฟแดงต้องแสดง 10 ตอนนี้แสดง ${n()}`);t.run(4000);no(n()===6,`ผ่านไป 4.5 วินาที ต้องแสดง 06 ตอนนี้แสดง ${n()}`);t.run(6000);no(n()===8,`เริ่มไฟเขียวต้องแสดง 08 ตอนนี้แสดง ${n()}`)}],
+  [4,'กด SW2 ตอนไฟเขียวเหลือ 3 วินาที ตอนไฟแดงไม่มีผล และไม่ยืดเวลา',T=>{const t=T().run(2000);t.sw(2,120).run(200);no(t.stl(1),'กดตอนไฟแดงแล้วไฟเปลี่ยน');t.run(5000);no(t.stl(1),'กดตอนไฟแดงแล้วเวลาแดงสั้นลง');t.run(4400);no(t.stl(6),'ถึงเวลาไฟเขียวแล้วยังไม่เขียว');t.sw(2,120);t.run(1900);no(t.stl(6),'กดแล้วต้องเหลืออีก 3 วินาที ไม่ใช่เปลี่ยนทันที');t.sw(2,120);t.run(1000);no(t.stl(3),'กดแล้ว 3 วินาทีต้องเป็นไฟเหลือง')}]],
+ h:['ตัวแปร state บอกว่าตอนนี้ไฟสีใด ปุ่มมีผลเมื่อ state == GREEN เท่านั้น','ให้เหลือ 3 วินาที = ทำเหมือนเข้าสถานะมานานแล้ว DUR − 3000','เหลือ 9.2 วินาทีต้องแสดง 10 จึงบวก 999 ก่อนหาร 1000']},
+{u:3,ws:'3.2 ข',pl:7,t:'ภารกิจที่ 1 ประตูล็อกรหัสผ่าน',k:'เครื่องสถานะ 4 สถานะ และกรณีทดสอบ',g:'SW1 ถึง SW4 คือเลข 1 ถึง 4 รหัส 1342 ถูกแล้วเซอร์โว 90° ไฟเขียว 5 วินาที ผิดมีเสียงสั้น ผิดติดกัน 3 ครั้งเข้า ALARM ไฟแดงและเสียงดัง 10 วินาที เซอร์โวขา 23 แดงขา 25 เขียวขา 14 Buzzer ขา 5',
+ w:'16>SW_1 17>SW_2 18>SW_3 19>SW_4 25>LED_1 14>LED_6 '+SVW(23)+BZW,
+ s:`
+#include <ESP32Servo.h>
+enum Door { LOCKED, ENTERING, UNLOCKED, ALARM };
+Door state = LOCKED;
+const char SECRET[] = "1342";
+const int SW[4] = { 16, 17, 18, 19 };
+int last[4] = { HIGH, HIGH, HIGH, HIGH };
+char code[5] = "";
+int n = 0, wrong = 0;
+unsigned long enteredAt = 0;
+Servo door;
+
+void beepShort() { tone(5, 1000, 120); }
+
+void go(Door s) {
+  state = s;
+  enteredAt = millis();
+  if (s == LOCKED || s == ALARM) { n = 0; code[0] = 0; }
+  door.write(s == UNLOCKED ? ______ : 0);
+  digitalWrite(14, s == UNLOCKED);
+  digitalWrite(25, s == ALARM);
+  if (s == ALARM) tone(5, 2000); else noTone(5);
+}
+
+// คืนเลขปุ่มที่เพิ่งกด 1-4 ถ้าไม่มีคืน 0
+int readKey() {
+  int k = 0;
+  for (int i = 0; i < 4; i++) {
+    int v = digitalRead(SW[i]);
+    if (v == LOW && last[i] == HIGH) k = i + 1;
+    last[i] = v;
+  }
+  return k;
+}
+
+void setup() {
+  for (int i = 0; i < 4; i++) pinMode(SW[i], INPUT_PULLUP);
+  pinMode(25, OUTPUT);
+  pinMode(14, OUTPUT);
+  pinMode(5, OUTPUT);
+  door.attach(23);
+  go(LOCKED);
+}
+
+void loop() {
+  int k = readKey();
+  switch (state) {
+    case LOCKED:
+      // กดปุ่มแรก: เก็บลง code แล้วไป ENTERING
+
+      break;
+    case ENTERING:
+      if (k) { code[n++] = '0' + k; code[n] = 0; }
+      if (n == 4) {
+        if (strcmp(code, SECRET) == 0) { wrong = 0; go(UNLOCKED); }
+        else if (++wrong >= ______) go(ALARM);
+        else { go(LOCKED); beepShort(); }
+      }
+      // โบนัส: กดค้างไว้ไม่ครบ 4 ตัวเกิน 5 วินาที กลับ LOCKED
+
+      break;
+    case UNLOCKED:
+      if (millis() - enteredAt >= ______) go(LOCKED);
+      break;
+    case ALARM:
+      // ครบ 10 วินาที ล้างจำนวนครั้งที่ผิด แล้วกลับ LOCKED
+
+      break;
+  }
+  delay(10);
+}
+`,
+ q:'ถ้าไฟดับแล้วกลับมา ประตูควรเริ่มที่สถานะใด เพราะอะไร',
+ x:[[3,'กรณี 1-2: กด 1 3 4 2 ประตูเปิด 90° ไฟเขียวติด ครบ 5 วินาทีล็อกเอง',T=>{const t=T().run(400);no(near_(t.deg(),0,6),'เริ่มต้นเซอร์โวต้องอยู่ที่ 0°');for(const k of[1,3,4,2])t.sw(k,100);no(near_(t.deg(),90,6),`รหัสถูกแล้วเซอร์โวอยู่ที่ ${Math.round(t.deg())}°`);no(t.stl(6),'ประตูเปิดแล้วไฟเขียวไม่ติด');t.run(3500);no(near_(t.deg(),90,6),'ประตูปิดเร็วกว่า 5 วินาที');t.run(1800);no(near_(t.deg(),0,6)&&!t.stl(6),'ครบ 5 วินาทีแล้วประตูยังไม่ล็อก')}],
+  [3,'กรณี 3-4: ผิดครั้งแรกมีเสียงสั้นและยังใส่ใหม่ได้ ผิด 3 ครั้งเข้า ALARM',T=>{const t=T().run(400);let z=0;const w=()=>{for(const k of[1,1,1])t.sw(k,100);z=0;t.dn(1,true,80);t.run(80,t=>{if(t.freq())z++});t.dn(1,false,0);t.run(300,t=>{if(t.freq())z++})};w();no(z>1,'รหัสผิดแล้วไม่มีเสียง');no(!t.stl(1)&&!t.freq(),'ผิดครั้งแรกยังไม่ควรเข้า ALARM');w();no(!t.stl(1),'ผิด 2 ครั้งยังไม่ควรเข้า ALARM');w();no(t.stl(1)&&t.freq()>0,'ผิดครบ 3 ครั้งแล้วไฟแดงหรือเสียงเตือนไม่ทำงาน')}],
+  [2,'กรณี 5: กดรหัสถูกระหว่าง ALARM ประตูไม่เปิด ครบ 10 วินาทีกลับมาใช้ได้',T=>{const t=T().run(400);for(let i=0;i<12;i++)t.sw(2,100);no(t.stl(1),'ยังเข้า ALARM ไม่ได้');for(const k of[1,3,4,2])t.sw(k,100);no(t.stl(1)&&near_(t.deg(),0,6),'ระหว่าง ALARM กดรหัสแล้วประตูเปิด');t.run(9500);no(!t.stl(1)&&!t.freq(),'ครบ 10 วินาทีแล้วยังเตือนอยู่');for(const k of[1,3,4,2])t.sw(k,100);no(near_(t.deg(),90,6),'หลัง ALARM ใส่รหัสถูกแล้วประตูไม่เปิด')}],
+  [2,'โบนัส: กด 2 หลักแล้วเงียบ 5 วินาที เริ่มใส่รหัสใหม่ได้',T=>{const t=T().run(400).sw(2,100).sw(2,100).run(5600);for(const k of[1,3,4,2])t.sw(k,100);no(near_(t.deg(),90,6),'ค้าง 2 หลักไว้ แล้วใส่รหัสใหม่ไม่ได้')}]],
+ h:['LOCKED: if (k) { code[0] = \'0\' + k; code[1] = 0; n = 1; go(ENTERING); } และ go() ต้องไม่ล้าง n ตอนไป ENTERING','ช่องว่างสามช่องคือ 90 องศา 3 ครั้ง และ 5000 ms','ALARM: if (millis() - enteredAt >= 10000) { wrong = 0; go(LOCKED); } ส่วนโบนัสใช้เงื่อนไขเวลาแบบเดียวกันกับ 5000']},
+{u:4,ws:'4.1',pl:8,t:'รับส่งข้อมูลระหว่าง ESP32 กับ Arduino Nano',k:'UART สายไขว้ แบ่งแรงดัน และโปรโตคอลข้อความ',g:'ปุ่มบนคือ SW1 ปุ่มล่างคือ SW2 ต่อสายเอง: ESP32 ขา 27 (TX) → Nano D2 · Nano D3 → 1 kΩ → ขา 26 (RX) → 2 kΩ → GND · GND ร่วมกัน แล้วแตะ Nano ตัวที่สอง กด “แก้โค้ด Nano” เพื่อเขียนฝั่งที่รับคำสั่ง LED1 LED0 และ CNT?',
+ B:{id:'esp',type:'esp32',x:460,y:0},c:[{id:'nn',type:'nano2',x:0,y:40},{id:'r1',type:'resistor',x:230,y:120,p:{r:1000}},{id:'r2',type:'resistor',x:230,y:220,p:{r:2200}},{id:'b1',type:'button',x:720,y:60},{id:'b2',type:'button',x:720,y:200}],w:'esp.16>b1.1 b1.2>esp.GND2 esp.17>b2.1 b2.2>esp.GND2',
+ nc:`#include <SoftwareSerial.h>
+SoftwareSerial link(2, 3);          // RX = D2, TX = D3
+int count = 0;
+
+void setup() {
+  link.begin(9600);
+  pinMode(13, OUTPUT);
+}
+
+void loop() {
+  if (link.available()) {
+    String cmd = link.readStringUntil(______);
+    cmd.trim();
+    count++;
+    if (cmd == "LED1") {
+      digitalWrite(13, HIGH);
+      link.println("OK");
+    } else if (cmd == "CNT?") {
+      link.println(______);
+    } else {
+      link.println(______);
+    }
+  }
+}
+`,
+ s:`
+// ฝั่ง ESP32: SW1 สลับไฟบน Nano, SW2 ถามจำนวนคำสั่ง
+bool on = false;
+int last1 = HIGH, last2 = HIGH;
+
+void setup() {
+  Serial.begin(115200);
+  Serial2.begin(9600, SERIAL_8N1, ______, ______);   // RX, TX
+  pinMode(16, INPUT_PULLUP);
+  pinMode(17, INPUT_PULLUP);
+}
+
+void loop() {
+  int b1 = digitalRead(16), b2 = digitalRead(17);
+  if (b1 == LOW && last1 == HIGH) {
+    on = !on;
+    Serial2.println(on ? "LED1" : "LED0");
+  }
+  if (b2 == LOW && last2 == HIGH) Serial2.println("CNT?");
+  last1 = b1;
+  last2 = b2;
+
+  // พิมพ์คำสั่งใน Serial Monitor เพื่อส่งให้ Nano ได้ด้วย
+  if (Serial.available()) Serial2.println(Serial.readStringUntil('\\n'));
+
+  if (Serial2.available())
+    Serial.println("Nano: " + Serial2.readStringUntil('\\n'));
+  delay(10);
+}
+`,
+ q:'คำนวณแรงดันที่ขารับของ ESP32 จากตัวต้านทาน 1 kΩ กับ 2 kΩ และทำไมต้องต่อ GND ร่วมกัน',
+ x:[[3,'สายไขว้ถูก มี GND ร่วม และแบ่งแรงดันให้ขา 26 ไม่เกิน 3.3V',T=>{const t=T().run(500),n=t.id2('nano2');no(t.sim.nt(n,'GND')===0||t.sim.nt(n,'GND2')===0,'ยังไม่ได้ต่อ GND ของ Nano กับ GND ของบอร์ดหลัก');t.sw(1,120).run(500);const x=t.w.find(s=>/Nano|แรงดันเข้าขา|จ่ายกระแส/.test(s));no(!x,x);if(t.sim.dirty)t.sim.solve();const v=t.sim.V[t.sim.pinNet[26]];no(v>2.4&&v<3.7,`แรงดันที่ขา 26 คือ ${v.toFixed(1)}V`);no(t.sim.linked(26,n,'D3'),'ขา D3 ของ Nano ยังไม่ต่อกับขา 26')}],
+  [4,'กด SW1 แล้วไฟ D13 บน Nano สลับ และ Nano ตอบ OK',T=>{const t=T().run(500),n=t.id2('nano2'),f=()=>n.sub.P[13]?.val||0;no(!f(),'เริ่มต้นไฟบน Nano ควรดับ');t.sw(1,120).run(400);no(f(),'กด SW1 แล้วไฟบน Nano ไม่ติด');no(/Nano: OK/.test(t.out),'Serial Monitor ยังไม่แสดง Nano: OK');t.sw(1,120).run(400);no(!f(),'กด SW1 ครั้งที่สอง (LED0) ไฟบน Nano ไม่ดับ');no((t.out.match(/Nano: OK/g)||[]).length===2,'คำสั่ง LED0 ต้องได้คำตอบ OK ด้วย')}],
+  [3,'CNT? ตอบจำนวนคำสั่ง และคำสั่งผิด ABC ตอบ ERR',T=>{const t=T().run(500).sw(1,120).run(300).sw(1,120).run(300).sw(2,120).run(400);no(/Nano: 3\s/.test(t.out),'ส่งไป 2 คำสั่งแล้วถาม CNT? ต้องตอบ 3');t.sim.rx.push(...bytes('ABC\n'));t.run(1500);no(/Nano: ERR/.test(t.out),'ส่ง ABC แล้วต้องตอบ ERR')}]],
+ h:['สายไขว้เสมอ: ขาส่งของฝั่งหนึ่งไปขารับของอีกฝั่ง Serial2.begin(..., 26, 27) ใส่ขารับก่อนขาส่ง','Nano ส่ง 5V ต้องผ่านตัวต้านทาน: D3 → r1 → ขา 26 และขา 26 → r2 → GND (ตั้งค่าตัวต้านทานเองได้ 2 kΩ)','ฝั่ง Nano: readStringUntil(\'\\n\') · println(count) · println("ERR") แล้วเพิ่ม else if (cmd == "LED0") เอง']},
+{u:4,ws:'4.2',pl:9,t:'เครื่องวัดระดับน้ำ MPU6050 บนจอ OLED',k:'บัส I2C แอดเดรส และการอ่านรีจิสเตอร์',g:'จอ OLED 0x3C และ MPU6050 0x68 ใช้สาย SDA SCL ชุดเดียวกัน แสดงมุมเป็นองศา เอียงไม่เกิน 3° ขึ้น LEVEL เกินนั้นขึ้น TILT และเอียงเกิน 20° มีเสียงเตือน',
+ c:[M_('mp','mpu6050',480)],w:OLW+BZW+'21>mp.SDA 22>mp.SCL L3V3_1>mp.VCC LGND_1>mp.GND',
+ s:`
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+Adafruit_SSD1306 oled(128, 64, &Wire, -1);
+
+void mpuBegin() {
+  Wire.beginTransmission(0x68);
+  Wire.write(______); Wire.write(0);      // ปลุกเซนเซอร์
+  Wire.endTransmission();
+}
+
+float readAngle() {
+  Wire.beginTransmission(0x68);
+  Wire.write(______);                     // เริ่มที่ค่าความเร่งแกน X
+  Wire.endTransmission(false);
+  Wire.requestFrom(0x68, ______);         // X Y Z แกนละ 2 ไบต์
+  int16_t ax = Wire.read() << 8 | Wire.read();
+  int16_t ay = Wire.read() << 8 | Wire.read();
+  int16_t az = Wire.read() << 8 | Wire.read();
+  return atan2(ax, az) * 180.0 / PI;
+}
+
+void setup() {
+  Serial.begin(115200);
+  Wire.begin(21, 22);
+  for (byte a = 1; a < 127; a++) {        // ใครอยู่บนบัสบ้าง
+    Wire.beginTransmission(a);
+    if (Wire.endTransmission() == 0) {
+      Serial.print("พบที่ 0x");
+      Serial.println(a, HEX);
+    }
+  }
+  oled.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+  oled.setTextColor(SSD1306_WHITE);
+  ledcAttach(5, 2000, 8);
+  mpuBegin();
+}
+
+void loop() {
+  float angle = readAngle();
+  oled.clearDisplay();
+  oled.setTextSize(2);
+  oled.setCursor(0, 0);
+  oled.print(angle, 1);
+  // ฟองอากาศเลื่อนตามมุม
+  oled.drawRect(4, 24, 120, 16, SSD1306_WHITE);
+  oled.fillCircle(constrain(64 - (int)angle, 12, 116), 32, 6, SSD1306_WHITE);
+  // แถวล่าง: LEVEL เมื่อเอียงไม่เกิน 3 องศา นอกนั้น TILT
+
+  oled.display();
+  // โบนัส: เอียงเกิน 20 องศา ให้ Buzzer ดัง
+
+  delay(100);
+}
+`,
+ q:'OLED กับ MPU6050 ใช้สาย SDA SCL เดียวกัน ทำไมข้อมูลจึงไม่ปนกัน',
+ x:[[4,'มุมบนจอตรงกับมุมจริงที่ 0 15 30 และ −15 องศา (คลาดเคลื่อนไม่เกิน 2)',T=>{const t=T();for(const v of[0,15,30,-15]){t.set('mpu6050','roll',0).set('mpu6050','pitch',v).run(700);const m=/-?\d+\.\d/.exec(t.oled());no(m,'จอยังไม่แสดงมุมเป็นตัวเลข เช่น 15.0');no(near_(Math.abs(+m[0]),Math.abs(v),2),`เอียง ${v}° แต่จอแสดง ${m[0]}`)}}],
+  [4,'ขึ้น LEVEL เมื่อราบ และ TILT เมื่อเอียงเกิน 3 องศาทั้งสองด้าน',T=>{const t=T();for(const[v,w]of[[1,'LEVEL'],[8,'TILT'],[-8,'TILT'],[0,'LEVEL']]){t.set('mpu6050','pitch',v).run(600);const s=t.oled();no(s.toUpperCase().includes(w)&&!s.toUpperCase().includes(w==='LEVEL'?'TILT':'LEVEL'),`เอียง ${v}° จอต้องขึ้น ${w}`)}}],
+  [2,'เอียงเกิน 20 องศา Buzzer ดัง กลับมาราบแล้วเงียบ',T=>{const t=T(),f=v=>t.set('mpu6050','pitch',v).run(600).freq();no(!f(5),'เอียงเล็กน้อยไม่ควรมีเสียง');no(f(28)>0&&f(-28)>0,'เอียงเกิน 20° แล้วไม่มีเสียงครบทั้งสองด้าน');no(!f(0),'กลับมาราบแล้วเสียงยังดัง')}]],
+ h:['รีจิสเตอร์ปลุกคือ 0x6B ค่าความเร่งเริ่มที่ 0x3B และอ่าน 3 แกน × 2 ไบต์ = 6','oled.setCursor(0, 48); oled.print(abs(angle) <= 3 ? "LEVEL" : "TILT");','ledcWriteTone(5, abs(angle) > 20 ? 2000 : 0);']},
+{u:4,ws:'4.3',pl:10,t:'ป้ายอุณหภูมิด้วย SPI',k:'SPI สาย CS และการ์ด microSD',g:'จอ MAX7219 (CS ขา 5) และการ์ด microSD (CS ขา 4) ใช้ขา 18 กับ 23 ร่วมกัน สลับแสดงอุณหภูมิ เช่น 28.0C กับความชื้น เช่น 65 H ทุก 3 วินาที และบันทึก อุณหภูมิ,ความชื้น ลง /log.txt ทุก 10 วินาที DHT11 ขา 32',
+ c:[M_('sd','sdcard',480)],w:MXW+DHW(32)+sdW,
+ s:`
+#include <LedControl.h>
+#include <DHT.h>
+#include <SPI.h>
+#include <SD.h>
+LedControl lc = LedControl(23, 18, 5, 1);     // DIN CLK CS
+DHT dht(32, DHT11);
+unsigned long lastSwap = 0, lastLog = 0;
+bool showTemp = true;
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+  lc.shutdown(0, false);
+  lc.setIntensity(0, 8);
+  lc.clearDisplay(0);
+}
+
+void saveLog(float t, float h) {
+  if (SD.begin(4)) {                         // CS ของการ์ด = ขา 4
+    File f = SD.open("/log.txt", ______);
+    f.println(String(t) + "," + String(h));
+    f.close();
+    SD.end();
+  } else Serial.println("ไม่พบการ์ด");
+  SPI.end();                                 // คืนขา 18 และ 23 ให้จอ MAX7219
+  pinMode(18, OUTPUT);
+  pinMode(23, OUTPUT);
+}
+
+void loop() {
+  float t = dht.readTemperature();
+  float h = dht.readHumidity();
+
+  if (millis() - lastSwap >= ______) {
+    lastSwap = millis();
+    showTemp = !showTemp;
+  }
+
+  if (showTemp) {
+    int t10 = t * 10;                          // 28.4 → 284
+    lc.setDigit(0, 0, t10 / 100, false);
+    lc.setDigit(0, 1, (t10 / 10) % 10, true);
+    lc.setDigit(0, 2, t10 % 10, false);
+    lc.setChar(0, 3, 'C', false);
+  } else {
+    // แสดงความชื้น เช่น "65 H"
+
+  }
+
+  if (millis() - lastLog >= ______) {
+    lastLog = millis();
+    saveLog(t, h);
+  }
+  delay(50);
+}
+`,
+ q:'MAX7219 กับการ์ด SD ใช้ขา 18 และ 23 ร่วมกัน ทำไมข้อมูลจึงไม่ไปผิดอุปกรณ์',
+ x:[[3,'จอแสดงอุณหภูมิแบบ 31.0C ตรงกับเซนเซอร์',T=>{const t=T().set('dht','t',31).run(2200),d=[0,1,2,3].map(i=>t.dig(i));no(MXF.indexOf(d[0]&127)===3&&MXF.indexOf(d[1]&127)===1&&d[1]&128&&MXF.indexOf(d[2]&127)===0,'จอยังไม่แสดง 31.0');no(d[3]===13,'หลักที่ 4 ต้องเป็นตัว C')}],
+  [3,'สลับอุณหภูมิกับความชื้นทุก 3 วินาที ความชื้นลงท้ายด้วย H',T=>{const t=T().set('dht','h',47),s=[];t.run(19600,t=>{const v=t.dig(3)===13?'C':(t.dig(3)&127)===0x37?'H':0;if(v&&s.at(-1)?.v!==v)s.push({v,at:t.ms})});no(s.length>=6,s.length>=4?'จอหยุดเปลี่ยนหลังบันทึกลงการ์ด ต้องคืนขา 18 และ 23 ให้จอ':'จอยังไม่สลับระหว่าง C กับ H');no(every_(gaps(s),3000,120),`สลับทุก ${(gaps(s)[0]/1000).toFixed(1)} วินาที`);const q=T().set('dht','h',47).run(4500);no(MXF.indexOf(q.dig(0)&127)===4&&MXF.indexOf(q.dig(1)&127)===7,'ความชื้นต้องอยู่สองหลักแรก เช่น 47 H')}],
+  [4,'บันทึกต่อท้าย /log.txt ทุก 10 วินาที ไม่เขียนทับของเดิม',T=>{const t=T().set('dht','t',25).set('dht','h',60).run(16000);t.set('dht','t',36).run(16500);const L=(t.file('log.txt')||'').trim().split('\n').filter(x=>/^\d+(\.\d+)?,\d+(\.\d+)?\s*$/.test(x.trim()));no(L.length,'ยังไม่มีข้อมูลในไฟล์ log.txt');no(L.length===3,`32 วินาทีควรได้ 3 บรรทัด ตอนนี้มี ${L.length}`);no(near_(parseFloat(L[0]),25,1)&&near_(parseFloat(L[2]),36,1),'ค่าในไฟล์ไม่ตรงกับเซนเซอร์')}]],
+ h:['3 วินาที = 3000 และ 10 วินาที = 10000 ms','ต่อท้ายไฟล์ใช้ FILE_APPEND ส่วน FILE_WRITE จะเริ่มไฟล์ใหม่ทุกครั้ง จอกับการ์ดใช้ขาร่วมกัน จึงเปิดการ์ดเฉพาะตอนบันทึก','int hh = h; lc.setDigit(0, 0, hh / 10, false); lc.setDigit(0, 1, hh % 10, false); lc.setChar(0, 2, \' \', false); lc.setChar(0, 3, \'H\', false);']},
+{u:5,ws:'5.1',pl:11,t:'เครื่องบันทึกข้อมูลพร้อมเวลา',k:'ค่าเฉลี่ยเคลื่อนที่ DS1302 และไฟล์ CSV',g:'อ่าน DHT11 (ขา 32) LDR (ขา 34) ความชื้นดิน (ขา 36) กรองค่าแสงด้วยค่าเฉลี่ย 10 ค่า ประทับเวลาจาก DS1302 แล้วบันทึก /data.csv ทุก 10 วินาที ถ้าการ์ดมีปัญหาให้ไฟขา 2 ติด',
+ c:[M_('sd','sdcard',480),M_('tc','ds1302',660),M_('so','soil',820)],w:DHW(32)+LDW+sdW+SOW+'L3V3_7>tc.VCC LGND_7>tc.GND 14>tc.CLK 27>tc.DAT 13>tc.RST',
+ s:`
+#include <DHT.h>
+#include <SPI.h>
+#include <SD.h>
+#include <ThreeWire.h>
+#include <RtcDS1302.h>
+ThreeWire wire(27, 14, 13);              // DAT CLK RST
+RtcDS1302<ThreeWire> rtc(wire);
+DHT dht(32, DHT11);
+
+const int N = 10;
+int buf[N];
+int idx = 0;
+long sum = 0;
+unsigned long lastLog = 0;
+
+int smooth(int x) {
+  sum = sum - buf[idx] + x;              // ลบค่าเก่าสุด บวกค่าใหม่
+  buf[idx] = x;
+  idx = (idx + 1) % ______;
+  return sum / N;
+}
+
+String stamp() {
+  RtcDateTime n = rtc.GetDateTime();
+  char s[20];
+  sprintf(s, "%04d-%02d-%02d %02d:%02d:%02d",
+          n.Year(), n.Month(), n.Day(), n.Hour(), n.Minute(), n.Second());
+  return s;
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(2, OUTPUT);
+  dht.begin();
+  rtc.Begin();
+  RtcDateTime t(__DATE__, __TIME__);
+  if (rtc.GetDateTime() < t) rtc.SetDateTime(t);
+  if (!SD.begin(4)) { digitalWrite(2, HIGH); return; }
+  if (!SD.exists("/data.csv")) {
+    File f = SD.open("/data.csv", FILE_WRITE);
+    f.println("______");                 // หัวตาราง: time,temp_c,humid_pct,light,soil
+    f.close();
+  }
+}
+
+void loop() {
+  int light = smooth(analogRead(34));
+  if (millis() - lastLog >= ______) {
+    lastLog = millis();
+    String row = stamp() + "," + String(dht.readTemperature(), 1) + ","
+               + String(dht.readHumidity(), 0) + "," + light + "," + analogRead(36);
+    File f = SD.open("/data.csv", ______);
+    if (!f) { digitalWrite(2, HIGH); return; }
+    f.println(row);
+    f.______();
+    Serial.println(row);
+  }
+  delay(50);
+}
+`,
+ q:'บันทึกทุก 10 วินาที แถวละ 50 ไบต์ 1 ชั่วโมงได้กี่แถว และไฟล์ใหญ่เท่าใด',
+ x:[[4,'ไฟล์ data.csv มีหัวตารางบรรทัดเดียว และข้อมูลครบ 5 คอลัมน์ตรงกับเซนเซอร์',T=>{const t=T().set('dht','t',29).set('dht','h',66).set('soil','m',20).run(22500),f=t.file('data.csv');no(f,'ยังไม่มีไฟล์ data.csv');const L=f.trim().split(/\r?\n/);no(/^time,temp_c,humid_pct,light,soil$/.test(L[0].trim()),'บรรทัดแรกต้องเป็น time,temp_c,humid_pct,light,soil');const D=L.slice(1);no(D.length>=2&&D.every(x=>/^\d{4}-/.test(x)),'ยังไม่มีข้อมูล หรือมีหัวตารางซ้ำ');const c=D[1].split(',');no(c.length===5,`แต่ละแถวต้องมี 5 คอลัมน์ ตอนนี้มี ${c.length}`);no(near_(+c[1],29,1)&&near_(+c[2],66,1),'อุณหภูมิหรือความชื้นไม่ตรงกับเซนเซอร์');no(near_(+c[4],3415,120),'ค่าความชื้นดินไม่ตรงกับเซนเซอร์ที่ขา 36')}],
+  [3,'บันทึกทุก 10 วินาที เวลาในไฟล์เดินถูกต้อง',T=>{const t=T().run(43000),D=(t.file('data.csv')||'').trim().split(/\r?\n/).slice(1).map(x=>Date.parse(x.split(',')[0].replace(' ','T')+'Z'));no(D.length===4,`43 วินาทีควรได้ 4 แถว ตอนนี้มี ${D.length}`);no(D[0]>Date.UTC(2020,0,1),'เวลาเป็นปี 2000 แสดงว่ายังไม่ได้ตั้งนาฬิกา');no(D.slice(1).every((x,i)=>near_(x-D[i],10000,1100)),'เวลาระหว่างแถวไม่ใช่ 10 วินาที')}],
+  [3,'กรองค่าแสงด้วยค่าเฉลี่ย 10 ค่า และไฟขา 2 ติดเมื่อไม่มีการ์ด',T=>{const t=reT(T,p=>{p.comps=p.comps.filter(c=>c.type!=='sdcard');p.wires=p.wires.filter(w=>!/^sd\./.test(w.a)&&!/^sd\./.test(w.b))}).run(1500);no(t.k2(),'ถอดการ์ดออกแล้วไฟขา 2 ไม่ติดเตือน');const a=T().set('ldr','lux',80).run(9700);a.set('ldr','lux',5);a.run(900);const D=(a.file('data.csv')||'').trim().split(/\r?\n/).slice(1);no(D.length,'ยังไม่มีข้อมูลในไฟล์');const v=+D[0].split(',')[3];no(v>150,'ค่าแสงยังกระโดดทันที ต้องเฉลี่ย 10 ค่าล่าสุด');const b=T().set('ldr','lux',80).run(11000);const u=+(b.file('data.csv')||'').trim().split(/\r?\n/)[1].split(',')[3];no(u>2500,'ค่าแสงเฉลี่ยต่ำเกินจริง ตรวจสูตรในฟังก์ชัน smooth()');no(v<u-150,'ค่าแสงไม่เปลี่ยนตามเซนเซอร์')}]],
+ h:['ตำแหน่ง idx วนอยู่ใน 0 ถึง N−1 ด้วย (idx + 1) % N','หัวตารางต้องตรงกับลำดับค่าใน row และเขียนเฉพาะตอนยังไม่มีไฟล์','10 วินาที = 10000 · เขียนต่อท้ายด้วย FILE_APPEND · ปิดไฟล์ด้วย f.close()']},
+{u:6,ws:'6.1',pl:13,t:'รีโมตบ้านอัจฉริยะบนหน้าเว็บ',k:'Wi-Fi แบบ Access Point WebServer และเส้นทาง HTTP',g:'บอร์ดปล่อย Wi-Fi เอง หน้าเว็บสั่งรีเลย์ 1 (ขา 4) รีเลย์ 2 (ขา 33) และไฟ RGB (ขา 32 12 27) พร้อมแสดงอุณหภูมิจาก DHT11 (ขา 25) รีเลย์และ RGB ทำงานเมื่อ LOW เปิดหน้าเว็บได้ที่แท็บ IoT',
+ w:'4>RL_1 33>RL_2 R5V_16>RL1_COM R5V_15>RL2_COM RL1_NO>la1.+ RL2_NO>la2.+ RGND_16>la1.− RGND_15>la2.− '+RGW+DHW(25),
+ c:[{id:'la1',type:'lamp',x:2280,y:1420},{id:'la2',type:'lamp',x:2070,y:1420}],
+ s:`
+#include <WiFi.h>
+#include <WebServer.h>
+#include <DHT.h>
+WebServer server(80);
+DHT dht(25, DHT11);
+
+void setRGB(int r, int g, int b) {        // LOW = ติด
+  digitalWrite(32, r); digitalWrite(12, g); digitalWrite(27, b);
+}
+
+void page(String msg) {
+  String html = "<h2>STLAB-G01</h2><p>" + msg + "</p>";
+  // แสดงอุณหภูมิจาก DHT11
+
+  html += "<p><a href=/r1on>รีเลย์ 1 เปิด</a> | <a href=/r1off>ปิด</a></p>";
+  html += "<p><a href=/r2on>รีเลย์ 2 เปิด</a> | <a href=/r2off>ปิด</a></p>";
+  html += "<p><a href=/red>แดง</a> | <a href=/green>เขียว</a> | <a href=/blue>น้ำเงิน</a></p>";
+  server.send(200, "text/html; charset=utf-8", html);
+}
+
+void setup() {
+  Serial.begin(115200);
+  dht.begin();
+  int pins[] = { 4, 33, 32, 12, 27 };
+  for (int p : pins) { pinMode(p, OUTPUT); digitalWrite(p, HIGH); }   // ปิดทุกอย่าง
+  WiFi.softAP("STLAB-G01", "______");      // รหัส 8 ตัวขึ้นไป
+  Serial.println(WiFi.softAPIP());
+
+  server.on("/", []() { page("พร้อมทำงาน"); });
+  server.on("/r1on", []() { digitalWrite(4, ______); page("รีเลย์ 1 เปิด"); });
+  server.on("/r1off", []() { digitalWrite(4, HIGH); page("รีเลย์ 1 ปิด"); });
+  // เพิ่ม /r2on /r2off /green /blue และหน้า 404
+
+  server.on("/red", []() { setRGB(______, HIGH, HIGH); page("สีแดง"); });
+  server.begin();
+}
+
+void loop() {
+  ______;                                  // รับคำขอทุกรอบ
+}
+`,
+ q:'ถ้าอยู่บ้าน จะสั่งบอร์ดที่โรงเรียนผ่านหน้าเว็บนี้ได้หรือไม่ เพราะอะไร',
+ x:[[4,'/r1on /r1off /r2on /r2off สั่งรีเลย์ได้ครบ และตอนเปิดเครื่องปิดทุกตัว',T=>{const t=T().run(2000);no(!t.rl(1)&&!t.rl(2),'เปิดเครื่องแล้วรีเลย์ต้องยังไม่ทำงาน');const f=(p,a,b)=>{const r=t.get(p);no(r.code===200,`${p} ตอบรหัส ${r.code}`);no(t.rl(1)===a&&t.rl(2)===b,`เปิด ${p} แล้วรีเลย์ไม่ถูกต้อง`)};f('/r1on',true,false);f('/r2on',true,true);f('/r1off',false,true);f('/r2off',false,false)}],
+  [3,'/red /green /blue เปลี่ยนสี RGB ทีละสี',T=>{const t=T().run(2000);for(const[p,k,n]of[['/red','R','แดง'],['/green','G','เขียว'],['/blue','B','น้ำเงิน']]){no(t.get(p).code===200,`ยังไม่มีเส้นทาง ${p}`);t.run(300);no(t.rgb()===k,`เปิด ${p} แล้วไฟไม่เป็นสี${n}`)}}],
+  [3,'หน้าแรกแสดงอุณหภูมิจริง และเส้นทางที่ไม่มีตอบ 404',T=>{const t=T().set('dht','t',34).run(2500),r=t.get('/');no(r.code===200&&/34/.test(r.body),'หน้าแรกยังไม่แสดงอุณหภูมิ 34 ตามเซนเซอร์');no(t.get('/abc').code===404,'เปิด /abc ต้องตอบรหัส 404')}]],
+ h:['รหัสผ่านอย่างน้อย 8 ตัว รีเลย์และไฟ RGB ของบอร์ดนี้ทำงานเมื่อ LOW','loop() มีบรรทัดเดียวคือ server.handleClient() ถ้ามี delay() ยาวหน้าเว็บจะค้าง','html += "<p>อุณหภูมิ " + String(dht.readTemperature(), 1) + " °C</p>"; และ server.onNotFound([]() { server.send(404, "text/plain", "404"); });']},
+{u:6,ws:'6.2',pl:14,t:'ส่งข้อมูลเซนเซอร์ขึ้นแดชบอร์ด MQTT',k:'Publish Subscribe และหัวข้อแบบลำดับชั้น',g:'ส่ง temp hum light soil ทุก 5 วินาทีที่ ben2/emb/gXX/… รับคำสั่ง ON OFF ที่ …/cmd สั่งรีเลย์ 1 (ขา 4 ทำงานเมื่อ LOW) และรายงานกลับที่ …/status เปลี่ยน g01 เป็นเลขกลุ่มของตนเอง',
+ c:[M_('so','soil',820)],w:'4>RL_1 '+DHW(32)+LDW+SOW,
+ d:[{k:'sw',t:'ben2/emb/g01/cmd'}],
+ s:`
+#include <WiFi.h>
+#include <PubSubClient.h>
+#include <DHT.h>
+WiFiClient net;
+PubSubClient client(net);
+DHT dht(32, DHT11);
+unsigned long last = 0;
+
+void onMsg(char* topic, byte* p, unsigned int n) {
+  String m;
+  for (unsigned int i = 0; i < n; i++) m += (char)p[i];
+  // ON เปิดรีเลย์ OFF ปิดรีเลย์ แล้วรายงาน RELAY ON หรือ RELAY OFF ที่หัวข้อ status
+
+}
+
+void reconnect() {
+  while (!client.connected()) {
+    if (client.connect("ben2-g01-xyz"))        // ชื่อต้องไม่ซ้ำกลุ่มอื่น
+      client.subscribe("ben2/emb/g01/cmd");
+    else delay(2000);
+  }
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(4, OUTPUT);
+  digitalWrite(4, HIGH);                       // รีเลย์ปิด
+  dht.begin();
+  WiFi.begin("BEN2-Lab", "ben2iot2");
+  while (WiFi.status() != WL_CONNECTED) delay(300);
+  client.setServer("broker.hivemq.com", ______);
+  client.setCallback(onMsg);
+}
+
+void loop() {
+  if (!client.connected()) reconnect();
+  client.______();
+  if (millis() - last >= 5000) {
+    last = millis();
+    client.publish("ben2/emb/g01/temp", String(dht.readTemperature(), 1).c_str());
+    // ส่ง hum (ความชื้น) light (ขา 34) soil (ขา 36)
+
+  }
+}
+`,
+ q:'ใครบ้างที่อาจเห็นข้อมูลของเราบนโบรกเกอร์สาธารณะ และควรระวังอะไร',
+ x:[[4,'ส่ง temp hum light soil ครบ 4 ค่า ตรงกับเซนเซอร์',T=>{const t=T().set('dht','t',30).set('dht','h',58).set('soil','m',90).run(9000),f=(k,v,e)=>{const x=parseFloat(t.last(k).s);no(near_(x,v,e),`หัวข้อ ${k} ส่ง ${t.last(k).s}`)};f('temp',30,1);f('hum',58,1.1);f('soil',1466,130);no(Number.isFinite(parseFloat(t.last('light').s)),'หัวข้อ light ยังไม่มีตัวเลข')}],
+  [3,'ส่ง ON และ OFF ที่หัวข้อ cmd แล้วรีเลย์ทำงานตาม',T=>{const t=T().run(5000);no(!t.rl(1),'เริ่มต้นรีเลย์ต้องปิด');t.cmd('ON');no(t.rl(1),'ส่ง ON แล้วรีเลย์ไม่ทำงาน');t.cmd('OFF');no(!t.rl(1),'ส่ง OFF แล้วรีเลย์ไม่ปิด')}],
+  [3,'รายงานสถานะกลับที่หัวข้อ status ทุกครั้งที่ได้รับคำสั่ง',T=>{const t=T().run(5000).cmd('ON');no(/RELAY ON/i.test(t.last('status').s),'สั่ง ON แล้ว status ต้องเป็น RELAY ON');t.cmd('OFF');no(/RELAY OFF/i.test(t.last('status').s),'สั่ง OFF แล้ว status ต้องเป็น RELAY OFF')}]],
+ h:['MQTT แบบไม่เข้ารหัสใช้พอร์ต 1883 และต้องเรียก client.loop() ทุกรอบจึงจะรับข้อความได้','digitalWrite(4, m == "ON" ? LOW : HIGH); client.publish("ben2/emb/g01/status", m == "ON" ? "RELAY ON" : "RELAY OFF");','client.publish("ben2/emb/g01/soil", String(analogRead(36)).c_str()); ทำแบบเดียวกันกับ hum และ light']},
+{u:6,ws:'6.3',pl:15,t:'เครื่องวัดสวนแบบประหยัดและปลอดภัย',k:'Deep Sleep RTC_DATA_ATTR และหัวข้อเดายาก',g:'ตื่นทุก 60 วินาที วัดความชื้นดิน (ขา 36) ส่ง เลขรอบ,ค่า เช่น 3,1830 แล้วหลับ เลขรอบต้องไม่หาย และใช้หัวข้อที่มีรหัสสุ่ม เช่น ben2/emb/g01-k7q2/soil',
+ c:[M_('so','soil',820)],w:SOW,
+ s:`
+#include <WiFi.h>
+#include <PubSubClient.h>
+#define TOPIC_SOIL "ben2/emb/g01/soil"     // เติมรหัสสุ่ม 4 ตัว เช่น g01-k7q2
+WiFiClient net;
+PubSubClient client(net);
+RTC_DATA_ATTR int ______ = 0;              // จำค่าไว้แม้หลับ
+
+void connectWiFiAndMQTT() {
+  WiFi.begin("BEN2-Lab", "ben2iot2");
+  while (WiFi.status() != WL_CONNECTED) delay(100);
+  client.setServer("broker.hivemq.com", 1883);
+  client.connect("ben2-g01-xyz");
+}
+
+void setup() {
+  Serial.begin(115200);
+  bootCount++;
+  int soil = analogRead(36);
+  connectWiFiAndMQTT();
+  client.publish(TOPIC_SOIL, (String(bootCount) + "," + soil).c_str());
+  delay(100);                              // รอส่งให้เสร็จ
+  esp_sleep_enable_timer_wakeup(______ * 1000000ULL);
+  ______();
+}
+
+void loop() {}                             // ไม่ถูกเรียก
+`,
+ q:'ทำงาน 3 วินาทีที่ 120 mA หลับ 57 วินาทีที่ 5 mA กระแสเฉลี่ยเท่าใด ถ่าน 2000 mAh ใช้ได้กี่วัน',
+ x:[[4,'ตื่นมาส่ง เลขรอบ,ค่า และเลขรอบเพิ่ม 1, 2, 3',T=>{const t=T().set('soil','m',50).run(130000);const a=t.mq.filter(m=>/^ben2\/emb\/[^/]+\/soil$/.test(m.t)).map(m=>m.s);no(a.length,'ยังไม่มีข้อความในหัวข้อ …/soil');no(a.length>=3,`ผ่านไป 130 วินาที ส่งได้ ${a.length} ครั้ง ต้องตื่นมาส่งทุก 60 วินาที`);no(a.slice(0,3).map(x=>x.split(',')[0]).join()==='1,2,3','เลขรอบที่ส่ง: '+a.slice(0,3).join(' | ')+' ต้องเก็บด้วย RTC_DATA_ATTR');no(near_(+a[1].split(',')[1],2580,140),'ค่าหลังจุลภาคต้องเป็นความชื้นดินจากขา 36')}],
+  [3,'หลับจริงระหว่างรอ และตื่นทุก 60 วินาที ช่วงตื่นไม่เกิน 5 วินาที',T=>{let on=0,n=0;const t=T(),w=[];let p=0;t.run(125000,t=>{const z=t.sim.zz!==undefined;n++;if(!z)on++;if(p&&!z)w.push(t.ms);p=z});no(w.length>=1,'บอร์ดยังไม่หลับ หรือหลับแล้วไม่ตื่น');no(w.length>=2&&near_(w[1]-w[0],62000,3500),'ระยะห่างการตื่นยังไม่ใช่ 60 วินาที หน่วยของคำสั่งคือไมโครวินาที');no(on*10/(w.length+1)<=5000,'ช่วงที่ตื่นนานเกินไป')}],
+  [3,'หัวข้อ MQTT มีรหัสสุ่มอย่างน้อย 4 ตัวต่อท้ายชื่อกลุ่ม',T=>{const t=T().run(4000),x=t.mq.find(m=>/soil$/.test(m.t));no(x,'ยังไม่มีข้อความในหัวข้อ …/soil');const m=/^ben2\/emb\/g\d+-([a-z0-9]{4,})\/soil$/i.exec(x.t);no(m,'หัวข้อตอนนี้คือ '+x.t+' ยังเดาง่าย');no(!/^k7q2$/i.test(m[1]),'ตั้งรหัสสุ่มของกลุ่มเอง อย่าใช้ตัวอย่างในโจทย์');no(/\d/.test(m[1])&&/[a-z]/i.test(m[1]),'รหัสสุ่มควรมีทั้งตัวอักษรและตัวเลข')}]],
+ h:['ตัวแปรในช่องแรกต้องเป็นชื่อเดียวกับที่ setup() ใช้ คือ bootCount','60 วินาที = 60 × 1,000,000 ไมโครวินาที แล้วสั่งหลับด้วย esp_deep_sleep_start()','เปลี่ยน TOPIC_SOIL เป็น g01- ตามด้วยตัวอักษรปนตัวเลขที่กลุ่มคิดเอง']},
+{u:7,ws:'7.1',pl:16,t:'ด่านอุปกรณ์ขับเคลื่อน 4 ด่าน',k:'รีเลย์ เซอร์โว สเต็ปเปอร์ และ DC มอเตอร์',g:'SW1 สลับรีเลย์ปั๊ม (ขา 4) SW2 สลับเซอร์โว 0° กับ 90° (ขา 23) SW3 หมุนสเต็ปเปอร์ครั้งละ 1/8 รอบ (ขา 13 14 25 26) และลูกบิดขา 35 คุมความเร็ว DC มอเตอร์ (ขา 27 33)',
+ w:'16>SW_1 17>SW_2 18>SW_3 4>RL_1 R5V_16>RL1_COM RL1_NO>pu.+ RGND_16>pu.− '+SVW(23)+'R5V_3>STEP_VCC RGND_7>STEP_GND 13>STEP_IN1 14>STEP_IN2 25>STEP_IN3 26>STEP_IN4 R5V_5>DC_VCC R3V3_12>DC_ENA RGND_11>DC_GND 27>DC_IN1 33>DC_IN2 MOT_+>mo.+ MOT_−>mo.− '+PTW,
+ c:[{id:'pu',type:'motor',x:2260,y:1420,p:{as:'pump'}},{id:'mo',type:'motor',x:2280,y:-160,p:{as:'fan'}}],
+ s:`
+#include <ESP32Servo.h>
+#include <Stepper.h>
+const int STEPS = 2048;                       // 1 รอบ
+Stepper disk(STEPS, 13, 25, 14, 26);          // IN1 IN3 IN2 IN4
+Servo lid;
+bool pump = false, opened = false;
+int last[3] = { HIGH, HIGH, HIGH };
+
+bool pressed(int i) {                         // SW1-SW3 = ขา 16 17 18
+  int v = digitalRead(16 + i);
+  bool p = (v == LOW && last[i] == HIGH);
+  last[i] = v;
+  return p;
+}
+
+void setup() {
+  for (int i = 0; i < 3; i++) pinMode(16 + i, INPUT_PULLUP);
+  pinMode(4, OUTPUT);
+  digitalWrite(4, HIGH);                      // รีเลย์ปิด (ทำงานเมื่อ LOW)
+  lid.attach(______);
+  lid.write(0);
+  disk.setSpeed(10);
+  pinMode(33, OUTPUT);
+  digitalWrite(33, LOW);
+  ledcAttach(27, 1000, 8);                    // ความเร็ว DC มอเตอร์ 0-255
+}
+
+void loop() {
+  // ด่าน 1 รีเลย์ + ปั๊ม
+  if (pressed(0)) {
+    pump = !pump;
+    digitalWrite(4, pump ? ______ : HIGH);
+  }
+  // ด่าน 2 เซอร์โว
+  if (pressed(1)) {
+    opened = !opened;
+    lid.write(opened ? ______ : 0);
+  }
+  // ด่าน 3 สเต็ปเปอร์ 1/8 รอบ
+  if (pressed(2)) disk.step(______);
+
+  // ด่าน 4 และด่านพิเศษ: ลูกบิดคุมความเร็ว
+  int v = analogRead(35);
+  ledcWrite(27, map(v, 0, 4095, 0, ______));
+  delay(10);
+}
+`,
+ q:'ระหว่าง disk.step() ทำงาน กดปุ่มอื่นได้ไหม เพราะอะไร',
+ x:[[2,'ด่าน 1: SW1 เปิดและปิดปั๊มผ่านรีเลย์',T=>{const t=T().run(400),f=()=>Math.abs(t.sim.mot.pu||0)>3;no(!f(),'เริ่มต้นปั๊มต้องหยุด');t.sw(1,120);no(f(),'กด SW1 แล้วปั๊มไม่ทำงาน');t.sw(1,120);no(!f(),'กด SW1 ซ้ำแล้วปั๊มไม่หยุด')}],
+  [2,'ด่าน 2: SW2 เปิดฝา 90° และปิดกลับ 0°',T=>{const t=T().run(400);no(near_(t.deg(),0,6),'เริ่มต้นเซอร์โวต้องอยู่ที่ 0°');t.sw(2,120);no(near_(t.deg(),90,6),`กด SW2 ได้ ${Math.round(t.deg())}°`);t.sw(2,120);no(near_(t.deg(),0,6),'กดซ้ำแล้วฝาไม่ปิด')}],
+  [3,'ด่าน 3: SW3 หมุนจานครั้งละ 1/8 รอบ (45 องศา)',T=>{const t=T().run(400),g=()=>Math.abs(t.has('stepper').ang||0);t.dn(3,true,120);t.dn(3,false,1500);no(near_(g(),45,2),`กดครั้งเดียวหมุนได้ ${Math.round(g())} องศา`);t.dn(3,true,120);t.dn(3,false,1500);no(near_(g(),90,3),`กดสองครั้งหมุนได้ ${Math.round(g())} องศา`)}],
+  [3,'ด่าน 4: ลูกบิดคุมความเร็วจากหยุดถึงเต็มที่',T=>{const t=T(),f=v=>{t.set('pot','v',v).run(500);return Math.abs(t.sim.mot.mo||0)},a=f(0),b=f(50),c=f(100);no(a<.4,'หมุนต่ำสุดแล้วมอเตอร์ยังไม่หยุด');no(b>c*.35&&b<c*.7,'หมุนครึ่งทางต้องได้ราวครึ่งความเร็ว');const p=t.sim.P[27];no(c>2&&p?.duty>.97,'หมุนสุดแล้วยังไม่ถึงความเร็วเต็มที่')}]],
+ h:['เซอร์โวอยู่ขา 23 เปิดฝา 90 องศา รีเลย์ทำงานเมื่อ LOW','1/8 รอบ = 2048 ÷ 8 = 256 ก้าว เขียน STEPS / 8 ก็ได้','PWM 8 บิตมีค่าสูงสุด 255']},
+{u:7,ws:'7.2',pl:16,t:'ภารกิจที่ 1 ที่ให้อาหารปลาอัตโนมัติ',k:'เครื่องสถานะ WAIT FEED LOCK',g:'ให้อาหารทุก 30 วินาที หรือกด SW1 (ขา 16) ให้ทันทีภายใน 1 วินาที เปิดฝาด้วยเซอร์โวขา 13 หมุนไป 90° นาน 1 วินาทีแล้วปิด ห้ามให้ซ้ำภายใน 10 วินาที จอ LCD แสดงจำนวนครั้งและเวลาครั้งถัดไป',
+ w:'16>SW_1 '+SVW(13)+LCW,
+ s:`
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <ESP32Servo.h>
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+Servo lid;
+enum State { WAIT, FEED, LOCK };
+State st = WAIT;
+unsigned long t0 = 0, feedAt = 0, lastLcd = 0;
+int count = 0;
+
+bool sw1() { return digitalRead(16) == LOW; }
+void startFeed() { lid.write(______); feedAt = millis(); }
+
+void updateLCD() {
+  if (millis() - lastLcd < 500) return;
+  lastLcd = millis();
+  long next = 30 - (long)(millis() - t0) / 1000;   // วินาทีที่เหลือ
+  // บรรทัดบน FEED:จำนวนครั้ง บรรทัดล่าง NEXT:เวลาที่เหลือ
+
+}
+
+void setup() {
+  pinMode(16, INPUT_PULLUP);
+  lid.attach(13);
+  lid.write(0);
+  Wire.begin(21, 22);
+  lcd.init();
+  lcd.backlight();
+  t0 = millis();
+}
+
+void loop() {
+  switch (st) {
+    case WAIT:
+      if (millis() - t0 >= ______ || sw1()) { startFeed(); st = FEED; }
+      break;
+    case FEED:
+      if (millis() - feedAt >= 1000) {
+        lid.write(0);
+        count++;
+        t0 = millis();
+        st = ______;
+      }
+      break;
+    case LOCK:
+      // ครบ 10 วินาทีจึงกลับไป WAIT
+
+      break;
+  }
+  updateLCD();
+  delay(10);
+}
+`,
+ q:'ถ้าจะใช้กับบ่อปลาจริงในชุมชน ต้องปรับอะไรบ้าง',
+ x:[[3,'ข้อ 1: ให้อาหารเองทุก 30 วินาที ครบ 3 รอบ',T=>{const t=T(),a=[];let p=0;t.run(97000,t=>{const o=t.deg()>60?1:0;if(o&&!p)a.push(t.ms);p=o});no(a.length===3,`97 วินาที เปิดฝา ${a.length} ครั้ง ต้องได้ 3 ครั้ง`);no(near_(a[0],30000,1500)&&a.slice(1).every((x,i)=>near_(x-a[i],31000,1600)),'ระยะห่างของการให้อาหารไม่ใช่ 30 วินาที')}],
+  [2,'ข้อ 2: กด SW1 แล้วเปิดฝาภายใน 1 วินาที และปิดเอง',T=>{const t=T().run(3000).dn(1,true,150).dn(1,false,500);no(t.deg()>60,'กด SW1 แล้วฝาไม่เปิดภายใน 1 วินาที');t.run(1600);no(near_(t.deg(),0,8),'ฝาไม่ปิดเอง')}],
+  [3,'ข้อ 3: กด SW1 รัว ๆ ไม่ให้ซ้ำภายใน 10 วินาที หลังจากนั้นให้ได้อีก',T=>{const t=T().run(2000);let n=0,p=0;const f=t=>{const o=t.deg()>60?1:0;if(o&&!p)n++;p=o};const b=t.has('servo')&&t.sim.comps.find(c=>c.id==='esp_sw1');for(let i=0;i<32;i++){b.down=true;t.sim.input();t.run(120,f);b.down=false;t.sim.input();t.run(180,f)}no(n===1,`กดรัว 9.6 วินาที ให้อาหาร ${n} ครั้ง`);t.run(3000,f);no(n===1,'ปล่อยปุ่มแล้วยังให้อาหารซ้ำ');b.down=true;t.sim.input();t.run(300,f);b.down=false;t.sim.input();t.run(800,f);no(n===2,'พ้น 10 วินาทีแล้วกดให้อาหารไม่ได้')}],
+  [2,'ข้อ 4-5: จอ LCD แสดงจำนวนครั้ง และเวลานับถอยหลังเดินตลอด',T=>{const t=T().run(2200),g=()=>{t.lcd();const c=t.has('lcd').lcd,x=c.t.slice(0,16).join(''),y=c.t.slice(c.w,c.w+16).join('');return[+(/\d+/.exec(x)||[NaN])[0],+(/\d+/.exec(y)||[NaN])[0]]};let[a,n]=g();no(a===0,'บรรทัดบนต้องมีจำนวนครั้ง เริ่มที่ 0');no(near_(n,28,1.5),`ผ่านไป 2 วินาที บรรทัดล่างต้องเหลือราว 28 ตอนนี้ ${n}`);t.dn(1,true,150).dn(1,false,2200);[a]=g();no(a===1,`ให้อาหาร 1 ครั้งแล้ว จอแสดง ${a}`);const u=g()[1];t.run(3000);no(near_(u-g()[1],3,1.1),'เวลาบนจอหยุดเดินช่วงพัก')}]],
+ h:['ช่องว่าง: เปิดฝา 90 · ครบ 30000 ms · ให้เสร็จแล้วไป LOCK','case LOCK: if (millis() - t0 >= 10000) st = WAIT; t0 ยังเดินต่อ เวลาครั้งถัดไปจึงนับจากครั้งล่าสุด','lcd.setCursor(0, 0); lcd.print("FEED:"); lcd.print(count); lcd.setCursor(0, 1); lcd.print("NEXT:"); lcd.print(next); lcd.print("  ");']},
+{u:7,ws:'7.3',pl:17,t:'ภารกิจที่ 2 ระบบรดน้ำสวนพฤกษศาสตร์อัจฉริยะ',k:'ช่วงห่างเกณฑ์ เครื่องสถานะ และ MQTT',g:'วัดความชื้นดินขา 36 แสดงบน LCD เปิดปั๊ม (รีเลย์ขา 4) เมื่อค่าเกิน 3000 (แห้ง) ปิดเมื่อต่ำกว่า 2200 หรือครบ 20 วินาที พัก 10 วินาทีก่อนวัดใหม่ ส่งค่าที่ ben2/emb/gXX/soil และสถานะ ON OFF ที่ …/pump',
+ c:[M_('so','soil',820),{id:'pu',type:'motor',x:2260,y:1420,p:{as:'pump'}}],w:SOW+LCW+'4>RL_1 R5V_16>RL1_COM RL1_NO>pu.+ RGND_16>pu.−',
+ s:`
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <WiFi.h>
+#include <PubSubClient.h>
+#define T_SOIL "ben2/emb/g01/soil"
+#define T_PUMP "ben2/emb/g01/pump"
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+WiFiClient net;
+PubSubClient client(net);
+const int DRY = 3000, WET = 2200;
+enum State { IDLE, MEASURE, WATER };
+State st = MEASURE;
+unsigned long t0 = 0, lastShow = 0;
+
+void pump(bool on) {
+  digitalWrite(4, on ? LOW : HIGH);            // รีเลย์ทำงานเมื่อ LOW
+  client.publish(T_PUMP, on ? "ON" : "OFF");
+}
+
+void go(State s) { st = s; t0 = millis(); }
+
+void setup() {
+  pinMode(4, OUTPUT);
+  digitalWrite(4, HIGH);
+  Wire.begin(21, 22);
+  lcd.init();
+  lcd.backlight();
+  WiFi.begin("BEN2-Lab", "ben2iot2");
+  while (WiFi.status() != WL_CONNECTED) delay(100);
+  client.setServer("broker.hivemq.com", 1883);
+}
+
+void loop() {
+  if (!client.connected()) client.connect("ben2-g01-water");
+  client.loop();
+  int soil = analogRead(36);
+
+  switch (st) {
+    case IDLE:                                 // รอ 10 วินาที
+      if (millis() - t0 >= 10000) go(MEASURE);
+      break;
+    case MEASURE:                              // วัด แสดงผล ส่งค่า แล้วตัดสินใจ
+
+      break;
+    case WATER:                                // ปิดเมื่อชื้นพอ หรือครบ 20 วินาที
+
+      break;
+  }
+  delay(20);
+}
+`,
+ q:'ถ้าเซนเซอร์ความชื้นเสีย ระบบควรทำอย่างไรให้ต้นไม้ปลอดภัย',
+ x:[[3,'ข้อ 1: จอ LCD แสดงค่าความชื้นดิน และเปลี่ยนตามดิน',T=>{const t=T(),f=m=>{t.set('soil','m',m).run(13000);const n=(t.lcd().match(/\d{3,4}/g)||[]).map(Number),v=Math.round((.97-m*.0068)*4095);no(n.some(x=>near_(x,v,150)),`ค่าดินราว ${v} แต่จอแสดง ${n.join(', ')||'ไม่มีตัวเลข'}`)};f(60);f(85)}],
+  [3,'ข้อ 2-3: แห้งเปิดปั๊ม ชื้นถึงเกณฑ์ปิด และรดไม่เกิน 20 วินาทีต่อครั้ง',T=>{const on=t=>Math.abs(t.sim.mot.pu||0)>3;let t=T().set('soil','m',50).run(13000);no(!on(t),'ค่าราว 2600 อยู่ระหว่างเกณฑ์ ยังไม่ควรเปิดปั๊ม');t.set('soil','m',10).run(11500);no(on(t),'ดินแห้ง (เกิน 3000) แล้วปั๊มไม่ทำงาน');t.set('soil','m',50).run(1000);no(on(t),'ค่ายังไม่ต่ำกว่า 2200 แต่ปั๊มหยุดแล้ว');t.set('soil','m',80).run(1000);no(!on(t),'ดินชื้นแล้วปั๊มไม่หยุด');t=T().set('soil','m',5);let a=0,b=0;t.run(36000,t=>{if(on(t)){a+=10;b=Math.max(b,a)}else a=0});no(b>18500&&b<=20600,`ดินแห้งตลอด ปั๊มทำงานต่อเนื่อง ${(b/1000).toFixed(1)} วินาที`)}],
+  [2,'ข้อ 4: ค่าแกว่งรอบ 3000 ปั๊มไม่กระตุก (เปิดไม่เกิน 3 ครั้งใน 1 นาที)',T=>{const t=T().run(3000);let n=0,p=0,s=0;t.run(60000,t=>{if(t.ms%200===0){s^=1;t.set('soil','m',s?31:39)}const o=Math.abs(t.sim.mot.pu||0)>3?1:0;if(o&&!p)n++;p=o});no(n>=1,'ค่าเกิน 3000 แล้วปั๊มไม่เคยทำงาน');no(n<=3,`ปั๊มเปิดปิด ${n} ครั้งใน 1 นาที`)}],
+  [2,'ข้อ 5: ส่งค่าดินและสถานะปั๊มขึ้น MQTT',T=>{const t=T().set('soil','m',10).run(6000);no(near_(parseFloat(t.last('soil').s),3693,150),'ค่าในหัวข้อ soil ไม่ตรงกับเซนเซอร์');no(/ON/i.test(t.last('pump').s),'ปั๊มทำงานแล้ว หัวข้อ pump ต้องส่ง ON');t.set('soil','m',85).run(2500);no(/OFF/i.test(t.last('pump').s),'ปั๊มหยุดแล้ว หัวข้อ pump ต้องส่ง OFF')}]],
+ h:['MEASURE: เขียนค่า soil ลง LCD และ client.publish(T_SOIL, String(soil).c_str()) แล้วเลือกว่าจะไป WATER หรือ IDLE','ใช้สองเกณฑ์: เปิดเมื่อ soil > DRY ปิดเมื่อ soil < WET ช่องว่างตรงกลางทำให้ปั๊มไม่กระตุก','WATER: if (soil < WET || millis() - t0 >= 20000) { pump(false); go(IDLE); }']}
+];
+MWORK.forEach((l,i)=>{const n=MIX[i],C=[l.B||{id:'esp',type:'stlab',x:0,y:0,p:{trig:'L',ca:'A'}},...(l.c||[]).map(c=>c.type==='nano2'?{...c,p:{code:l.nc}}:c)];LESSONS[n]={t:l.t,k:l.k,g:l.g,c:C,w:stWire(l.w),s:l.s.replace(/^\n/,''),...(l.d?{d:l.d}:{}),no:'ว30294 ใบงาน '+l.ws,el:l.u,ws:l.ws,pl:l.pl,st:1};CHECKS[n]={q:l.q,c:l.x}});
+
 /* ===== คำใบ้ทีละขั้น: ข้อแรกชี้จุด ข้อถัดไปบอกวิธี ข้อสุดท้ายเกือบถึงคำตอบ ===== */
 const HINTS=[
 ['มีคำสั่ง delay() สองจุด จุดแรกคุมช่วงไฟติด จุดที่สองคุมช่วงไฟดับ','ตัวเลขใน delay() เป็นมิลลิวินาที 1000 คือ 1 วินาที','ตัวแรกเปลี่ยนเป็น 200 ตัวที่สองเปลี่ยนเป็น 800'],
@@ -3942,6 +5013,11 @@ const XPL=[
 [/ยาว \d+ ตัว เกินขนาดบัฟเฟอร์/,'อาร์เรย์ char เล็กกว่าข้อความ บวกอีก 1 ช่องสำหรับตัวจบข้อความ','เพิ่มตัวเลขใน [ ] ตอนประกาศ','char buf[5];','char buf[20];'],
 [/stack overflow/,'ฟังก์ชันเรียกตัวเองไม่จบ','เพิ่มเงื่อนไขให้หยุดเรียกตัวเอง'],
 [/ESP32 Core 3|ESP32Servo|ใช้กับ NodeMCU/,'โค้ดนี้เขียนสำหรับบอร์ดหรือไลบรารีคนละรุ่น','แก้ตามรูปแบบที่แจ้งไว้ในข้อความ'],
+[/เป็นของ SPI แล้ว/,'จอกับการ์ดใช้ขาเดียวกัน แต่ไลบรารีจอสั่งขาเองทีละบิต ส่วนการ์ดใช้วงจร SPI ในชิป เมื่อวงจร SPI ยึดขาไว้ คำสั่ง digitalWrite จะไม่มีผล','เปิดการ์ดเฉพาะตอนบันทึก แล้วคืนขาให้จอ','SD.begin(4);  // เปิดค้างไว้','SD.end(); SPI.end(); pinMode(18, OUTPUT); pinMode(23, OUTPUT);'],
+[/ยังเติมช่องว่าง/,'โค้ดในใบงานเว้นช่องไว้ให้คิดเอง โปรแกรมจึงยังรันไม่ได้','หา ______ ในโค้ดแล้วแทนที่ทุกช่อง ถ้าไม่แน่ใจให้กดขอคำใบ้','if (now - last >= ______)','if (now - last >= 1000)'],
+[/ต่อ TX ชนกับ TX|Nano ไม่ได้รับ|ESP32 ไม่ได้รับ/,'สาย UART ต้องไขว้ ขาส่ง TX ของบอร์ดหนึ่งไปขารับ RX ของอีกบอร์ด','ตรวจเลขขาในโค้ดทั้งสองฝั่งกับสายที่ต่อ แล้วต่อ TX → RX และ RX ← TX'],
+[/ความเร็วไม่เท่ากัน/,'ผู้รับจับเวลาแต่ละบิตผิดจังหวะ จึงอ่านได้ตัวอักษรแปลก ๆ','ตั้งเลขใน begin() ของทั้งสองบอร์ดให้เท่ากัน เช่น 9600'],
+[/GND ของ Nano/,'สัญญาณ 0 กับ 1 วัดเทียบกับ GND ถ้าไม่ต่อร่วมกัน แต่ละบอร์ดจะเห็นระดับไม่ตรงกัน','ต่อสายจาก GND ของ Nano ไปที่ GND ของบอร์ดหลัก'],
 [/ยังไม่รองรับ/,'โค้ดอาจถูกต้องบนบอร์ดจริง แต่ตัวจำลองยังทำคำสั่งนี้ไม่ได้','เปลี่ยนไปใช้คำสั่งพื้นฐานแทน หรือทดสอบส่วนนี้กับบอร์ดจริง'],
 [/ย่อหน้า/,'Python ใช้ช่องว่างหน้าบรรทัดบอกว่าคำสั่งอยู่ในกลุ่มไหน','ย่อหน้าใน while, if, def ให้เท่ากันทุกบรรทัด ใช้ 4 ช่อง','while True:\nled.on()','while True:\n    led.on()'],
 [/เข้าขา VIN สูงเกิน/,'วงจรลดแรงดันบนบอร์ดทิ้งไฟส่วนเกินเป็นความร้อน ยิ่งแรงดันเข้าสูงยิ่งร้อน','เปลี่ยนแบตเตอรี่เป็น 5-12 V หรือต่อผ่านโมดูลลดแรงดันก่อนเข้า VIN'],
@@ -3951,6 +5027,7 @@ const XPL=[
 [/กลับด้าน|กลับขั้ว/,'LED และแหล่งจ่ายมีขั้ว ต่อสลับแล้วไฟไม่ไหลหรืออุปกรณ์เสียหาย','สลับสายสองขา ขา A (ยาว) เข้าบวก ขา K (สั้น) เข้า GND']
 ];
 const explain=m=>XPL.find(x=>x[0].test(m));
+if(typeof MWORK!=='undefined')MWORK.forEach((l,i)=>HINTS[MIX[i]]=l.h);
 if(typeof EWORK!=='undefined')EWORK.forEach((l,i)=>HINTS[EIX[i]]=l.h);
 
 /* ===== เงื่อนไขการตรวจที่ครูสร้างเอง: แต่ละข้อเป็นลำดับขั้น “ทำ” และ “ต้องเห็น” ===== */
@@ -4147,7 +5224,8 @@ const INFO={
  bi:['LED แดงกับเขียวในตัวเดียว ขาร่วมลบ ติดพร้อมกันได้สีเหลืองอมส้ม ต้องต่อตัวต้านทานทั้งสองขา','ต่อเข้าบอร์ดตรง ๆ โดยไม่มีตัวต้านทาน','analogWrite(9, 200);\nanalogWrite(10, 60);'],
  flash:['มีชิปในหลอด LED ไล่สีเองเมื่อจ่ายไฟ สั่งได้แค่เปิดกับปิด','พยายามเลือกสีด้วย analogWrite ซึ่งทำไม่ได้','digitalWrite(4, HIGH);'],
  sdcard:['เก็บข้อมูลเป็นไฟล์ผ่าน SPI บน Uno/Nano ใช้ MOSI 11, MISO 12, SCK 13 และ CS เลือกได้ เลือกโมดูลแล้วกด “ดูไฟล์ในการ์ด” เพื่อดูผล','ลืม file.close() ทำให้ข้อมูลไม่ถูกบันทึก และการ์ดต้องฟอร์แมต FAT16 หรือ FAT32','File f = SD.open("log.csv", FILE_WRITE);\nif (f) {\n  f.println(value);\n  f.close();\n}'],
- ds1302:['นาฬิกาพร้อมถ่านสำรอง ใช้สาย 3 เส้น CLK DAT RST ไม่ใช่ I2C','ใช้โค้ดของ DS3231 ซึ่งสื่อสารคนละแบบ และเรียก setDS1302Time() ทุกครั้งที่เปิดบอร์ดทำให้เวลาย้อน','virtuabotixRTC rtc(6, 7, 8);   // CLK, DAT, RST\nrtc.updateTime();\nSerial.println(rtc.hours);'],
+ nano2:['Arduino Nano อีกตัวที่มีโค้ดของตัวเอง เสียบ USB แยกแล้ว ใช้ฝึกให้สองบอร์ดคุยกันผ่าน UART แตะที่บอร์ดแล้วกด “แก้โค้ด Nano” ข้อความจาก Serial ของ Nano จะขึ้นต้นด้วย [Nano]','ต่อ TX ชน TX ลืมต่อ GND ร่วม หรือต่อขาส่ง 5V เข้า ESP32 โดยไม่แบ่งแรงดันด้วย 1 kΩ กับ 2 kΩ','SoftwareSerial link(2, 3);   // RX = D2, TX = D3\nlink.begin(9600);\nlink.println("HELLO");'],
+ ds1302:['นาฬิกาพร้อมถ่านสำรอง ใช้สาย 3 เส้น CLK DAT RST ไม่ใช่ I2C','ใช้โค้ดของ DS3231 ซึ่งสื่อสารคนละแบบ และเรียก setDS1302Time() ทุกครั้งที่เปิดบอร์ดทำให้เวลาย้อน','// แบบที่ 1\nvirtuabotixRTC rtc(6, 7, 8);   // CLK, DAT, RST\nrtc.updateTime();\nSerial.println(rtc.hours);\n\n// แบบที่ 2 ไลบรารี Rtc by Makuna\nThreeWire wire(27, 14, 13);    // DAT, CLK, RST\nRtcDS1302<ThreeWire> rtc(wire);\nRtcDateTime n = rtc.GetDateTime();'],
  psu:['เสียบคร่อมเบรดบอร์ด จ่าย 5V และ 3.3V พร้อมกันจากอะแดปเตอร์ 6.5-12V หรือ USB','ลืมต่อ GND ร่วมกับบอร์ด และใช้เลี้ยงมอเตอร์ใหญ่เกินที่รับได้',''],
  buck:['ลดแรงดันจากแบตเตอรี่ด้วยการสวิตช์ความถี่สูง ร้อนน้อยกว่าไอซีเรกูเลเตอร์แบบเดิม ปรับแรงดันด้วยสกรู','ต่อเข้าบอร์ดก่อนวัดแรงดันขาออก ต้องใช้มัลติมิเตอร์ปรับให้ได้ 5.0V ก่อนเสมอ','']
 };
@@ -4229,6 +5307,7 @@ const DRAW={
  bmp280:(c,d)=>legs(d,48)+R(2,2,76,48,'#6a3fb0',3)+R(30,12,20,16,'#d5dae5',2)+Ci(36,17,1.8,'#111')+Tx(40,37,'BMP280','#fff',7)+lab(d,47),
  hx711:(c,d)=>legs(d,78)+R(0,0,100,14,'#aab2c0',3)+R(20,14,60,12,'#d5dae5')+R(8,26,84,10,'#aab2c0',2)+R(14,44,72,36,'#1f7a46',3)+R(38,50,24,12,'#151b28',1)+Tx(50,71,'HX711','#fff',7)+lab(d,79,'#fff',6)+'<g data-u="w"><rect x="36" y="-18" width="28" height="18" rx="3" fill="#ffcb05"/><path d="M44 -18v-5h12v5" stroke="#8a6a12" stroke-width="3" fill="none"/></g>',
  acs712:(c,d)=>d.pins.map(p=>`<path d="M${p.x} ${p.y}V${p.y?78:12}" stroke="#aab2c0" stroke-width="3"/>`).join('')+R(2,12,76,66,'#1257a8',4)+R(10,14,60,16,'#2f9e44',2)+R(28,40,24,16,'#151b28',1)+Tx(40,51,'ACS712','#c4cce0',5.5)+d.pins.map(p=>Tx(p.x,p.y?74:26,p.l,'#fff',7)).join(''),
+ nano2:(c,d)=>R(3,0,124,200,'#0b4a5a',8)+R(3,0,124,196,'#0f6478',8)+R(48,4,34,26,'#c9ced8',3)+d.pins.map(p=>Tx(p.x?p.x-12:12,p.y+3.5,p.l,'#fff',9,p.x?'end':'start')).join('')+R(45,76,40,40,'#151b28',2,'transform="rotate(45 65 96)"')+Tx(65,99,'328P','#c4cce0',8)+Ci(65,146,5,'#20304f','data-u="led"')+Tx(65,162,'D13','#a9c9d4',8)+Tx(65,178,'NANO ตัวที่ 2','#ffcb05',9),
  nano:(c,d)=>R(3,0,124,330,'#0b4a5a',8)+R(3,0,124,326,'#0f6478',8)+R(48,4,34,30,'#c9ced8',3)+R(55,4,20,10,'#8d95a5')+R(43,120,44,44,'#151b28',2,'transform="rotate(45 65 142)"')+Tx(65,146,'328P','#c4cce0',8)+Tx(65,205,'NANO','#fff',14)+Tx(65,220,'BEN2 Maker Lab','#ffcb05',8)+Ci(54,60,4,'#7a1f1f')+Tx(54,74,'PWR','#d4e6ee',7)+Ci(78,60,4,'#20304f','data-u="led"')+Tx(78,74,'L','#d4e6ee',7)+R(55,246,20,14,'#c9ced8',2)+Ci(65,253,4,'#333')+d.pins.map(p=>Tx(p.x?118:12,p.y+3,p.l,/GND/.test(p.n)?'#bfe0ea':/V/.test(p.n)?'#ffb0a6':'#fff',9,p.x?'end':'start')).join(''),
  pico:(c,d)=>R(3,0,124,430,'#0b5c34',6)+R(3,0,124,426,'#11804a',6)+R(46,-6,38,24,'#c9ced8',3)+R(47,130,36,36,'#151b28',2)+Tx(65,152,'RP2040','#c4cce0',7)+R(38,280,54,70,'#c9ced8',3)+Tx(65,312,'WiFi','#2b3245',11)+Tx(65,326,'CYW43439','#2b3245',6.5)+Tx(65,205,'Pico W','#fff',14)+Tx(65,221,'BEN2 Maker Lab','#ffcb05',8)+Ci(48,50,4,'#20304f','data-u="led"')+Tx(48,64,'LED','#dff3e8',7)+R(64,70,16,14,'#e9edf4',2)+d.pins.map(p=>Tx(p.x?118:12,p.y+3,p.l,/GND/.test(p.l)?'#bfe6d0':/^(VBUS|VSYS|3V3)$/.test(p.l)?'#ffc2b8':'#fff',8.5,p.x?'end':'start')).join(''),
  pi4:PID('4 Model B',0),
@@ -4520,7 +5599,7 @@ const openLab=i=>{swap(stProj(i),`เปิดการทดลอง ${i+1}: $
 
 /* ---- โครงงาน ---- */
 const def=c=>DEFS[c.type],isB=c=>!!BOARDS[c?.type],board=()=>BOARDS[comps.find(isB)?.type]||BOARDS.esp32;
-function full(c){const d=DEFS[c.type],p={...d.p};for(const k of d.ctl||[])p[k[0]]=k[6];const q=c.p||{};for(const k in d.opt||{}){const w=d.own?.[k];if(d.opt[k][1].some(o=>o[0]===q[k])||w&&Number.isFinite(q[k])&&q[k]>=w[0]&&q[k]<=w[1])p[k]=q[k]}for(const[k,,lo,hi]of d.ctl||[])if(Number.isFinite(q[k]))p[k]=Math.min(hi,Math.max(lo,q[k]));return{id:c.id,type:c.type,x:Math.round(+c.x)||0,y:Math.round(+c.y)||0,p}}
+function full(c){const d=DEFS[c.type],p={...d.p};for(const k of d.ctl||[])p[k[0]]=k[6];const q=c.p||{};for(const k in d.opt||{}){const w=d.own?.[k];if(d.opt[k][1].some(o=>o[0]===q[k])||w&&Number.isFinite(q[k])&&q[k]>=w[0]&&q[k]<=w[1])p[k]=q[k]}for(const[k,,lo,hi]of d.ctl||[])if(Number.isFinite(q[k]))p[k]=Math.min(hi,Math.max(lo,q[k]));if(typeof p.code==='string'&&typeof q.code==='string')p.code=q.code.slice(0,2e4);return{id:c.id,type:c.type,x:Math.round(+c.x)||0,y:Math.round(+c.y)||0,p}}
 /* งานที่ครูสั่งอ้างด้วยรหัส เพราะลำดับในเครื่องแต่ละเครื่องไม่เท่ากัน */
 const lesOf=o=>o.task?TKI.get(o.task)??-1:Number.isInteger(o.lesson)&&o.lesson<200&&LESSONS[o.lesson]?o.lesson:-1;
 function clean(o){if(!o||!Array.isArray(o.comps)||!Array.isArray(o.wires))throw 0;const ids=new Set(),cs=o.comps.slice(0,80).filter(c=>Object.hasOwn(DEFS,c?.type)&&/^\w{1,20}$/.test(c.id)&&!ids.has(c.id)&&ids.add(c.id)).map(full).filter((c,i,a)=>!isB(c)||a.findIndex(isB)===i);const pins=new Set(cs.flatMap(c=>def(c).pins.map(p=>c.id+'.'+p.n)));return{comps:cs,wires:o.wires.slice(0,300).filter(w=>pins.has(w?.a)&&pins.has(w?.b)).map(wclean),code:String(o.code??'').slice(0,2e5),alt:String(o.alt??'').slice(0,2e5),name:String(o.name??'').slice(0,80),lesson:lesOf(o),dash:(Array.isArray(o.dash)?o.dash:LESSONS[lesOf(o)]?.d||[]).slice(0,12).filter(d=>d&&(d.k==='sw'||d.k==='sl')&&typeof d.t==='string').map(d=>({k:d.k,t:d.t.slice(0,80),v:d.v}))}}
@@ -4562,13 +5641,17 @@ const nth=c=>{if(TAG[c.type])return' '+TAG[c.type](comps.filter(x=>x.type===c.ty
 let ownS='';const ownOn=(c,k)=>def(c).own?.[k]&&(ownS===c.id||!def(c).opt[k][1].some(o=>o[0]===c.p[k]));
 function ownH(c,k){const U=def(c).own[k][2],v=c.p[k],u=(U.findLast(x=>v>=x[0])||U[0])[0];return`<span class="ow"><input type="number" data-cv="${k}" value="${+(v/u).toPrecision(6)}" min="0" step="any" inputmode="decimal" aria-label="ใส่ค่าเอง"><select data-cu="${k}" aria-label="หน่วย"${U.length<2?' hidden':''}>${U.map(([x,n])=>`<option value="${x}"${x===u?' selected':''}>${n}</option>`).join('')}</select>${U.length<2?`<small>${U[0][1]}</small>`:''}</span>`}
 let dkHold=false;
-function dock(){if(dkHold)return;const c=comps.find(c=>c.id===sel);let h='';if(c){h+=`<div class="sel"><b>${esc(def(c).name)}</b><button data-g="${c.type}">คู่มือ</button>`;for(const k in def(c).opt||{}){const[t,o]=def(c).opt[k];h+=`<label><span>${t}</span><select data-o="${k}">${o.map(([v,n])=>`<option value="${v}"${v===c.p[k]&&!ownOn(c,k)?' selected':''}>${esc(n)}</option>`).join('')}${def(c).own?.[k]?`<option value="own"${ownOn(c,k)?' selected':''}>ใส่ค่าเอง</option>`:''}</select></label>${ownOn(c,k)?ownH(c,k):''}`}if(BOARDS[c.type]?.st)h+=`<label><span>ตัวควบคุม</span><select data-mcu><option value="stlab">ESP32</option><option value="stlabn"${c.type==='stlabn'?' selected':''}>Arduino Nano</option></select></label>`;if(isB(c))h+='<span style="color:var(--mute);font-size:14px">เปลี่ยนบอร์ดได้ที่หมวดบอร์ด</span><button data-del>เอาบอร์ดออก</button>';else h+=(c.type==='sdcard'?'<button data-sd>ดูไฟล์ในการ์ด</button>':'')+'<button data-del>ลบ</button>';h+='</div>'}else if(selW())h+=wDock(selW());
+function dock(){if(dkHold)return;const c=comps.find(c=>c.id===sel);let h='';if(c){h+=`<div class="sel"><b>${esc(def(c).name)}</b><button data-g="${c.type}">คู่มือ</button>`;for(const k in def(c).opt||{}){const[t,o]=def(c).opt[k];h+=`<label><span>${t}</span><select data-o="${k}">${o.map(([v,n])=>`<option value="${v}"${v===c.p[k]&&!ownOn(c,k)?' selected':''}>${esc(n)}</option>`).join('')}${def(c).own?.[k]?`<option value="own"${ownOn(c,k)?' selected':''}>ใส่ค่าเอง</option>`:''}</select></label>${ownOn(c,k)?ownH(c,k):''}`}if(BOARDS[c.type]?.st)h+=`<label><span>ตัวควบคุม</span><select data-mcu><option value="stlab">ESP32</option><option value="stlabn"${c.type==='stlabn'?' selected':''}>Arduino Nano</option></select></label>`;if(isB(c))h+='<span style="color:var(--mute);font-size:14px">เปลี่ยนบอร์ดได้ที่หมวดบอร์ด</span><button data-del>เอาบอร์ดออก</button>';else h+=(c.type==='sdcard'?'<button data-sd>ดูไฟล์ในการ์ด</button>':'')+(c.type==='nano2'?'<button data-nc class="pri">แก้โค้ด Nano</button>':'')+'<button data-del>ลบ</button>';h+='</div>'}else if(selW())h+=wDock(selW());
  for(const c of comps)for(const[k,t,lo,hi,st,u]of def(c).ctl||[])h+=`<label><span>${t}${nth(c)}</span><input type="range" data-k="${c.id}.${k}" min="${lo}" max="${hi}" step="${st}" value="${c.p[k]}"><output>${fv(c,k,u)}</output></label>`;$('dock').innerHTML=h;const n=comps.reduce((a,c)=>a+(def(c).ctl?.length||0),0);$('dkb').hidden=!n;$('dkb').textContent=`ปรับค่าอุปกรณ์ (${n})`;flSay()}
 const BV={cup:['ตั้งตรง','เอียง'],tilt:['ตั้งตรง','เอียง'],mercury:['ตั้งตรง','เอียง'],laser:['โล่ง','บัง'],reed:['ไม่มี','มี'],reedl:['ไม่มี','มี'],hallsw:['ไม่มี','มี'],hit:['ปกติ','เคาะ'],vibsw:['นิ่ง','เขย่า'],photoint:['โล่ง','บัง'],stlab:['โล่ง','บัง'],stlabn:['โล่ง','บัง'],pulse:['ไม่วาง','วาง'],mtouch:['ไม่แตะ','แตะ'],psu:['ปิด','เปิด'],vib:['นิ่ง','สั่น'],obst:['ไม่พบ','พบ'],encoder:['ปล่อย','กด'],pir:['ไม่มี','มี'],touch:['ไม่แตะ','แตะ'],line:['พื้นขาว','เส้นดำ'],slide:['1','2'],joystick:['ปล่อย','กด'],heat:['ปกติ','รั่ว'],float:['ไม่ถึง','ถึง']};
 const fv=(c,k,u)=>BV[c.type]&&!u?BV[c.type][c.p[k]]:c.p[k]+(u?' '+u:'');
 $('dock').oninput=e=>{const k=e.target.dataset.k;if(k){const[i,n]=k.split('.'),c=comps.find(c=>c.id===i);c.p[n]=+e.target.value;e.target.nextElementSibling.textContent=fv(c,n,def(c).ctl.find(x=>x[0]===n)[5]);still(c);if(sim)sim.input();save()}};
 $('dock').onchange=e=>{if('mcu'in e.target.dataset){mark();stop();comps.find(c=>c.id===sel).type=e.target.value;render();save();toast(`ใช้ ${board().name} แล้ว ต่อสายสัญญาณที่แถวขาของ ${board().name}`);return}const own=e.target.dataset.cv||e.target.dataset.cu;if(own){const c=comps.find(c=>c.id===sel),[lo,hi,,fm]=def(c).own[own],b=e.target.closest('.ow'),x=+(b.children[0].value*b.children[1].value).toPrecision(6);if(!(x>=lo&&x<=hi)){toast(`ใส่ได้ตั้งแต่ ${fm(lo)} ถึง ${fm(hi)}`);dock();return}mark();stop();c.p[own]=x;ownS=c.id;dkHold=true;try{render()}finally{dkHold=false}save();return}const k=e.target.dataset.o;if(k&&e.target.value==='own'){ownS=sel;dock();$('dock').querySelector('[data-cv]')?.select();return}if(k){ownS='';mark();stop();const c=comps.find(c=>c.id===sel);const o=def(c).opt[k][1].find(o=>String(o[0])===e.target.value);c.p[k]=o[0];render();save()}};
-$('dock').onclick=e=>{if(e.target.dataset.g)guide(e.target.dataset.g,comps.find(c=>c.id===sel)?.p);if('sd'in e.target.dataset)sdView();if('del'in e.target.dataset)del()};
+$('dock').onclick=e=>{if(e.target.dataset.g)guide(e.target.dataset.g,comps.find(c=>c.id===sel)?.p);if('sd'in e.target.dataset)sdView();if('nc'in e.target.dataset)nanoEd();if('del'in e.target.dataset)del()};
+function nanoEd(){const c=comps.find(c=>c.id===sel);if(c?.type!=='nano2')return;$('gt').textContent='โค้ดฝั่ง Arduino Nano';$('gb').innerHTML='<p>โค้ดนี้รันบน Nano ตัวที่สองพร้อมกับโค้ดของบอร์ดหลัก</p><textarea id="nc" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="โค้ดฝั่ง Nano"></textarea><p id="ncm" role="status"></p><div class="row"><button class="pri" id="ncs">บันทึกโค้ด Nano</button><button id="ncc">ตรวจไวยากรณ์</button></div>';const t=$('nc');t.value=c.p.code??NANO2;
+ const chk=()=>{try{compile(t.value,BOARDS.nano);$('ncm').textContent='ไวยากรณ์ถูกต้อง';$('ncm').className='';return true}catch(e){if(!(e instanceof CErr))throw e;$('ncm').textContent=(e.line?`บรรทัด ${e.line}: `:'')+e.message;$('ncm').className='bd';if(e.line){const L=t.value.split('\n'),p=L.slice(0,e.line-1).join('\n').length+(e.line>1?1:0);t.focus();t.setSelectionRange(p,p+(L[e.line-1]||'').length)}return false}finally{TB=board()}};
+ t.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();t.setRangeText('  ',t.selectionStart,t.selectionEnd,'end')}};$('ncc').onclick=chk;
+ $('ncs').onclick=()=>{mark();stop();c.p.code=t.value.slice(0,2e4);save();if(chk()){$('dg').close();toast('บันทึกโค้ดฝั่ง Nano แล้ว กดรันได้เลย')}else $('ncm').textContent='บันทึกแล้ว แต่ยังมีข้อผิด '+$('ncm').textContent};$('dg').showModal();$('gb').scrollTop=0}
 function sdView(){$('gt').textContent='ไฟล์ใน SD Card';const L=Object.keys(nv).filter(k=>k[0]==='$');$('gb').innerHTML=L.length?L.map(k=>`<h3>${esc(k.slice(1))} <small>${bytes(nv[k]).length} ไบต์</small></h3><pre>${esc(nv[k].slice(-4000))||'(ว่าง)'}</pre>`).join(''):'<p>ยังไม่มีไฟล์ในการ์ด เมื่อโปรแกรมเรียก close() ไฟล์จะแสดงที่นี่</p>';$('dg').showModal();$('gb').scrollTop=0}
 function guide(t,q){const d=DEFS[t],I=DIG[t],[a,b,c]=INFO[t]||['','',''];$('gt').textContent=d.name;const B=BOARDS[t];$('gb').innerHTML=`<div style="display:grid;place-items:center;background:var(--soft);border-radius:6px;padding:12px"><svg viewBox="-12 -28 ${d.w+24} ${d.h+40}" style="height:min(190px,28vh);max-width:100%">${DRAW[t]({p:{...d.p}},d).replace(/data-u="[^"]+"/g,'')}</svg></div><p style="color:var(--ink);font-size:16px">${esc(a)}</p>${b?`<h3>ข้อผิดพลาดที่พบบ่อย</h3><p style="color:var(--ink);font-size:16px">${esc(b)}</p>`:''}${B||isBB({type:t})||!d.pins.length?'':`<h3>ขาต่อ</h3><table class="gt">${(d.no?d.no.map(n=>d.pins.find(p=>p.n===n)):d.pins).map((p,i)=>`<tr><td>${d.no?i+1+' · ':''}${esc(p.l==='K2'?'−':p.l)}</td><td>${esc(['ไฟฟ้า AC','ฟาร์ม','พลังงาน'].includes(d.cat)&&PAC[p.n]||t==='drv4'&&PAC[p.n]?PAC[p.n]:I&&I.out.includes(p.n)?'ขาออก':I&&I.in.includes(p.n)?PINT[p.n]||'ขาเข้า':p.l==='NC'?'ไม่ใช้':PINT[p.l]||PINT[p.n]||(/^(IN|OUT)\d/.test(p.n)?(p.n[0]==='I'?'สัญญาณควบคุม':'ออกไปมอเตอร์'):/^[RC]\d/.test(p.n)?(p.n[0]==='R'?'แถว':'หลัก'):/^S[LCR]$/.test(p.n)?'เซนเซอร์'+{L:'ซ้าย',C:'กลาง',R:'ขวา'}[p.n[1]]:/^M[LR]/.test(p.n)?'มอเตอร์'+(p.n[1]==='L'?'ซ้าย':'ขวา'):/^IP/.test(p.n)?'ต่ออนุกรมกับโหลด':/^VR/.test(p.n)?'แรงดันตามแกน '+p.n[2]:t==='seg7'?'ขีด '+p.n:t==='rgb'?'สี '+p.n:'ขาต่อวงจร'))}</td></tr>`).join('')}</table>`}${c?`<h3>โค้ดตัวอย่าง</h3><pre>${esc(c)}</pre>`:''}`;const ki=kitOf(t,q);if(ki>=0){const b=document.createElement('button');b.textContent='เปิดวงจรทดลองบน Arduino Uno';b.className='pri';b.style.marginTop='12px';b.onclick=()=>{$('dg').close();swap(tryKit(ki),`เปิดวงจรทดลอง ${KIT[ki][0]} แล้ว กดรันได้เลย`)};$('gb').append(b)}$('dg').showModal();$('gb').scrollTop=0}
 /* ตรวจวงจรสดขณะยังไม่รัน */
@@ -4690,7 +5773,7 @@ function run(){if(!running&&!comps.length){toast('ยังไม่มีวง
  try{sim=new Sim(comps,wires,{serial:s=>{serBuf+=s},warn:t=>msg(t),mqtt:gotMq,net:MQ.real?mqNet:null,http:gotHttp,bt:btAdd,nv,usb:gotUsb});ut='';ul=[];mx=my=50;drawUsb();btL='';$('bl').textContent='';reqs.clear();topics.clear();drawIot();MQ.w=MQ.w2=0;sim.load($('src').value)}catch(e){sim=null;fail(e);return}
  if(sound){try{actx??=new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch{}}running=true;if(MQ.real&&mqHas())$('mqx').open=false;$('run').textContent='หยุด';document.body.classList.add('rn');render();last=performance.now();raf=requestAnimationFrame(frame)}
 function stop(){if(!running&&!sim)return;running=false;cancelAnimationFrame(raf);$('ist').textContent='กดรันเพื่อเริ่มเชื่อมต่อ';flushSer();sim=null;beep(0);$('run').textContent='รัน';document.body.classList.remove('rn');flStop();for(const c of comps){c.down=false;reset(c)}}
-function reset(c){if(c.subs)c.subs.forEach(reset);const u=c.el||{};c.ver=0;stOff(c,u);at(u.glow,'opacity',0);if(c.type==='led')at(u.on,'opacity',0);if(['rgb','rgbm','rgbs','bi','flash'].includes(c.type))at(u.on,'fill','#dfe5f2');if(c.type==='cup')at(u.on,'opacity',0);if(c.type==='laser')at(u.b,'opacity',0);if(c.type==='abuz')at(u.s,'opacity',0);if(u.l&&['irtx','pulse','psu'].includes(c.type))at(u.l,'fill','#4b1717');if(c.type==='buck'||c.type==='meter'||c.type==='lprobe')u.tx.textContent='';if(c.type==='lprobe'){at(u.l,'fill','#4b1717')}if(c.type==='lclk')at(u.l,'fill','#20304f');if(c.type==='led8')for(let i=1;i<9;i++){at(u['n'+i],'fill',c.host?LC8[i-1][1]:'#4b1717');at(u['g'+i],'opacity',0)}if(c.type==='hexd')for(const k of'abcdefg')at(u['s'+k],'stroke','#3a2530');if(isB(c))at(u.led,'fill','#20304f');if(c.type==='r4w'){c.mx=null;for(let i=0;i<96;i++)at(u['m'+i],'fill','#1f3a3d')}if(c.type==='track'){c.bot=null;if(u.tx)u.tx.textContent=''}if(c.type==='lamp'){at(u.on,'opacity',0)}if(c.type==='relay')at(u.l,'fill','#4b1717');if(c.type==='motor'&&u.mv)u.mv.textContent='';if(c.type==='tm1637'&&u.tx)u.tx.textContent='';if(c.type==='neopixel')for(let i=0;i<8;i++){at(u['n'+i],'fill','#cfd5e2');at(u['g'+i],'opacity',0)}if(c.type==='seg7')for(const k of SEG)at(u['s'+k],k==='dp'?'fill':'stroke','#3a2530');if(c.type==='oled')u.i?.removeAttribute('href');if(c.type==='lcd'){at(u.bg,'fill','#4a5a2a');u.r0.textContent=u.r1.textContent=''}if(c.type==='buzzer'){at(u.s,'opacity',0);u.f.textContent=''}if(c.type==='hcsr04')at(u.w,'opacity',0);if(c.el)still(c)}
+function reset(c){if(c.type==='nano2')at(c.el?.led,'fill','#20304f');if(c.subs)c.subs.forEach(reset);const u=c.el||{};c.ver=0;stOff(c,u);at(u.glow,'opacity',0);if(c.type==='led')at(u.on,'opacity',0);if(['rgb','rgbm','rgbs','bi','flash'].includes(c.type))at(u.on,'fill','#dfe5f2');if(c.type==='cup')at(u.on,'opacity',0);if(c.type==='laser')at(u.b,'opacity',0);if(c.type==='abuz')at(u.s,'opacity',0);if(u.l&&['irtx','pulse','psu'].includes(c.type))at(u.l,'fill','#4b1717');if(c.type==='buck'||c.type==='meter'||c.type==='lprobe')u.tx.textContent='';if(c.type==='lprobe'){at(u.l,'fill','#4b1717')}if(c.type==='lclk')at(u.l,'fill','#20304f');if(c.type==='led8')for(let i=1;i<9;i++){at(u['n'+i],'fill',c.host?LC8[i-1][1]:'#4b1717');at(u['g'+i],'opacity',0)}if(c.type==='hexd')for(const k of'abcdefg')at(u['s'+k],'stroke','#3a2530');if(isB(c))at(u.led,'fill','#20304f');if(c.type==='r4w'){c.mx=null;for(let i=0;i<96;i++)at(u['m'+i],'fill','#1f3a3d')}if(c.type==='track'){c.bot=null;if(u.tx)u.tx.textContent=''}if(c.type==='lamp'){at(u.on,'opacity',0)}if(c.type==='relay')at(u.l,'fill','#4b1717');if(c.type==='motor'&&u.mv)u.mv.textContent='';if(c.type==='tm1637'&&u.tx)u.tx.textContent='';if(c.type==='neopixel')for(let i=0;i<8;i++){at(u['n'+i],'fill','#cfd5e2');at(u['g'+i],'opacity',0)}if(c.type==='seg7')for(const k of SEG)at(u['s'+k],k==='dp'?'fill':'stroke','#3a2530');if(c.type==='oled')u.i?.removeAttribute('href');if(c.type==='lcd'){at(u.bg,'fill','#4a5a2a');u.r0.textContent=u.r1.textContent=''}if(c.type==='buzzer'){at(u.s,'opacity',0);u.f.textContent=''}if(c.type==='hcsr04')at(u.w,'opacity',0);if(c.el)still(c)}
 function beep(f){if(!actx)return;try{if(!osc){if(!f)return;osc=actx.createOscillator();gain=actx.createGain();osc.type='square';gain.gain.value=0;osc.connect(gain).connect(actx.destination);osc.start()}if(f)osc.frequency.setValueAtTime(f,actx.currentTime);gain.gain.setTargetAtTime(f&&sound?.04:0,actx.currentTime,.004)}catch{}}
 /* จอออสซิลโลสโคป: แนวนอน 10 ช่อง แนวตั้ง 8 ช่อง */
 const tfm=u=>u>=1e6?u/1e6+' s':u>=1e3?u/1e3+' ms':u+' µs',hfm=f=>f?f>=1000?(f/1000).toFixed(2)+' kHz':f.toFixed(f<10?2:f<100?1:0)+' Hz':'';
@@ -4704,9 +5787,10 @@ function nbView(){const n=!comps.some(isB)&&noBoard(comps);$('nb').hidden=!n;$('
 const lum=i=>Math.min(1,Math.sqrt(Math.max(0,i)/.008));
 const oc=document.createElement('canvas');oc.width=128;oc.height=64;const ox=oc.getContext('2d');
 function frame(now){if(!running)return;const dt=Math.min(60,now-last);last=now;let ok;try{ok=sim.step(dt*1000,14)}catch(e){fail(e);return}
- flTick(now,dt);if(!sim.dg&&sim.t>1.2e6){sim.dg=1;sim.diag()}$('clock').textContent=(sim.t/1e6).toFixed(1)+' s';let bf=0;
+ flTick(now,dt);if(!sim.dg&&sim.t>1.2e6){sim.dg=1;sim.diag()}$('clock').textContent=(sim.zz!==undefined?'หลับ ':'')+(sim.t/1e6).toFixed(1)+' s';let bf=0;
  for(const c of U_()){const u=c.el,s=sim.comps.find(x=>x.id===c.id);if(c.host&&!s)continue;switch(c.type){
   case'max7219':case'bcd2':case'rs485':case'mbth':stLive(c,s,u);break;
+  case'nano2':{const p=s.sub?.P[13];at(u.led,'fill',p&&(p.mode==='out'?p.val:0)?'#ff9d2e':'#20304f');break}
   case'led':{const l=lum(sim.led[c.id]?.avg);at(u.glow,'opacity',l*.8);at(u.on,'opacity',l);break}
   case'rgb':{const v=['R','G','B'].map(k=>lum(sim.led[c.id+k]?.avg)),m=Math.max(...v);at(u.glow,'opacity',m*.8);const k=m?`rgb(${v.map(x=>Math.round(x/m*255))})`:'#dfe5f2';at(u.glow,'fill',k);at(u.on,'fill',k);break}
   case'rgbm':case'rgbs':case'bi':{const v=['R','G','B'].map(k=>lum(sim.led[c.id+k]?.avg||0)),m=Math.max(...v);at(u.glow,'opacity',m*.8);const k=m?`rgb(${v.map(x=>Math.round(x/m*255))})`:'#dfe5f2';at(u.glow,'fill',k);at(u.on,'fill',k);break}
@@ -4786,10 +5870,10 @@ function tab(v){document.querySelector('main').dataset.v=v;document.querySelecto
 $('tabs').onclick=e=>{if(e.target.dataset.v)tab(e.target.dataset.v)};
 /* ---- บทเรียน บันทึก ---- */
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('ben2iot:'+k));localStorage.setItem('ben2iot:'+k,JSON.stringify(v))}catch{return null}};
-{const v=ls('theme');thm(v==='light'||v==='dark'?v:'')}const CFG=window.BEN2_CONFIG||{},VER='e9ebc539ee',OFFW='serviceWorker'in navigator&&!/claude|anthropic/.test(location.hostname)&&!window.claude?.use&&(location.protocol==='https:'||CFG.sw===true),VQ=OFFW?'?v='+VER:'',API=/^https:\/\/script\.google\.com\/|^http:\/\/localhost/.test(CFG.api||'')?CFG.api:'',ROOMS=(Array.isArray(CFG.rooms)?CFG.rooms:[]).map(String);let best=ls('best')||{},res=null;const bk=i=>LESSONS[i]?.task?'t'+LESSONS[i].task:i,lno=i=>LESSONS[i]?.no||i+1+'.';
-function showLesson(){const l=LESSONS[lesson];$('les').hidden=!l;if(l)$('les').innerHTML=`<details${innerHeight>840||l.el&&innerWidth>900?' open':''}><summary>${lno(lesson)} ${esc(l.t)} <small>${esc(l.k)}</small></summary><div>${l.due?`<p class="${Date.now()>l.due?'bd':''}"><b>${Date.now()>l.due?'เลยกำหนดส่งแล้ว':'ส่งภายใน'}</b> ${tkDue(l.due)}</p>`:''}<p style="white-space:pre-line">${esc(l.g)}</p><b>ภารกิจ (10 คะแนน)</b><ol>${CHECKS[lesson].c.map(x=>`<li>${esc(x[1])} (${x[0]})</li>`).join('')}</ol>${CHECKS[lesson].q?`<p><b>คำถามชวนคิด:</b> ${esc(CHECKS[lesson].q)}</p>`:''}</div></details>${hnN(lesson)?`<div id="hnb"><b>คำใบ้</b><ol>${hnLi(lesson)}</ol></div>`:''}<div id="lact"><button class="pri" id="chk">ตรวจภารกิจ</button>${hnBtn(lesson)?`<button id="hnt"${hnN(lesson)<HINTS[lesson].length?'':' disabled'}>${hnBtn(lesson)}</button>`:''}<span>${best[bk(lesson)]!==undefined?`คะแนนสูงสุดในเครื่องนี้ ${best[bk(lesson)]}/10`:''}</span></div>`}
-const GIX=g=>g==='s'?Array.from({length:21},(_,j)=>ST0+j):g==='e'?EIX:Array.from({length:54},(_,j)=>j);
-function drawLL(){for(const b of $('llt').children)b.setAttribute('aria-pressed',b.dataset.g===llg);$('llq').hidden=llg!=='t';if(llg==='t'){tkRoom();return}$('ll').innerHTML=GIX(llg).map((i,j)=>[LESSONS[i],i,j]).map(([l,i,j])=>`${l.el&&l.el!==LESSONS[GIX(llg)[j-1]]?.el?`<h3 class="lu">หน่วยที่ ${l.el}</h3>`:''}<button data-i="${i}"><i>${j+1}</i><span>${best[i]!==undefined?`<em>${best[i]}/10</em>`:''}<b style="color:var(--ink)">${esc(l.t)}</b>${esc(l.g)}</span></button>`).join('')}
+{const v=ls('theme');thm(v==='light'||v==='dark'?v:'')}const CFG=window.BEN2_CONFIG||{},VER='1575a05830',OFFW='serviceWorker'in navigator&&!/claude|anthropic/.test(location.hostname)&&!window.claude?.use&&(location.protocol==='https:'||CFG.sw===true),VQ=OFFW?'?v='+VER:'',API=/^https:\/\/script\.google\.com\/|^http:\/\/localhost/.test(CFG.api||'')?CFG.api:'',ROOMS=(Array.isArray(CFG.rooms)?CFG.rooms:[]).map(String);let best=ls('best')||{},res=null;const bk=i=>LESSONS[i]?.task?'t'+LESSONS[i].task:i,lno=i=>LESSONS[i]?.no||i+1+'.';
+function showLesson(){const l=LESSONS[lesson];$('les').hidden=!l;if(l)$('les').innerHTML=`<details${innerHeight>840||l.el&&!l.s&&innerWidth>900?' open':''}><summary>${lno(lesson)} ${esc(l.t)} <small>${esc(l.k)}</small></summary><div>${l.due?`<p class="${Date.now()>l.due?'bd':''}"><b>${Date.now()>l.due?'เลยกำหนดส่งแล้ว':'ส่งภายใน'}</b> ${tkDue(l.due)}</p>`:''}<p style="white-space:pre-line">${esc(l.g)}</p><b>ภารกิจ (10 คะแนน)</b><ol>${CHECKS[lesson].c.map(x=>`<li>${esc(x[1])} (${x[0]})</li>`).join('')}</ol>${CHECKS[lesson].q?`<p><b>คำถามชวนคิด:</b> ${esc(CHECKS[lesson].q)}</p>`:''}</div></details>${hnN(lesson)?`<div id="hnb"><b>คำใบ้</b><ol>${hnLi(lesson)}</ol></div>`:''}<div id="lact"><button class="pri" id="chk">ตรวจภารกิจ</button>${hnBtn(lesson)?`<button id="hnt"${hnN(lesson)<HINTS[lesson].length?'':' disabled'}>${hnBtn(lesson)}</button>`:''}<span>${best[bk(lesson)]!==undefined?`คะแนนสูงสุดในเครื่องนี้ ${best[bk(lesson)]}/10`:''}</span></div>`}
+const GIX=g=>g==='s'?Array.from({length:21},(_,j)=>ST0+j):g==='e'?EIX:g==='m'?MIX:Array.from({length:54},(_,j)=>j);
+function drawLL(){for(const b of $('llt').children)b.setAttribute('aria-pressed',b.dataset.g===llg);$('llq').hidden=llg!=='t';if(llg==='t'){tkRoom();return}$('ll').classList.toggle('ws',llg==='m');$('ll').innerHTML=GIX(llg).map((i,j)=>[LESSONS[i],i,j]).map(([l,i,j])=>`${l.el&&l.el!==LESSONS[GIX(llg)[j-1]]?.el?`<h3 class="lu">หน่วยที่ ${l.el}</h3>`:''}<button data-i="${i}"><i>${l.ws?.replace(' ','')||j+1}</i><span>${best[i]!==undefined?`<em>${best[i]}/10</em>`:''}<b style="color:var(--ink)">${esc(l.t)}</b>${l.pl?`<small>แผนที่ ${l.pl}</small> `:''}${esc(l.g)}</span></button>`).join('')}
 $('llt').onclick=e=>{const g=e.target.dataset.g;if(g){llg=g;drawLL()}};$('llr').onchange=()=>tkRoom();
 $('ll').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.t){tkOpen(b.dataset.t);return}if(b){$('dl').close();if(wide())fold(true,1);swap(lesProj(+b.dataset.i),'เปิดบทเรียนแล้ว งานเดิมถูกแทนที่')}};
 $('lesb').onclick=()=>{drawLL();$('dl').showModal()};const topw=(()=>{try{return window.top===window}catch{return false}})();
@@ -4854,13 +5938,13 @@ $('les').onclick=async e=>{if(e.target.id==='hnt'){hnMore(lesson);return}if(e.ta
  const r=await checkWork(i,p,it=>showItems(it,CHECKS[i].c.length));res={i,p,...r};$('ks').textContent=r.score+'/10';$('kq').textContent=CHECKS[i].q?'คำถามชวนคิด: '+CHECKS[i].q:'';if(r.score<10&&hnBtn(i)){$('khn').hidden=false;$('khn').textContent=hnBtn(i);$('khn').disabled=hnN(i)>=HINTS[i].length;$('kh').innerHTML=hnLi(i)}if(!(best[bk(i)]>=r.score)){best[bk(i)]=r.score;ls('best',best);if(!L.task)acProg({[i]:r.score})}showLesson();$('kf').hidden=false;$('ssend').disabled=!API;if(!API)$('smsg').textContent='ปุ่มส่งงานจะใช้ได้เมื่อติดตั้งบนเว็บโรงเรียนและเชื่อม Google Sheet แล้ว'};
 const opts=s=>s.innerHTML=ROOMS.map(r=>`<option>${esc(r)}</option>`).join('');opts($('sr'));opts($('tr'));opts($('llr'));try{const r=sessionStorage.getItem('ben2iot:rm');if(ROOMS.includes(r))$('llr').value=r}catch{}{let w=null;try{w=JSON.parse(sessionStorage.getItem('ben2iot:who'))}catch{}if(w){if(ROOMS.includes(w.room))$('sr').value=w.room;$('sno').value=w.no||'';$('snm').value=w.name||''}}
 const enc=async p=>b64(await pipe(new TextEncoder().encode(JSON.stringify(bare(p))),new CompressionStream('deflate-raw'))),dec=async s=>clean(JSON.parse(new TextDecoder().decode(await pipe(un64(s),new DecompressionStream('deflate-raw')))));
-async function api(q){const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);try{const r=await fetch(API,{method:'POST',body:JSON.stringify(q),signal:c.signal});const j=await r.json();if(!j.ok)throw Object.assign(new Error(j.error||'ไม่ทราบสาเหตุ'),{code:j.code,at:j.at,email:j.email,domain:j.domain});return j}catch(e){if(e.name==='AbortError'||e instanceof TypeError||e instanceof SyntaxError)throw Object.assign(new Error('ติดต่อระบบรับงานไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'),{net:true});if(e.code==='busy'||/^ระบบขัดข้อง/.test(e.message))e.net=true;throw e}finally{clearTimeout(t)}}
+async function api(q){const c=new AbortController(),t=setTimeout(()=>c.abort(),45000);try{const r=await fetch(API,{method:'POST',body:JSON.stringify(q),signal:c.signal});const j=await r.json();if(!j.ok)throw Object.assign(new Error(j.error||'ไม่ทราบสาเหตุ'),{code:j.code,at:j.at,email:j.email,domain:j.domain});return j}catch(e){if(e.name==='AbortError'||e instanceof TypeError||e instanceof SyntaxError)throw Object.assign(new Error('ติดต่อระบบรับงานไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'),{net:true});if(e.code==='busy'||/^ระบบขัดข้อง/.test(e.message)||q.lesson>99&&e.message==='บทเรียนไม่ถูกต้อง')e.net=true;/* ระบบรับงานรุ่นเก่ารับเลขถึง 99 เก็บไว้ส่งเองเมื่อครูอัปเดตแล้ว */throw e}finally{clearTimeout(t)}}
 $('ssend').onclick=async()=>{const room=$('sr').value,no=+$('sno').value,name=$('snm').value.trim();if(!res)return;if(!name||!(no>=1&&no<=99)){$('smsg').textContent='กรอกเลขที่และชื่อ-สกุลให้ครบ';return}try{sessionStorage.setItem('ben2iot:who',JSON.stringify({room,no,name}))}catch{}$('ssend').disabled=true;$('smsg').textContent='กำลังส่ง...';
- const L=LESSONS[res.i],hn=hnN(res.i),b={a:'submit',cid:rid8(),room,no,name,lesson:L.task?0:res.i===80?60:res.i+1,...(L.task?{task:L.task}:{}),title:(L.st?L.no+' ':'')+L.t,score:res.score,detail:(hn?`ใช้คำใบ้ ${hn} ข้อ | `:'')+res.items.map(x=>(x.ok?'ผ่าน: ':'ไม่ผ่าน: ')+x.t).join(' | '),project:await enc({...res.p,name})};
+ const L=LESSONS[res.i],hn=hnN(res.i),b={a:'submit',cid:rid8(),room,no,name,lesson:L.task?0:res.i===80?60:res.i+1,...(L.task?{task:L.task}:{}),title:(L.st||L.ws?L.no+' ':'')+L.t,score:res.score,detail:(hn?`ใช้คำใบ้ ${hn} ข้อ | `:'')+res.items.map(x=>(x.ok?'ผ่าน: ':'ไม่ผ่าน: ')+x.t).join(' | '),project:await enc({...res.p,name})};
  try{const j=await api({...b,...(AC.u?{s:AC.u.s}:{})});$('smsg').textContent=`ส่งแล้ว ได้ ${b.score}/10 รหัสงาน ${j.id}`+(j.late?' (ส่งช้ากว่ากำหนด)':'')}catch(e){if(e.net){sqAdd(b);$('smsg').textContent='ส่งไม่ถึงตอนนี้ เก็บงานไว้ในเครื่องนี้แล้ว ระบบจะส่งให้เองเมื่อเน็ตกลับมา ห้ามล้างข้อมูลเบราว์เซอร์';return}$('smsg').textContent='ส่งไม่สำเร็จ: '+e.message;$('ssend').disabled=false}};
 /* ---- หน้าครู ---- */
 let trows=[],tgp='a';const rIdx=r=>r.task?TKI.get(r.task)??-1:r.lesson-1;const demo=()=>[['นักเรียนตัวอย่าง 1',[10,10,4,10]],['นักเรียนตัวอย่าง 2',[10,5,4]],['นักเรียนตัวอย่าง 3',[4,5]]].flatMap(([name,s],n)=>s.map((score,i)=>({id:'',no:n+1,name,lesson:i+1,score,n:1})));
-function drawT(){const P=new Map();for(const r of trows){const k=r.no;if(!P.has(k))P.set(k,{no:r.no,name:r.name,em:r.em,s:{}});if(r.em)P.get(k).em=r.em;P.get(k).s[r.task?'t'+r.task:r.lesson]=r}const L=tgp==='t'?tks.filter(x=>!x.rooms.length||x.rooms.includes($('tr').value)||trows.some(r=>r.task===x.id)).sort((a,b)=>a.at-b.at).map(x=>['t'+x.id,x.t,x.t,x.due]):GIX(tgp).map((i,j)=>[i+1,j+1,LESSONS[i].t]);
+function drawT(){const P=new Map();for(const r of trows){const k=r.no;if(!P.has(k))P.set(k,{no:r.no,name:r.name,em:r.em,s:{}});if(r.em)P.get(k).em=r.em;P.get(k).s[r.task?'t'+r.task:r.lesson]=r}const L=tgp==='t'?tks.filter(x=>!x.rooms.length||x.rooms.includes($('tr').value)||trows.some(r=>r.task===x.id)).sort((a,b)=>a.at-b.at).map(x=>['t'+x.id,x.t,x.t,x.due]):GIX(tgp).map((i,j)=>[i+1,LESSONS[i].ws||j+1,LESSONS[i].t]);
  $('tt').innerHTML=P.size?`<table><thead><tr><th>เลขที่</th><th class="name">ชื่อ-สกุล</th>${L.map(x=>`<th title="${esc(x[2])}"${tgp==='t'?' class="tn"':''}>${esc(String(x[1]))}</th>`).join('')}<th>รวม</th></tr></thead><tbody>${[...P.values()].sort((a,b)=>a.no-b.no).map(p=>`<tr><td>${+p.no}</td><td class="name"${p.em?` title="${esc(p.em)}"`:''}>${esc(p.name)}${p.em?' <small>✓</small>':''}</td>${L.map(([i,,,due])=>{const r=p.s[i],lt=r&&due&&r.at>due;return`<td>${r?`<button data-j="${trows.indexOf(r)}" class="${r.score===10?'full':''}${lt?' lt':''}" title="ส่ง ${+r.n} ครั้ง${lt?' ส่งช้า':''}">${+r.score}${r.re!==undefined&&r.re!==r.score?'→'+r.re:r.re!==undefined?'✓':''}</button>`:''}</td>`}).join('')}<td><b>${L.reduce((a,[i])=>a+(p.s[i]?p.s[i].re??p.s[i].score:0),0)}</b></td></tr>`).join('')}</tbody></table>`:'<p>ห้องนี้ยังไม่มีงานส่ง</p>';$('tre').disabled=!P.size||!API;$('tcp').disabled=!P.size}
 function openT(){$('ds').close();$('dt').showModal();if(!API){trows=demo();$('tm').textContent='ข้อมูลตัวอย่าง: หน้านี้จะแสดงคะแนนจริงเมื่อเชื่อม Google Sheet แล้ว';drawT();$('tl').disabled=true}}
 $('tgs').onclick=e=>{const g=e.target.dataset.g;if(!g)return;tgp=g;for(const b of $('tgs').children)b.setAttribute('aria-pressed',b.dataset.g===g);drawT()};
@@ -4965,7 +6049,7 @@ function acBack(){if(ACON){$('da').addEventListener('close',()=>{if(!AC.u)try{se
 /* ล้างงานของคนก่อนออกจากเครื่อง */
 function acWipe(){for(const k in AC.t)clearTimeout(AC.t[k]);AC.w={};AC.id={};AC.works=null;AC.cf=null;AC.err='';for(const k in MKK)mkPut(k,null);ls('tkw',{});ls('hn',{});best={};ls('best',{});try{sessionStorage.removeItem('ben2iot:who')}catch{}$('sno').value=$('snm').value='';if(CH.on)chLeave();open(blank());clearTimeout(svT);store.set(proj())}
 async function acIn(token,req){const keep=$('akp').checked;$('am').textContent='กำลังเข้าสู่ระบบ...';try{const j=await api({a:'login',token,keep,...(req?{req}:{})});$('agr').hidden=true;const c=ls('cl')||{},other=c.acct&&c.acct!==j.email;if(other)acWipe();else{AC.w=c.w||{};AC.id=c.id||{}}AC.u={s:j.s,email:j.email,name:j.name,exp:j.exp,keep};acSes(AC.u);ls('cl',{acct:j.email,w:AC.w,id:AC.id});$('am').textContent='';if(!$('snm').value)$('snm').value=j.name;showLesson();acDraw();acList();acProg(!other&&(c.acct||keep)?best:{})}catch(e){if(e.code==='ask'){AC.tk=token;$('age').textContent=e.email;$('agd').textContent=e.domain;$('agr').hidden=false;if(!req)$('ago').focus()}else $('agr').hidden=true;$('am').textContent=e.code==='ask'&&!req?'':e.message}}
-async function acProg(b){if(!AC.u)return;try{const tb=Object.fromEntries(Object.entries(best).filter(([k])=>k[0]==='t'));best={...(await acApi({a:'my_prog',best:b})).best,...tb};ls('best',best);showLesson()}catch{}}
+async function acProg(b){if(!AC.u)return;try{const tb=Object.fromEntries(Object.entries(best).filter(([k])=>k[0]==='t'));const sv=(await acApi({a:'my_prog',best:b})).best||{},mw={};for(const k in b||{})if(+k>99&&!(k in sv))mw[k]=b[k];best={...sv,...mw,...tb};ls('best',best);showLesson()}catch{}}
 /* ใส่ข้อมูลงานช่าง แล้วให้โหมดนั้นเปิดใหม่ */
 function mkPut(k,d){maker?.drop?.(k);acBind(k);if(d)ls(MKK[k],d);else try{localStorage.removeItem('ben2iot:'+MKK[k])}catch{}}
 async function acLoad(id){const j=await acApi({a:'my_open',id}),d=new TextDecoder().decode(await pipe(un64(j.project),new DecompressionStream('deflate-raw'))),k=j.kind,o=JSON.parse(d);if(!AKN[k])throw Error('เวอร์ชันนี้เปิดงานชนิดนี้ไม่ได้');AC.cf=null;AC.err='';
