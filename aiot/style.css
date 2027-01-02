@@ -79,3 +79,6 @@ dialog{border:1px solid var(--line);border-radius:10px;background:var(--bg);colo
 }
 
 .lk{display:inline-flex;align-items:center;min-height:40px;color:var(--link);font-size:15px}
+.chk{padding-left:24px;margin:0 0 12px}.chk li{padding:3px 0}.chk .ok{color:var(--green)}.chk .ok::after{content:" ผ่าน";font-weight:700}
+.tf{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.tf .fd{flex:1 1 150px;margin:0}.tsc{overflow:auto;margin:10px 0}.tsc table{border-collapse:collapse;font-size:15px;min-width:100%}.tsc th,.tsc td{border:1px solid var(--line);padding:3px 6px;text-align:center;white-space:nowrap}.tsc th{background:var(--soft)}.tsc td:nth-child(2){text-align:left}.tsc td button{min-height:34px;min-width:38px;padding:0 6px;border:0;color:var(--link);font-weight:700}
+#lesson div{flex-wrap:wrap}#acbox{border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:16px}#acbox:empty{display:none}
