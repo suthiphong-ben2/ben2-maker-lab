@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>BEN2 AIoT Lab</title>
+<meta name="claude:search" content="Thai browser-based visual programming lab for AI and IoT: drag blocks, connect wires and run. Camera object, face, hand and pose detection, train-your-own image model, YOLO ONNX, QR, text and Thai licence plate reading, logic, charts, dashboard, MQTT, alerts, twelve auto-checked lessons. Builds an ESP32 circuit and Arduino code and opens it in BEN2 Maker Lab. Blue and yellow school look, in the genre of Node-RED.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="flow">
+<header>
+  <img src="logo.svg" alt="" width="42" height="42">
+  <h1>BEN2 <em>AIoT Lab</em><small>โรงเรียนเบญจมราชรังสฤษฎิ์ ๒</small></h1>
+  <nav id="modes" aria-label="โหมด"><button data-m="flow" aria-pressed="true">ผังงาน</button><button data-m="dash" aria-pressed="false">แดชบอร์ด</button></nav>
+  <input id="pname" aria-label="ชื่องาน" maxlength="80" autocomplete="off">
+  <button id="run" class="run">รัน</button>
+  <nav id="more" aria-label="เมนู"><button id="b-ml">Maker Lab</button>
+  <button id="b-les">บทเรียน</button>
+  <button id="b-ex">ตัวอย่าง</button>
+  <button id="b-work">งานของฉัน</button>
+  <button id="b-net">เชื่อมต่อ</button>
+  <button id="b-thm" class="ib" aria-label="เปลี่ยนจอมืดหรือสว่าง"></button>
+  <button id="b-help" class="ib" aria-label="วิธีใช้">?</button></nav>
+</header>
+<main>
+  <aside id="pal" aria-label="บล็อก"><div class="pq"><input id="q" type="search" placeholder="ค้นหาบล็อก" aria-label="ค้นหาบล็อก" autocomplete="off"></div><div id="plist"></div></aside>
+  <section id="stage" aria-label="ผังงาน">
+    <div id="world"><svg id="wires" aria-hidden="true"></svg><div id="nodes"></div></div>
+    <div id="lasso" hidden></div>
+    <div id="empty"><h2>ลากบล็อก ต่อสาย แล้วกดรัน</h2><p>ใช้ AI จากกล้อง อ่านเซนเซอร์ และสั่งบอร์ดใน Maker Lab ได้จากผังเดียว</p><div><button id="e-les" class="pri">เริ่มบทเรียนแรก</button><button id="e-ex">เปิดตัวอย่าง</button></div></div>
+    <div id="tools" role="toolbar" aria-label="เครื่องมือผังงาน"><button id="t-pal">บล็อก</button><button id="t-undo" class="ib" aria-label="เลิกทำ" title="เลิกทำ (Ctrl+Z)"></button><button id="t-redo" class="ib" aria-label="ทำซ้ำคำสั่ง" title="ทำซ้ำคำสั่ง (Ctrl+Y)"></button><button id="t-tidy">จัดเรียง</button><span id="t-sel" hidden><button id="t-dup">ทำสำเนา</button><button id="t-del" class="dan">ลบ</button></span></div>
+    <div id="zoom"><button id="z-in" class="ib" aria-label="ขยาย">+</button><button id="z-out" class="ib" aria-label="ย่อ">−</button><button id="z-fit">พอดีจอ</button></div>
+    <div id="lesson" hidden></div>
+  </section>
+  <aside id="side" aria-label="ตั้งค่าบล็อก" hidden></aside>
+  <section id="ml" aria-label="BEN2 Maker Lab" hidden><div class="mlh"><b>บอร์ดใน Maker Lab</b><span id="mls"></span><button id="ml-re">สร้างวงจรใหม่</button><button id="ml-x">ปิด</button></div><div id="mlf"></div></section>
+  <section id="dash" aria-label="แดชบอร์ด" hidden></section>
+</main>
+<footer><button id="f-log" aria-expanded="false">บันทึก</button><span id="f-st" role="status"></span><span id="f-net"></span></footer>
+<section id="logs" aria-label="บันทึกการทำงาน" hidden></section>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="blocks.js"></script>
+<script src="board.js"></script>
+<script src="lessons.js"></script>
+<script src="editor.js"></script>
+</body>
+</html>

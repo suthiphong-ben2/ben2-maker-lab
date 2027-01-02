@@ -1,0 +1,44 @@
+/* BEN2 AIoT Lab · ตัวกลางรับข้อมูลเข้า Google ชีต และส่งแจ้งเตือน LINE
+   1) เปิด Google ชีตใหม่ > ส่วนขยาย > Apps Script แล้ววางโค้ดนี้
+   2) ตั้ง KEY เป็นรหัสของครูเอง (และ LINE_TOKEN, LINE_TO ถ้าจะใช้ LINE)
+   3) ทำให้ใช้งานได้ > การทำให้ใช้งานได้รายการใหม่ > เว็บแอป > เรียกใช้ในฐานะ: ฉัน > ผู้มีสิทธิ์: ทุกคน
+   4) คัดลอกลิงก์ที่ลงท้าย /exec ไปใส่ในบล็อก */
+const KEY = 'ตั้งรหัสของครูที่นี่';
+const LINE_TOKEN = '';   // Channel access token ของ LINE Official Account
+const LINE_TO = '';      // userId หรือ groupId ของผู้รับ
+const MAX_ROWS = 20000;
+
+function doPost(e) {
+  const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+  const lock = LockService.getScriptLock();
+  try {
+    const q = JSON.parse(e.postData.contents);
+    if (KEY === 'ตั้งรหัสของครูที่นี่') return out({ ok: false, error: 'ยังไม่ได้ตั้ง KEY ในสคริปต์' });
+    if (q.key !== KEY) return out({ ok: false, error: 'รหัสไม่ตรงกับในสคริปต์' });
+    if (q.a === 'row') {
+      lock.waitLock(10000);
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const name = String(q.sheet || 'ข้อมูล').replace(/[\[\]*?:\/\\]/g, ' ').slice(0, 60) || 'ข้อมูล';
+      const sh = ss.getSheetByName(name) || ss.insertSheet(name);
+      if (sh.getLastRow() >= MAX_ROWS) return out({ ok: false, error: 'ชีตนี้เต็มแล้ว' });
+      // ใส่ ' นำหน้าข้อความที่ขึ้นต้นเหมือนสูตร กันการแทรกสูตรจากภายนอก
+      const safe = (q.row || []).slice(0, 10).map(v => typeof v === 'number' ? v : String(v).slice(0, 500).replace(/^([=+\-@])/, "'$1"));
+      sh.appendRow([new Date(), ...safe]);
+      return out({ ok: true });
+    }
+    if (q.a === 'line') {
+      if (!LINE_TOKEN || !LINE_TO) return out({ ok: false, error: 'ยังไม่ได้ตั้งค่า LINE ในสคริปต์' });
+      const r = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/push', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { Authorization: 'Bearer ' + LINE_TOKEN },
+        payload: JSON.stringify({ to: LINE_TO, messages: [{ type: 'text', text: String(q.text).slice(0, 1000) }] })
+      });
+      return out(r.getResponseCode() === 200 ? { ok: true } : { ok: false, error: 'LINE ตอบรหัส ' + r.getResponseCode() });
+    }
+    return out({ ok: false, error: 'ไม่รู้จักคำสั่ง' });
+  } catch (x) {
+    return out({ ok: false, error: String(x.message || x) });
+  } finally {
+    try { lock.releaseLock(); } catch (x) {}
+  }
+}
