@@ -1,5 +1,5 @@
 /* BEN2 Maker Lab: เก็บเว็บไว้ใช้ตอนไม่มีอินเทอร์เน็ต มีเน็ตให้ใช้ฉบับล่าสุดเสมอ */
-const V = '7ac234b490', C = 'ben2ml-' + V, F = 'ben2ml-fonts';
+const V = 'f1b3a2a983', C = 'ben2ml-' + V, F = 'ben2ml-fonts';
 const A = ['./', 'config.js', 'logo.svg', 'view3d.js?v=' + V, 'maker.js?v=' + V];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(A.map(u => new Request(u, { cache: 'reload' }))))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('ben2ml-') && x !== C && x !== F).map(x => caches.delete(x)))).then(() => self.clients.claim())));
