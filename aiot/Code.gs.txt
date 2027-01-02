@@ -2,10 +2,14 @@
    1) เปิด Google ชีตใหม่ > ส่วนขยาย > Apps Script แล้ววางโค้ดนี้
    2) ตั้ง KEY เป็นรหัสของครูเอง (และ LINE_TOKEN, LINE_TO ถ้าจะใช้ LINE)
    3) ทำให้ใช้งานได้ > การทำให้ใช้งานได้รายการใหม่ > เว็บแอป > เรียกใช้ในฐานะ: ฉัน > ผู้มีสิทธิ์: ทุกคน
-   4) คัดลอกลิงก์ที่ลงท้าย /exec ไปใส่ในบล็อก */
+   4) คัดลอกลิงก์ที่ลงท้าย /exec ไปใส่ในบล็อก
+   ถ้าเคยใช้รุ่นเก่า: วางทับ แล้วไปที่ จัดการการทำให้ใช้งานได้ > แก้ไข > เวอร์ชันใหม่ (ลิงก์เดิมใช้ต่อได้)
+   Google จะขอสิทธิ์ส่งอีเมลและไดรฟ์ด้วย ถ้าไม่ใช้ ให้ลบส่วนที่เขียนว่า [อีเมล] หรือ [ไดรฟ์] ออกได้
+   รับข้อความ LINE: ใน LINE Developers ตั้ง Webhook URL เป็น ลิงก์ /exec?k=รหัสใน KEY แล้วเปิด Use webhook */
 const KEY = 'ตั้งรหัสของครูที่นี่';
 const LINE_TOKEN = '';   // Channel access token ของ LINE Official Account
 const LINE_TO = '';      // userId หรือ groupId ของผู้รับ
+const MAIL_TO = '';      // [อีเมล] ผู้รับที่อนุญาต คั่นด้วยจุลภาค ส่งหาคนอื่นไม่ได้
 const MAX_ROWS = 20000;
 
 function doPost(e) {
@@ -14,6 +18,18 @@ function doPost(e) {
   try {
     const q = JSON.parse(e.postData.contents);
     if (KEY === 'ตั้งรหัสของครูที่นี่') return out({ ok: false, error: 'ยังไม่ได้ตั้ง KEY ในสคริปต์' });
+    // ข้อความจาก LINE: เก็บ 20 ข้อความล่าสุดไว้ให้หน้าเว็บมาอ่าน
+    if (Array.isArray(q.events)) {
+      if (!e.parameter || e.parameter.k !== KEY) return out({ ok: false });
+      lock.waitLock(10000);
+      const c = CacheService.getScriptCache(), L = JSON.parse(c.get('line') || '[]');
+      for (const v of q.events) if (v.type === 'message' && v.message.type === 'text') {
+        const last = L.length ? L[L.length - 1].at : 0;
+        L.push({ at: Math.max(Date.now(), last + 1), text: String(v.message.text).slice(0, 500), user: (v.source && v.source.userId) || '', token: v.replyToken || '' });
+      }
+      c.put('line', JSON.stringify(L.slice(-20)), 21600);
+      return out({ ok: true });
+    }
     if (q.key !== KEY) return out({ ok: false, error: 'รหัสไม่ตรงกับในสคริปต์' });
     if (q.a === 'row') {
       lock.waitLock(10000);
@@ -34,6 +50,36 @@ function doPost(e) {
         payload: JSON.stringify({ to: LINE_TO, messages: [{ type: 'text', text: String(q.text).slice(0, 1000) }] })
       });
       return out(r.getResponseCode() === 200 ? { ok: true } : { ok: false, error: 'LINE ตอบรหัส ' + r.getResponseCode() });
+    }
+    if (q.a === 'line_in') {
+      const L = JSON.parse(CacheService.getScriptCache().get('line') || '[]'), after = Number(q.after) || 0;
+      return out({ ok: true, at: Math.max(after, L.length ? L[L.length - 1].at : 0), list: after ? L.filter(m => m.at > after) : [] });
+    }
+    if (q.a === 'line_reply') {
+      if (!LINE_TOKEN) return out({ ok: false, error: 'ยังไม่ได้ตั้งค่า LINE ในสคริปต์' });
+      const r = UrlFetchApp.fetch('https://api.line.me/v2/bot/message/reply', {
+        method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+        headers: { Authorization: 'Bearer ' + LINE_TOKEN },
+        payload: JSON.stringify({ replyToken: String(q.token), messages: [{ type: 'text', text: String(q.text).slice(0, 1000) }] })
+      });
+      return out(r.getResponseCode() === 200 ? { ok: true } : { ok: false, error: 'ตอบกลับช้าเกินไป หรือ LINE ตอบรหัส ' + r.getResponseCode() });
+    }
+    // [อีเมล]
+    if (q.a === 'mail') {
+      const ok = MAIL_TO.split(',').map(s => s.trim().toLowerCase()).filter(String), to = String(q.to).trim().toLowerCase();
+      if (!ok.includes(to)) return out({ ok: false, error: 'ผู้รับนี้ไม่อยู่ใน MAIL_TO ของสคริปต์' });
+      if (MailApp.getRemainingDailyQuota() < 5) return out({ ok: false, error: 'โควตาอีเมลวันนี้ใกล้หมด' });
+      const o = { name: 'BEN2 AIoT Lab' };
+      if (q.img) o.attachments = [Utilities.newBlob(Utilities.base64Decode(q.img), 'image/jpeg', 'ภาพ.jpg')];
+      MailApp.sendEmail(to, String(q.subject || 'แจ้งเตือน').slice(0, 150), String(q.text || '').slice(0, 5000), o);
+      return out({ ok: true });
+    }
+    // [ไดรฟ์]
+    if (q.a === 'file') {
+      if (!/^(image\/jpeg|text\/plain)$/.test(q.mime) || String(q.data).length > 8e6) return out({ ok: false, error: 'ไฟล์นี้เก็บไม่ได้' });
+      const it = DriveApp.getFoldersByName('BEN2 AIoT Lab'), dir = it.hasNext() ? it.next() : DriveApp.createFolder('BEN2 AIoT Lab');
+      const f = dir.createFile(Utilities.newBlob(Utilities.base64Decode(q.data), q.mime, String(q.name).replace(/[\/\\]/g, '-').slice(0, 100)));
+      return out({ ok: true, url: f.getUrl() });
     }
     return out({ ok: false, error: 'ไม่รู้จักคำสั่ง' });
   } catch (x) {

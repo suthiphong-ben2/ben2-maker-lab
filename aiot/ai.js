@@ -102,7 +102,7 @@ const AI = {
     if (!L) return null;
     const pts = L.map(p => [p.x * im.width, p.y * im.height]), B = Object.fromEntries((r.faceBlendshapes[0]?.categories || []).map(q => [q.categoryName, q.score]));
     const nose = L[1], l = L[234], R = L[454], top = L[10], chin = L[152];
-    return { det: { w: im.width, h: im.height, items: [{ label: 'face', th: 'ใบหน้า', score: 0, pts, ...this.box(pts, im.width, im.height, .01) }] }, blink: Math.round(50 * ((B.eyeBlinkLeft || 0) + (B.eyeBlinkRight || 0))), mouth: Math.round(100 * (B.jawOpen || 0)), smile: Math.round(50 * ((B.mouthSmileLeft || 0) + (B.mouthSmileRight || 0))), turn: Math.round(clamp(((nose.x - l.x) / (R.x - l.x || 1) - .5) * 200, -100, 100)), nod: Math.round(clamp(((nose.y - top.y) / (chin.y - top.y || 1) - .55) * 300, -100, 100)) };
+    return { B, det: { w: im.width, h: im.height, items: [{ label: "face", th: "ใบหน้า", score: 0, pts, ...this.box(pts, im.width, im.height, .01) }] }, blink: Math.round(50 * ((B.eyeBlinkLeft || 0) + (B.eyeBlinkRight || 0))), mouth: Math.round(100 * (B.jawOpen || 0)), smile: Math.round(50 * ((B.mouthSmileLeft || 0) + (B.mouthSmileRight || 0))), turn: Math.round(clamp(((nose.x - l.x) / (R.x - l.x || 1) - .5) * 200, -100, 100)), nod: Math.round(clamp(((nose.y - top.y) / (chin.y - top.y || 1) - .55) * 300, -100, 100)) };
   },
   HL: [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]],
   async hands(c, im) {

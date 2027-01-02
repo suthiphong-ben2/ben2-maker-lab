@@ -1,0 +1,101 @@
+/* BEN2 AIoT Lab · ESP32 คุยกับผังงานผ่าน Bluetooth (Nordic UART)
+   1) Arduino IDE เลือกบอร์ด ESP32 Dev Module (ใช้ได้ทั้ง ESP32 core 3.x และ 4.x) ไม่ต้องลงไลบรารีเพิ่ม
+   2) ถ้าหน่วยความจำไม่พอ เลือก Tools > Partition Scheme > Huge APP
+   3) อัปโหลด แล้วกด "ต่อ Bluetooth" บนบล็อกในเว็บ เลือกชื่อ BEN2-xxxx */
+const int LED = 2;
+const int SENSOR = 34;
+
+/* ---- แก้สองส่วนนี้ตามงานของเรา ---- */
+void got(const String &s) {                 // ผังส่งมา เช่น led=1
+  if (s == "led=1") digitalWrite(LED, HIGH);
+  if (s == "led=0") digitalWrite(LED, LOW);
+  Serial.println("ได้รับ: " + s);
+}
+String report() {                           // ส่งไปที่ผังทุก 1 วินาที
+  return "light=" + String(map(analogRead(SENSOR), 0, 4095, 0, 100));
+}
+
+/* ---- ส่วน Bluetooth ไม่ต้องแก้ ---- */
+String deviceName() {
+  char n[12];
+  snprintf(n, sizeof(n), "BEN2-%04X", (unsigned)((ESP.getEfuseMac() >> 32) & 0xFFFF));
+  return String(n);
+}
+String inbox;
+void feed(const char *p, size_t n) {        // ต่อชิ้นข้อความจนครบบรรทัด
+  for (size_t i = 0; i < n; i++) {
+    if (p[i] == '\n') { inbox.trim(); if (inbox.length()) got(inbox); inbox = ""; }
+    else if (inbox.length() < 200) inbox += p[i];
+  }
+}
+
+#if ESP_ARDUINO_VERSION_MAJOR >= 4
+#include <BLE.h>
+BLEStream ble;
+void bleBegin() { if (!ble.begin(deviceName())) Serial.println("เปิด Bluetooth ไม่ได้"); }
+bool bleLinked() { return ble.peerCount() > 0; }
+void bleSay(const String &s) { ble.write((const uint8_t *)s.c_str(), s.length()); }
+void bleTick() { while (ble.available()) { char c = ble.read(); feed(&c, 1); } }
+#else
+#include <BLEDevice.h>
+#include <BLEServer.h>
+#include <BLEUtils.h>
+#include <BLE2902.h>
+#define SVC "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+#define RXC "6e400002-b5a3-f393-e0a9-e50e24dcca9e"
+#define TXC "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
+
+BLECharacteristic *tx;
+volatile bool linked = false;
+QueueHandle_t rxq;                          // รับใน task ของ Bluetooth แล้วทำงานใน loop
+class Link : public BLEServerCallbacks {
+  void onConnect(BLEServer *) override { linked = true; }
+  void onDisconnect(BLEServer *) override { linked = false; BLEDevice::startAdvertising(); }
+};
+class Rx : public BLECharacteristicCallbacks {
+  void onWrite(BLECharacteristic *c) override {
+    const uint8_t *p = c->getData();
+    for (size_t i = 0; i < c->getLength(); i++) xQueueSend(rxq, p + i, 0);
+  }
+};
+void bleBegin() {
+  rxq = xQueueCreate(256, 1);
+  BLEDevice::init(deviceName());
+  BLEServer *srv = BLEDevice::createServer();
+  srv->setCallbacks(new Link());
+  BLEService *s = srv->createService(SVC);
+  tx = s->createCharacteristic(TXC, BLECharacteristic::PROPERTY_NOTIFY);
+  tx->addDescriptor(new BLE2902());
+  BLECharacteristic *rx = s->createCharacteristic(RXC, BLECharacteristic::PROPERTY_WRITE | BLECharacteristic::PROPERTY_WRITE_NR);
+  rx->setCallbacks(new Rx());
+  s->start();
+  BLEAdvertising *a = BLEDevice::getAdvertising();
+  a->addServiceUUID(SVC);
+  a->setScanResponse(true);
+  BLEDevice::startAdvertising();
+}
+bool bleLinked() { return linked; }
+void bleSay(const String &s) {              // ทีละ 20 ไบต์ตามขนาดแพ็กเก็ตมาตรฐาน
+  for (unsigned int i = 0; i < s.length(); i += 20) {
+    String part = s.substring(i, i + 20);
+    tx->setValue((uint8_t *)part.c_str(), part.length());
+    tx->notify();
+    delay(8);
+  }
+}
+void bleTick() { char c; while (xQueueReceive(rxq, &c, 0)) feed(&c, 1); }
+#endif
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(LED, OUTPUT);
+  bleBegin();
+  Serial.println("ชื่ออุปกรณ์: " + deviceName());
+}
+
+void loop() {
+  static unsigned long last = 0;
+  bleTick();
+  if (bleLinked() && millis() - last >= 1000) { last = millis(); bleSay(report() + "\n"); }
+  delay(5);
+}

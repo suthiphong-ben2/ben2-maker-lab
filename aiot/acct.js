@@ -67,7 +67,7 @@ const Acct = {
   async del(id) { await this.mine({ a: 'my_del', id }); for (const k in this.cl.w) if (this.cl.w[k].id === id) delete this.cl.w[k]; this.keep(); await this.list() },
   unsaved() { UI.flush(); return Store.list().filter(w => { const o = Store.read(w.id); return o?.nodes.length && this.cl.w[w.id]?.sig !== this.sig(o) }) },
   /* ล้างงาน AIoT ในเครื่อง แล้วให้ Maker Lab ออกจากระบบตามขั้นตอนของมันเอง (ถามก่อนถ้ามีวงจรที่ยังไม่บันทึก) */
-  logout() { Run.stop(); Board.close(); clearTimeout(this.t); clearTimeout(UI.sv); clearTimeout(UI.cm); UI.gone = true; for (const k of Object.keys(localStorage)) if (k.startsWith('ben2aiot:') && k !== 'ben2aiot:net') LS.del(k); try { sessionStorage.setItem('ben2aiot:out', String(Date.now())); sessionStorage.removeItem('ben2iot:who') } catch { } location.assign(this.home) },
+  async logout() { Run.stop(); Board.close(); clearTimeout(this.t); clearTimeout(UI.sv); clearTimeout(UI.cm); UI.gone = true; for (const k of Object.keys(localStorage)) if (k.startsWith('ben2aiot:') && k !== 'ben2aiot:net') LS.del(k); try { sessionStorage.setItem('ben2aiot:out', String(Date.now())); sessionStorage.removeItem('ben2iot:who') } catch { } /* ใบหน้าที่จำไว้และฐานข้อมูลในเครื่อง ไม่ให้ค้างถึงคนถัดไป */ try { await Promise.race([DB.op('readwrite', s => s.delete('faces')).then(() => DB.op('readwrite', s => s.delete(IDBKeyRange.bound('db:', 'db:\uffff')))), sleep(1500)]) } catch { } location.assign(this.home) },
 
   /* ---- คะแนนบทเรียน ---- */
   best() { return LS.get('ben2aiot:best', {}) },

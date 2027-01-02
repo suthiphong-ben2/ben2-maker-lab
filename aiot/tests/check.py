@@ -38,6 +38,8 @@ with sync_playwright() as p:
     g = page(); g.goto(BASE + 'aiot/'); g.wait_for_timeout(1500)
     check('บทเรียนและคำถามครบ', g.evaluate("LESSONS.length===12&&LESSONS.every(l=>l.s.length>2&&l.q.length===3&&l.q.every(q=>q[1].length===4&&q[1][q[2]]&&q[3]))"))
     check('ตัวอย่างโหลดได้ทุกผัง', g.evaluate("""()=>EXAMPLES.every(e=>{UI.load({...structuredClone(e.f),id:uid(8)});return Flow.nodes.length===e.f.nodes.length&&Flow.wires.length===e.f.wires.length})"""))
+    lost = g.evaluate('''async()=>{const bad=[];const skip=['camera','screen','level','sound','speech','clap','vad','hook','linein','embed','geo','model3d','halt'];for(const t of Object.keys(BLOCKS)){if(skip.includes(t))continue;UI.load({nodes:[{id:'n1',t,x:0,y:0,p:{}}],wires:[],id:uid(8)});UI.pick(['n1']);if(UI.cards.size!==1)bad.push(t);UI.go('dash');UI.go('flow')}UI.blank();return bad}''')
+    check('ทุกบล็อกวาง ตั้งค่า และขึ้นแดชบอร์ดได้', not lost, lost)
     g.evaluate("UI.load({...structuredClone(EXAMPLES[1].f),id:uid(8)});Run.start()"); g.wait_for_timeout(2500)
     check('ผังรันแล้วมีข้อมูลไหล', g.evaluate("Run.on&&Flow.nodes.some(n=>n.t==='fake')&&K.n('chart').concat(K.n('value'),K.n('gauge')).length>0")); g.evaluate("Run.stop()")
     g.evaluate("UI.load({...graph('t',{a:['bin',0,0,{dev:'temp'}],b:['cmp',300,0,{op:'>',b:20}],c:['bout',600,0]},'a.o>b.a','b.o>c.i'),id:uid(8)})"); g.click('#b-ml')

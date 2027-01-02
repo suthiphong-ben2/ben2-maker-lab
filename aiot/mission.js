@@ -60,7 +60,7 @@ Dlg.build = function (key) {
 /* ---------- ตรวจซ้ำในเครื่องครู ---------- */
 const Recheck = {
   /* บล็อกที่รันซ้ำได้โดยไม่แตะกล้อง เน็ต หรือส่งอะไรออก */
-  safe: t => { const b = BLOCKS[t]; return b && (['logic', 'show', 'image', 'track'].includes(b.cat) || (b.cat === 'flow' && t !== 'halt') || ['slider', 'switch', 'button', 'entry', 'const', 'fake', 'image'].includes(t)) },
+  safe: t => { const b = BLOCKS[t]; return b && !['py', 'cast', 'listen', 'geo', 'embed', 'model3d'].includes(t) && (['logic', 'show', 'image', 'track', 'dash'].includes(b.cat) || (b.cat === 'flow' && t !== 'halt') || ['slider', 'switch', 'button', 'entry', 'const', 'fake', 'image'].includes(t)) },
   async one(l, o, run) {
     const back = JSON.stringify(Flow.json()), un = Flow.lesson, r = []; Run.stop(); UI.quiet = true;
     try {
